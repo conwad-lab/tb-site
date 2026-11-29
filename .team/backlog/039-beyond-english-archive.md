@@ -35,5 +35,6 @@ A new page transformationbeyond.se/beyond/en/ in English with the English issues
 
 ## Log
 - 2026-11-29 the Coordinator's thread (Conny: "Kör arbetsordern, ta raden & Beyond på engelska först"): written from the Kö row "& Beyond på engelska och språkval", story 1 of 3, builder codex-cli.
+- 2026-11-29 merged as #117 (a11a5c1 head, bd9d680 on master). Signal seen: https://transformationbeyond.se/beyond/en/ is live with `lang="en"`, lists #1 in English, and its footer "På svenska" leads to `/beyond/` (fetched 2026-11-29 ~21.55). Judge nits: N1 (Swedish Atom feed still in the English head) and N2 (blank lines in the Swedish archive output) are folded into story 040; N3: the response file names one Codex round, while Codex also finished a round with no findings on 6c98ff8 (the response-file commit), noted here.
 
 — Coordinator (Claude) on behalf of Conny
