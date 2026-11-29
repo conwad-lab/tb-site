@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="sv">
+{%- assign en = false -%}{%- if page.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+<html lang="{% if en %}en{% else %}sv{% endif %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {%- assign page_title = page.title | default: "& Beyond" -%}
-{%- if page.collection == "beyond" -%}{%- assign full_title = page_title | append: " — & Beyond vecka " | append: page.week -%}{%- else -%}{%- assign full_title = page_title | append: " — Transformation & Beyond" -%}{%- endif -%}
+{%- if page.collection == "beyond" -%}{%- if en -%}{%- assign full_title = page_title | append: " — & Beyond week " | append: page.week -%}{%- else -%}{%- assign full_title = page_title | append: " — & Beyond vecka " | append: page.week -%}{%- endif -%}{%- else -%}{%- assign full_title = page_title | append: " — Transformation & Beyond" -%}{%- endif -%}
 {%- assign desc = page.lead | default: page.description -%}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ desc | strip_html | escape }}">
@@ -13,7 +14,10 @@
 <meta property="og:description" content="{{ desc | strip_html | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.collection == 'beyond' %}article{% else %}website{% endif %}">
-<meta property="og:locale" content="sv_SE">
+<meta property="og:locale" content="{% if en %}en_GB{% else %}sv_SE{% endif %}">
+{%- if page.alt_url %}
+<link rel="alternate" hreflang="{% if en %}sv{% else %}en{% endif %}" href="{{ page.alt_url | absolute_url }}">
+{%- endif %}
 <meta property="og:site_name" content="Transformation &amp; Beyond">
 {%- assign share_image = page.image | default: '/assets/og-1200x630.png' | absolute_url | escape %}
 <meta property="og:image" content="{{ share_image }}">
@@ -51,6 +55,7 @@
     <a class="mark" href="{{ '/' | relative_url }}">Transformation <span>&amp;</span> Beyond</a>
     <nav class="nav-r" aria-label="& Beyond">
       <a href="{{ '/beyond/' | relative_url }}">&amp; Beyond</a>
+      {%- if page.alt_url %}<a href="{{ page.alt_url | relative_url }}" hreflang="{% if en %}sv{% else %}en{% endif %}" lang="{% if en %}sv{% else %}en{% endif %}">{% if en %}På svenska{% else %}In English{% endif %}</a>{% endif %}
     </nav>
   </div>
 </header>
