@@ -24,7 +24,7 @@ description: "& Beyond är Conny Wadbros veckobrev om gränslandet mellan teknik
       <a href="{{ '/beyond/feed.xml' | relative_url }}">RSS</a>
     </p>
 
-    {%- assign letters = site.beyond | sort: "date" | reverse %}
+    {%- assign letters = site.beyond | where_exp: "l", "l.lang != 'en'" | sort: "date" | reverse %}
     {%- if letters.size > 0 %}
     <ol class="archive-issues">
       {%- for l in letters %}

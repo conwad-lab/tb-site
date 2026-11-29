@@ -4,6 +4,9 @@ lead: "Två frågor för ledningsgruppen: vem som får ändra arbetet, och vem s
 date: 2026-11-29 20:58:00 +0100
 year: 2026
 week: 48
+lang: sv
+alt_url: /beyond/2026-48-anthropic-interviewed-58-companies/
+image: /assets/beyond/nr1/omslag.png
 substack: "https://beyondbrev.substack.com/p/anthropic-intervjuade-58-bolag-de"
 ---
 <figure>
