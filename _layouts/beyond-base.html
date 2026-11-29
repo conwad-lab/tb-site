@@ -28,7 +28,9 @@
 {%- endunless %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ share_image }}">
+{%- unless en %}
 <link rel="alternate" type="application/atom+xml" title="& Beyond" href="{{ '/beyond/feed.xml' | relative_url }}">
+{%- endunless %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -44,25 +46,29 @@
 </head>
 <body>
 
+{%- if en -%}{%- assign sv_url = page.alt_url | default: '/beyond/' -%}{%- assign en_url = page.url -%}{%- else -%}{%- assign sv_url = page.url -%}{%- assign en_url = page.alt_url | default: '/beyond/en/' -%}{%- endif -%}
+{%- capture lang_switch -%}<p class="lang-switch"><a href="{{ sv_url | relative_url }}" hreflang="sv" lang="sv" aria-label="Svenska"{% unless en %} aria-current="page"{% endunless %}>SV</a><span aria-hidden="true">|</span><a href="{{ en_url | relative_url }}" hreflang="en" lang="en" aria-label="English"{% if en %} aria-current="page"{% endif %}>EN</a></p>{%- endcapture -%}
 {% if page.archive_home %}
-{% if en %}
+{%- if en %}
 <header class="top w">
   <a class="name" href="/">Transformation &amp; Beyond</a>
   <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">The review</a><a class="keep" href="/#grundaren">Who you get</a><a class="keep" href="/beyond/en/" aria-current="page">&amp; Beyond</a></nav>
+  {{ lang_switch }}
 </header>
-{% else %}
+{%- else %}
 <header class="top w">
   <a class="name" href="/sv/">Transformation &amp; Beyond</a>
   <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Genomlysningen</a><a class="keep" href="/sv/#grundaren">Vem du får</a><a class="keep" href="/beyond/" aria-current="page">&amp; Beyond</a></nav>
+  {{ lang_switch }}
 </header>
-{% endif %}
+{%- endif %}
 {% else %}
 <header>
   <div class="wrap nav">
     <a class="mark" href="{{ '/' | relative_url }}">Transformation <span>&amp;</span> Beyond</a>
     <nav class="nav-r" aria-label="& Beyond">
       <a href="{{ '/beyond/' | relative_url }}">&amp; Beyond</a>
-      {%- if page.alt_url %}<a href="{{ page.alt_url | relative_url }}" hreflang="{% if en %}sv{% else %}en{% endif %}" lang="{% if en %}sv{% else %}en{% endif %}">{% if en %}På svenska{% else %}In English{% endif %}</a>{% endif %}
+      {{ lang_switch }}
     </nav>
   </div>
 </header>
@@ -73,14 +79,14 @@
 </main>
 
 {% if page.archive_home %}
-{% if en %}
+{%- if en %}
 <footer class="w">
   <span>© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
   <span>reg. no 559411-1634 · Lomma, Sweden</span>
   <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; Platform → Dignami ↗</a>
   <a href="{{ page.alt_url | default: '/sv/' }}" hreflang="sv" lang="sv">På svenska</a>
 </footer>
-{% else %}
+{%- else %}
 <footer class="w">
   <span>© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
   <span>org.nr 559411-1634 · Lomma, Skåne</span>
@@ -88,7 +94,7 @@
   <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; plattform → Dignami ↗</a>
   <a href="/" hreflang="en" lang="en">In English</a>
 </footer>
-{% endif %}
+{%- endif %}
 {% else %}
 <footer>
   <div class="wrap foot">
