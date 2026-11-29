@@ -45,10 +45,17 @@
 <body>
 
 {% if page.archive_home %}
+{% if en %}
+<header class="top w">
+  <a class="name" href="/">Transformation &amp; Beyond</a>
+  <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">The review</a><a class="keep" href="/#grundaren">Who you get</a><a class="keep" href="/beyond/en/" aria-current="page">&amp; Beyond</a></nav>
+</header>
+{% else %}
 <header class="top w">
   <a class="name" href="/sv/">Transformation &amp; Beyond</a>
   <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Genomlysningen</a><a class="keep" href="/sv/#grundaren">Vem du får</a><a class="keep" href="/beyond/" aria-current="page">&amp; Beyond</a></nav>
 </header>
+{% endif %}
 {% else %}
 <header>
   <div class="wrap nav">
@@ -66,6 +73,14 @@
 </main>
 
 {% if page.archive_home %}
+{% if en %}
+<footer class="w">
+  <span>© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
+  <span>reg. no 559411-1634 · Lomma, Sweden</span>
+  <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; Platform → Dignami ↗</a>
+  <a href="{{ page.alt_url | default: '/sv/' }}" hreflang="sv" lang="sv">På svenska</a>
+</footer>
+{% else %}
 <footer class="w">
   <span>© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
   <span>org.nr 559411-1634 · Lomma, Skåne</span>
@@ -73,6 +88,7 @@
   <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; plattform → Dignami ↗</a>
   <a href="/" hreflang="en" lang="en">In English</a>
 </footer>
+{% endif %}
 {% else %}
 <footer>
   <div class="wrap foot">

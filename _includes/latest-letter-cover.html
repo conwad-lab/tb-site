@@ -4,13 +4,13 @@
 {%- assign titlelang = ' lang="sv"' -%}{%- if latest.lang == "en" -%}{%- assign titlelang = "" -%}{%- endif -%}
 {%- if latest -%}
   {%- if include.lang == "en" -%}
-    {%- assign aria = "Latest letter" -%}{%- assign heading = "Latest letter (in Swedish)" -%}{%- assign cta = "Read the letter" -%}{%- assign all = "All letters" -%}{%- assign subscribe = "Subscribe" -%}{%- assign leadlang = ' lang="sv"' -%}
+    {%- assign aria = "Latest letter" -%}{%- assign heading = "Latest letter (in Swedish)" -%}{%- assign cta = "Read the letter" -%}{%- assign all = "All letters" -%}{%- assign allurl = "/beyond/en/" -%}{%- assign subscribe = "Subscribe" -%}{%- assign leadlang = ' lang="sv"' -%}
     {%- if latest.lang == "en" -%}{%- assign heading = "Latest letter" -%}{%- assign leadlang = "" -%}{%- endif -%}
   {%- else -%}
-    {%- assign aria = "Senaste brevet" -%}{%- assign heading = "Senaste brevet" -%}{%- assign cta = "Läs brevet" -%}{%- assign all = "Alla nummer" -%}{%- assign subscribe = "Prenumerera" -%}{%- assign leadlang = "" -%}
+    {%- assign aria = "Senaste brevet" -%}{%- assign heading = "Senaste brevet" -%}{%- assign cta = "Läs brevet" -%}{%- assign all = "Alla nummer" -%}{%- assign allurl = "/beyond/" -%}{%- assign subscribe = "Prenumerera" -%}{%- assign leadlang = "" -%}
   {%- endif -%}
   <section class="brev w" id="beyond">
     <a class="cover" href="{{ latest.url | relative_url }}" aria-label="{{ aria }}: {{ latest.title | escape }}">{% if latest.image %}<img src="{{ latest.image | relative_url }}" alt="" width="1200" height="630" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">{% else %}<span class="ca" aria-hidden="true">&amp;</span><span class="ct">&amp; Beyond · {{ latest.date | date: '%Y' }}</span><span class="ch"{{ titlelang }}>{{ latest.title | escape }}</span>{% if latest.lead %}<span class="cs"{{ leadlang }}>{{ latest.lead | escape }}</span>{% endif %}<span class="cm">Transformation &amp; Beyond</span>{% endif %}</a>
-    <div><p class="tag">{{ heading }}</p>{% if include.lang == "en" %}<p>Week {{ latest.week }} · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>{% endif %}<h2 translate="yes"{{ titlelang }}>{{ latest.title | escape }}</h2>{% if latest.lead %}<p translate="yes"{{ leadlang }}>{{ latest.lead | escape }}</p>{% endif %}<p class="lk"><a href="{{ latest.url | relative_url }}">{{ cta }} →</a><a href="{{ '/beyond/' | relative_url }}">{{ all }}</a><a href="{{ '/prenumerera/' | relative_url }}">{{ subscribe }}</a></p></div>
+    <div><p class="tag">{{ heading }}</p>{% if include.lang == "en" %}<p>Week {{ latest.week }} · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>{% endif %}<h2 translate="yes"{{ titlelang }}>{{ latest.title | escape }}</h2>{% if latest.lead %}<p translate="yes"{{ leadlang }}>{{ latest.lead | escape }}</p>{% endif %}<p class="lk"><a href="{{ latest.url | relative_url }}">{{ cta }} →</a><a href="{{ allurl | relative_url }}">{{ all }}</a><a href="{{ '/prenumerera/' | relative_url }}">{{ subscribe }}</a></p></div>
   </section>
 {%- endif -%}
