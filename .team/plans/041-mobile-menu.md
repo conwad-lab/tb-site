@@ -17,7 +17,7 @@ Also Judge N2 on 040: on an English issue page the `nav-r` link "& Beyond" goes 
 Touches the price block: no. Booking CTA: no. Footer: no.
 
 ## Baseline
-`master` at 99623b6 (#120): Test before commit exits 0; `bin/test-*.py` green. No Jekyll here; the Builder takes before-shots at 390×844 and 1440×900.
+`master` at 99623b6 (#120), run by the Coordinator 2026-11-30 before handing off: Test before commit exits 0; `bin/test-*.py` green; Jekyll 4.4.1 build; Playwright screenshots of `/`, `/sv/`, `/beyond/`, `/beyond/en/` at 1440×900 and 390×844 (first screen, and full page after scrolling) on branch `evidence/041-baseline` (870140a, folder `baseline-041/`). At 390 px the header wraps to four rows (name; three links; two links; SV | EN) above the hero. Link check on the same build: every same-origin link 200 (`/`, `/sv/`, both archives, both #1 issue pages, `/beyond/feed.xml`, `/prenumerera/`, all `#` anchors); external links (cal.com, dignami.com, mondmodel.com, the r2.dev memo PDF) **not checked**: the planning container's network blocks them. Google Fonts are blocked there too, so the shots use fallback fonts; the Builder's before/after pair must come from one environment.
 
 ## Estimate
 size: S
@@ -115,3 +115,6 @@ Must not: commit or push; touch any file not under May touch; add dependencies; 
 
 ## Out of scope
 - Issue-page header beyond the N2 link, `404.html`, `/prenumerera/`.
+
+## Plan attack
+- Codex M1 (#122, baseline missing before planning): changed in plan — the Baseline section now records the screenshots, the build and the link check run on master before hand-off.
