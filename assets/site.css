@@ -27,7 +27,10 @@ h1,h2,h3,.gap > div,.band,.qs li,.price,.hand p:first-child{font-family:var(--hf
 .lang-switch a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
 .lang-switch a:hover,.lang-switch a[aria-current="page"]{border-color:var(--red)}
 .lang-switch a[aria-current="page"]{font-weight:700}
+.menu{display:contents}
+.menu-btn{display:none}
 @media(max-width:860px){.top{flex-wrap:wrap;height:auto;padding-top:16px;gap:4px 20px;background:var(--blue)}.top nav{flex-wrap:wrap;gap:0 20px;font-size:14px}.top nav a{padding:8px 0}}
+@media(max-width:860px){.js-menu .top{flex-wrap:nowrap;height:72px;padding-top:0}.js-menu .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:inherit;font-size:15px;font-weight:600;color:var(--on-blue);background:transparent;border:1px solid var(--on-blue);border-radius:0;cursor:pointer}.js-menu .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;padding:4px 16px 20px;background:var(--blue)}.js-menu .menu.open{display:flex}.js-menu .menu nav{flex-direction:column;gap:0;font-size:17px}.js-menu .menu nav a{padding:12px 0;min-height:44px;box-sizing:border-box}.js-menu .menu .lang-switch{font-size:16px;gap:16px;padding-top:8px}.js-menu .menu .lang-switch a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}}
 
 /* hero: navy field, red ampersand, film */
 .hero{position:relative;isolation:isolate;background:var(--blue);color:var(--on-blue);min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:clamp(24px,4vh,48px);overflow:hidden}

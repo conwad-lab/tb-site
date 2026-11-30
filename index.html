@@ -34,8 +34,11 @@
 
 <header class="top w">
   <a class="name" href="/">Transformation &amp; Beyond</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+  <div class="menu" id="site-menu">
   <nav aria-label="Primary"><a href="#praktiken">What we do</a><a href="#arbetssatt">How we work</a><a class="keep" href="#review">The review</a><a class="keep" href="#grundaren">Who you get</a><a class="keep" href="/beyond/en/">&amp; Beyond</a></nav>
   <p class="lang-switch"><a href="/sv/" hreflang="sv" lang="sv" aria-label="Svenska">SV</a><span aria-hidden="true">|</span><a href="/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a></p>
+  </div>
 </header>
 
 <main>
@@ -205,5 +208,6 @@ if (CALCOM_URL) { var b = document.getElementById('book-cta'); if (b) { b.href =
   "makesOffer": {"@type": "Offer", "name": "AI Value Review", "price": "75000", "priceCurrency": "SEK", "description": "Fixed-scope two-week AI value review for the leadership team: up to six leadership interviews, agentic-maturity assessment, gap analysis against six questions, management decision memo with resolvable citations."}
 }
 </script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>
