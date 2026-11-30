@@ -1,6 +1,6 @@
 ---
 id: 043
-verdict: request-changes
+verdict: approve
 ---
 
 # Review 043 — A hamburger icon for the mobile menu
@@ -39,6 +39,11 @@ Merge route: `merge: auto`. No Human-merge path touched: the diff is the button 
 - tests run: `check_html.py` over every `*.html` (exit 0); `bin/test-*.py` ×9 ok; Jekyll 4.4.1 build; Playwright Chromium at 390 × 844 (closed, open, Escape, outside tap, accessible name, alignment, reduced motion, no JS) and 1440 × 900 on `/`, `/sv/`, `/beyond/`, `/beyond/en/`. External hosts not checked (session network); the same-origin link set is unchanged from 041, where all returned 200.
 - tried to break: the hidden label must stay in the accessibility tree (clip, not `display:none`) — `getByRole` finds it; the padding override comes later at equal specificity, so 4 px top and 20 px bottom from 041 stay; `.vh` is a new global class with no other user on master; the cross depends only on the attribute `assets/menu.js` already sets, so no script change was needed.
 - scope vs story: matches story 043 and its plan; the hero padding (nit 3 on 041) is out of scope as the story says.
+
+## Round 2 — 2026-11-30, head 36d9f96
+- M1 (sync gate): valid — fixed. The Builder merged master b257668 (042) into the branch; `git merge-base --is-ancestor origin/master 36d9f96` holds. The diff from my round-1 head 2291850 is exactly 042's files plus three lines in the response file; nothing of 043 changed.
+- Rerun on 36d9f96: `check_html.py` exit 0; all nine `bin/test-*.py` ok; Jekyll 4.4.1 build; the same Playwright pass on all four pages: button 44 × 44 found by name, cross on open, panel link x=20 = name x=20, Escape returns focus, outside tap closes, reduced motion `0s`, 1440 button `display:none` with nav visible, no-JS shows 5 links. Codex review state on 36d9f96: completed, no findings. `pr-check` and `agent-team-auto` green.
+- Verdict: approve.
 
 ## Papercuts
 
