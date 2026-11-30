@@ -1,7 +1,6 @@
 ---
 id: 041
 title: "A menu button on mobile"
-parked-until: 040
 ---
 
 ## Outcome
@@ -20,6 +19,7 @@ Conny's ORDER row "& Beyond på engelska och språkval" (2026-11-29), story 3 of
 - [ ] Without JavaScript the links are visible as today (the button is hidden until the script runs).
 - [ ] The script is inline in the page (or one same-origin file), no third-party script, no new font; AA contrast for the button and the panel.
 - [ ] Screenshots at 390×844 closed and open on the four pages, and at 1440×900; Test before commit green.
+- [ ] Judge N2 on 040: on an English issue page the header link "& Beyond" goes to `/beyond/en/`.
 - [ ] Price, Cal.com URL, contact address, founder claims and CNAME unchanged.
 
 ## Out of scope
@@ -33,5 +33,6 @@ On phones the header becomes a name and a menu button that opens the links and t
 
 ## Log
 - 2026-11-29 the Coordinator's thread: written from the Kö row "& Beyond på engelska och språkval", story 3 of 3; parked until 040 merges, since both change the same header lines. Plan written after 040 merges.
+- 2026-11-30 unparked (040 merged as #120). Plan written; folds in Judge N2 and N3 on 040. The plan reads "inga nya skript" as no external script and uses one same-origin file.
 
 — Coordinator (Claude) on behalf of Conny

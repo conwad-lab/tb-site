@@ -33,5 +33,6 @@ A small "SV | EN" in the header of the home pages, the & Beyond archives and eve
 
 ## Log
 - 2026-11-29 the Coordinator's thread: written from the Kö row "& Beyond på engelska och språkval", story 2 of 3, after 039 merged (#117). builder codex-cli.
+- 2026-11-30 merged as #120 (08.03), on Conny's yes. Judge nits N2 (English issue's "& Beyond" link) and N3 (tap targets) folded into 041. Signal: not checked live yet.
 
 — Coordinator (Claude) on behalf of Conny
