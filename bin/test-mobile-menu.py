@@ -63,7 +63,8 @@ require(issue_nav and "'/beyond/en/' | relative_url" in issue_nav[1],
 
 path = "assets/menu.js"
 script = read(path)
-for token in ("aria-expanded", "Escape", "btn.focus()", "classList.add('js-menu')"):
+for token in ("aria-expanded", "Escape", "btn.focus()", "classList.add('js-menu')",
+              "!menu.contains(e.target)", "!btn.contains(e.target)"):
     require(token in script, path, f"missing {token!r}")
 require("http" not in script, path, "unexpected http reference")
 

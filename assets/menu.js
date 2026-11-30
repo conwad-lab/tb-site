@@ -20,4 +20,7 @@
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) set(false);
   });
+  document.addEventListener('click', function (e) {
+    if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
 })();
