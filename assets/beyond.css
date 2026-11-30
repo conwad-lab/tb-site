@@ -21,6 +21,8 @@ body > header{background:var(--navy);color:var(--on-navy)}
 .nav-r{display:flex;gap:32px;align-items:center;font-size:14px;font-weight:500}
 .nav-r a{text-decoration:none;color:var(--on-navy);border-bottom:2px solid transparent;padding-bottom:2px}
 .nav-r a:hover{color:var(--on-navy);border-color:var(--red)}
+.nav-r .lang-switch{display:flex;gap:8px;align-items:center;margin:0}
+.nav-r .lang-switch a[aria-current="page"]{font-weight:700;border-color:var(--red)}
 
 .eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 22px;display:flex;gap:14px;align-items:center;line-height:1.4}
 .eyebrow::after{content:"";height:1px;flex:1;background:var(--hair)}
