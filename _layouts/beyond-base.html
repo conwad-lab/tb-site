@@ -21,11 +21,11 @@
 <meta property="og:site_name" content="Transformation &amp; Beyond">
 {%- assign share_image = page.image | default: '/assets/og-1200x630.png' | absolute_url | escape %}
 <meta property="og:image" content="{{ share_image }}">
-{%- unless page.image %}
+{%- if page.archive_home or page.image == nil %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Transformation &amp; Beyond — The AI Value Review">
-{%- endunless %}
+<meta property="og:image:alt" content="{{ page.image_alt | default: 'Transformation & Beyond — The AI Value Review' | escape }}">
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ share_image }}">
 {%- unless en %}
@@ -71,7 +71,7 @@
 {% else %}
 <header>
   <div class="wrap nav">
-    <a class="mark" href="{{ '/' | relative_url }}">Transformation <span>&amp;</span> Beyond</a>
+    <a class="mark" href="{% if en %}/{% else %}/sv/{% endif %}">Transformation <span>&amp;</span> Beyond</a>
     <nav class="nav-r" aria-label="& Beyond">
       {% if en %}<a href="{{ '/beyond/en/' | relative_url }}">&amp; Beyond</a>{% else %}<a href="{{ '/beyond/' | relative_url }}">&amp; Beyond</a>{% endif %}
       {{ lang_switch }}
@@ -98,14 +98,14 @@
   <span>org.nr 559411-1634 · Lomma, Skåne</span>
   <a href="/beyond/feed.xml">RSS</a>
   <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; plattform → Dignami ↗</a>
-  <a href="/" hreflang="en" lang="en">In English</a>
+  <a href="{{ en_url | relative_url }}" hreflang="en" lang="en">In English</a>
 </footer>
 {%- endif %}
 {% else %}
 <footer>
   <div class="wrap foot">
     <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" style="display:inline-block;vertical-align:-4px"><g fill="#F8F6F1"><rect x="12" y="6" width="4" height="18"/><rect x="4" y="12" width="18" height="6"/></g><rect x="22" y="12" width="6" height="6" fill="#CF2318"/></svg>&ensp;© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
-    <span class="mono">reg. no 559411-1634 · Lomma, Sweden</span>
+    <span class="mono">{% if en %}reg. no 559411-1634 · Lomma, Sweden{% else %}org.nr 559411-1634 · Lomma, Skåne{% endif %}</span>
     <span><a href="{{ '/beyond/feed.xml' | relative_url }}">RSS</a></span>
   </div>
 </footer>
