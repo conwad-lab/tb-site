@@ -1,6 +1,6 @@
 ---
 id: 042
-verdict: request-changes
+verdict: approve
 ---
 
 # Review 042 — Make both & Beyond language editions visible
@@ -57,5 +57,36 @@ PR: #125 · 2026-11-30 · code head 1fb99bc (1fb99bc18de1dc1735cbe8ee7d002334c11
 2026-11-30 | reviewer | batched curl link check blocked by the tool allowlist | one URL per call; LinkedIn listed as not checked (999) | open
 2026-11-30 | reviewer | no story or plan for 042 (owner-ordered audit fixes went straight to a PR) | acceptance criteria taken from the PR body; nit asks the Coordinator for a retroactive story | open
 2026-11-30 | reviewer | the previous Judge pass could not write this file (allowlist denied the write); this run repeats the review | Write tool for the review file, gh with --body-file | fixed
+
+— Judge (Claude) on behalf of Conny Wadbro
+
+## Re-judge 2026-11-30 — head b7165cb (b7165cb2a1c6fc98f10a4db057b6e48b1864aa82)
+
+**Verdict: approve.** Route [J9] (on the Judge's word) as decided above: `merge: auto`, no Human-merge path, not a rulebook story, no § Human approval exception.
+
+Scope of this round: only the delta since review commit 75da2c2, i.e. the merge commit b7165cb (parents 75da2c2 and master 1f9c56b), the Builder's response file, the four new screenshots, the Codex receipt on b7165cb and the checks. The code reviewed in round 1 is unchanged: `git diff --name-only 75da2c2 b7165cb` lists only `.team/ORDER.md`, `.team/backlog/043-hamburger-icon.md`, `.team/plans/043-hamburger-icon.md` (all identical to master: absent from `git diff origin/master...b7165cb`), the response file and `.team/screenshots/beyond-launch/{1440,390}-home-{en,sv}.png`. No file outside `.team/` changed in this round.
+
+### Previous round's answers
+- **M1 · merge master** — `fixed in b7165cb`. `git merge-base --is-ancestor origin/master b7165cb` → true (master 1f9c56b, re-fetched 2026-11-30 right before this post). Clean merge, no conflict; `mergeStateStatus: CLEAN`. **valid — fixed.**
+- **S1 · home-page screenshots** — `fixed in b7165cb`. Four full-page shots viewed: `1440-home-en.png` (1440×10371), `1440-home-sv.png` (1440×11168), `390-home-en.png` (390×11013), `390-home-sv.png` (390×11569). The latest-letter block on each shows the 2026-48 cover with the link row: English home "Read the letter → · All letters · Läs på svenska · Subscribe"; Swedish home "Läs brevet → · Alla nummer · Read in English · Prenumerera". The extra inline-block link sits on the same row at 1440 and wraps cleanly at 390; no horizontal overflow at either width. Target verified by source: `_includes/latest-letter-cover.html:18-22` emits `latest.alt_url`, and both 2026-48 issues carry `alt_url:` pointing at each other (`_beyond/2026-48-*.md:8`). **valid — fixed.** (Crop/zoom of the shots was blocked by the tool allowlist in this session; the row is legible in the full-page images at native size.)
+- Nits from round 1 stand as nits (no story/plan file for 042; stale commit link in the PR body; Liquid style; `relative_url` on the mark link). None blocks.
+
+### Codex
+- Round 2 receipt 12:41Z on `b7165cb2a1`: "Didn't find any major issues"; review state `commit_sha: b7165cb…, has_any_findings: false, status: completed`. The last commit outside `.team/reviews/**` (b7165cb, screenshots and board files) therefore has a finished Codex review with no P0/P1 or M/S. Nothing to rule on; no disputes.
+
+### Gates on b7165cb
+| Gate | Evidence | Result |
+|---|---|---|
+| `pr-check` (required) | run 46420856424, `pull_request`, head b7165cb, created 12:40:16Z, success | green |
+| `agent-team-auto` | run 46420852107, `pull_request_target`, head b7165cb, success; `merge` job skipped (no merge line yet, as designed) | green |
+| PR ready | `isDraft: false`; both runs are on the current head | pass |
+| HTML check (Judge) | `find … *.html \| xargs python3 .github/scripts/check_html.py` on b7165cb → exit 0 | pass |
+| Repository tests (Judge) | `bin/test-beyond-en-archive.py`, `test-beyond-palette.py`, `test-check-html.py`, `test-hero-core-words.py`, `test-hero-first-screen.py`, `test-hero-motion.py`, `test-lang-switch.py`, `test-mobile-menu.py` on b7165cb → all exit 0 | pass |
+| Sync gate [J8] | story 043 in flight (`feat/043-hamburger-icon`); `origin/master` = 1f9c56b after fetch; head contains it | pass |
+| Hard rails | no change outside `.team/` since round 1; price, Cal.com URL, contact address, founder claims, `CNAME`, `_config.yml`, `.github/`, `.claude/`, `AGENTS.md`, `.team/team.md` untouched | pass |
+| Jekyll build, Playwright | **not run here** (unavailable in this session, as in round 1); relied on the Builder's build, the twelve screenshots and `pr-check` | not checked here |
+
+### Merge request
+This review commit moves the head by one `.team/reviews/**`-only commit. Per [J9] the merge line is posted as a separate comment pinned to that resulting head once its checks settle: `Judge approve, head <sha>` with `agent-team-merge: <sha>`. No direct merge is run.
 
 — Judge (Claude) on behalf of Conny Wadbro
