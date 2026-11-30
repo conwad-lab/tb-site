@@ -7,6 +7,7 @@ week: 48
 lang: en
 alt_url: /beyond/2026-48-anthropic-intervjuade-58-bolag/
 image: /assets/beyond/nr1/en/omslag.png
+substack: "https://beyondbrev.substack.com/p/anthropic-interviewed-58-companies"
 ---
 <figure>
   <img style="width:100%;height:auto" src="{{ '/assets/beyond/nr1/en/omslag.png' | relative_url }}" width="1200" height="630" alt="Cover of the newsletter &amp; Beyond #1 on a navy background: grey lines circling in separate, bounded pockets, and a red line running straight through all the pockets. The headline reads Anthropic interviewed 58 companies. Most of the obstacles they named came from inside.">
@@ -18,4 +19,4 @@ image: /assets/beyond/nr1/en/omslag.png
   <source src="{{ '/assets/beyond/nr1/en/film-granskningstid-landskap.mp4' | relative_url }}" type="video/mp4">
 </video>
 
-**[Find the English edition of #1 on & Beyond’s Substack →](https://beyondbrev.substack.com/)**
+**[Read the full issue on Substack →]({{ page.substack }})**
