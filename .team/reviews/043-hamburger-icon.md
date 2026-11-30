@@ -1,6 +1,6 @@
 ---
 id: 043
-verdict: approve
+verdict: request-changes
 ---
 
 # Review 043 — A hamburger icon for the mobile menu
@@ -10,7 +10,7 @@ PR: #128 · 2026-11-30 · head f209276 (code 8ffd2a4 + response file); branch ho
 Merge route: `merge: auto`. No Human-merge path touched: the diff is the button line in `index.html`, `sv/index.html` and both archive headers in `_layouts/beyond-base.html`, three added lines in `assets/site.css`, `bin/test-mobile-menu.py` (button strings only), the new `bin/test-menu-icon.py` and the response file. `assets/menu.js`, price, Cal.com URL, contact address, founder claims, footers, `CNAME` and `_config.yml` unchanged. The Judge merges on its word (CLOUD.md § Judge 5, J9); in this project the merge line follows Conny's yes on a decision card.
 
 ## Must fix
-- none
+- M1 sync gate (CLOUD.md § Judge 5, J8) — story 042 merged to master as b257668 (#125) after this branch was cut, and it changes `_layouts/beyond-base.html`, `beyond/index.html` and `beyond/en/index.html`, the same layout this PR edits. The head does not contain master (`git merge-base --is-ancestor origin/master df15366` fails). Fix: merge master into `feat/043-hamburger-icon`, rerun Test before commit, every `bin/test-*.py` and the 390/1440 Playwright pass on `/beyond/` and `/beyond/en/`, then ask for the Judge again. Everything else in this review stands; with M1 fixed and the checks green on the new head, this is an approve.
 
 ## Should fix
 - none
