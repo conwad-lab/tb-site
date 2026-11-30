@@ -27,7 +27,7 @@ def check_home(path, label):
     header = re.search(r'<header class="top w">(.*?)</header>', source, re.S)
     button = (
         '<button class="menu-btn" type="button" aria-expanded="false" '
-        f'aria-controls="site-menu" hidden>{label}</button>'
+        f'aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">{label}</span></button>'
     )
     opening = '<div class="menu" id="site-menu">'
     if header:
@@ -54,7 +54,7 @@ for value in ("75 000 SEK ex VAT", "contact@transformationbeyond.se",
 path = "_layouts/beyond-base.html"
 layout = read(path)
 for token, count in (('class="menu-btn"', 2), ('id="site-menu"', 2),
-                     (">Menu</button>", 1), (">Meny</button>", 1)):
+                     ('<span class="vh">Menu</span></button>', 1), ('<span class="vh">Meny</span></button>', 1)):
     require(layout.count(token) == count, path, f"expected {count} occurrence(s) of {token!r}")
 require("'/assets/menu.js' | relative_url" in layout, path, "missing relative menu script URL")
 issue_nav = re.search(r'<nav class="nav-r"[^>]*>(.*?)</nav>', layout, re.S)
