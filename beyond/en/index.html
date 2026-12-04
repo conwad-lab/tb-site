@@ -1,0 +1,44 @@
+---
+layout: beyond-base
+archive_home: true
+image: /assets/beyond/archive-en-1200x630.png
+image_alt: "& Beyond, a weekly letter by Conny Wadbro on AI, decisions and work in Nordic companies."
+lang: en
+alt_url: /beyond/
+title: "& Beyond"
+description: "& Beyond is Conny Wadbro's weekly letter on the borderland between technology and business: AI, governance and the work around it. In English and Swedish every Monday."
+---
+<section class="archive">
+  <div class="hero w">
+    <p class="tag">Weekly letter · Every Monday · In English and Swedish</p>
+    <h1>&amp; Beyond</h1>
+    <div class="hero-foot"><p>A weekly letter on the borderland between technology and business: what the week's studies and reports mean for a Nordic leadership team. Written by <a href="https://www.linkedin.com/in/connywadbro/">Conny Wadbro</a>, Transformation &amp; Beyond.</p></div>
+  </div>
+  <div class="archive-body w">
+    <form class="archive-signup" action="https://beyondbrev.substack.com/subscribe" method="get">
+      <label for="signup-email-en">Your email address</label>
+      <div>
+        <input id="signup-email-en" type="email" name="email" required autocomplete="email" aria-describedby="signup-note-en">
+        <button type="submit">Subscribe</button>
+      </div>
+      <p id="signup-note-en">The letter is sent via Substack. You confirm your subscription there.</p>
+    </form>
+
+    {%- assign letters = site.beyond | where: "lang", "en" | sort: "date" | reverse %}
+    {%- if letters.size > 0 %}
+    <ol class="archive-issues">
+      {%- for l in letters %}
+      <li>
+        <a href="{{ l.url | relative_url }}">
+          <span class="wk">{{ l.year }} · week {{ l.week }} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d %B %Y" }}</time></span>
+          <span class="t">{{ l.title | escape }}</span>
+          {%- if l.lead %}<span class="d">{{ l.lead | escape }}</span>{% endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- else %}
+    <p class="empty">The first English issue is posted here once it is published.</p>
+    {%- endif %}
+  </div>
+</section>

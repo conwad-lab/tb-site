@@ -10,7 +10,7 @@ layout: null
   <id>{{ '/beyond/' | absolute_url }}</id>
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <author><name>Conny Wadbro</name></author>
-  {%- assign letters = site.beyond | sort: "date" | reverse %}
+  {%- assign letters = site.beyond | where_exp: "l", "l.lang != 'en'" | sort: "date" | reverse %}
   {%- for l in letters limit: 20 %}
   <entry>
     <title>{{ l.title | xml_escape }}</title>
