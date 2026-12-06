@@ -30,7 +30,7 @@ description: "& Beyond is Conny Wadbro's weekly letter on the borderland between
       {%- for l in letters %}
       <li>
         <a href="{{ l.url | relative_url }}">
-          <span class="wk">{{ l.year }} · week {{ l.week }} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d %B %Y" }}</time></span>
+          <span class="wk">{% if l.kind == 'sunday-column' %}Sunday column{% else %}{{ l.year }} · week {{ l.week }}{% endif %} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d %B %Y" }}</time></span>
           <span class="t">{{ l.title | escape }}</span>
           {%- if l.lead %}<span class="d">{{ l.lead | escape }}</span>{% endif %}
         </a>
