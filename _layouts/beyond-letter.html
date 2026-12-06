@@ -4,7 +4,7 @@ layout: beyond-base
 <article class="letter">
   <div class="wrap">
     <header class="letter-head">
-      <p class="eyebrow">&amp; Beyond · {% if page.kind == 'sunday-column' %}Sunday column{% else %}{{ page.year }} {% if page.lang == "en" %}week{% else %}vecka{% endif %} {{ page.week }}{% endif %}</p>
+      <p class="eyebrow">&amp; Beyond · {% if page.kind == 'sunday-column' %}{% if page.lang == 'en' %}Sunday column{% else %}Söndagskrönika{% endif %}{% else %}{{ page.year }} {% if page.lang == "en" %}week{% else %}vecka{% endif %} {{ page.week }}{% endif %}</p>
       <h1>{{ page.title | escape }}</h1>
       {%- if page.lead %}
       <p class="lead">{{ page.lead | escape }}</p>

@@ -8,7 +8,7 @@ image: /assets/beyond/sunday-column/en/offer-case.png
 substack: "https://beyondbrev.substack.com/p/when-does-my-second-brain-become"
 ---
 <figure style="margin-inline:0">
-  <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/sunday-column/en/header.png' | relative_url }}" width="1440" height="320" alt="&amp; Beyond">
+  <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/sunday-column/en/header.png' | relative_url }}" width="1440" height="320" alt="">
 </figure>
 
 I keep a second brain. It’s where I put articles, research and notes from my work. Its best days are when a new question sends me back to something I’d forgotten I’d saved, especially if it makes trouble for a theory I was quite pleased with. Finding more reasons to agree with myself has never been the hard part.
@@ -33,6 +33,7 @@ The next colleague who picks up a similar deal can ask both questions in the fir
 
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/sunday-column/en/offer-case.png' | relative_url }}" width="1440" height="669" loading="lazy" alt="Illustrative sales quote example: a colleague challenges the original pricing-authority explanation and adds a second possibility, that the deal was a renewal with terms already agreed. The next colleague tests both.">
+  <figcaption><a href="{{ '/assets/beyond/sunday-column/en/offer-case.png' | relative_url }}">Open the diagram at full size</a></figcaption>
 </figure>
 
 That’s my test for a shared memory. Can the next person find the cases, see what the objection changed and pick up the unfinished question without waiting for me?
@@ -47,4 +48,4 @@ I can find something worth keeping in the middle of the night. A colleague can s
 
 **Further reading:** In [Scott Snyder’s four scenarios for AI in 2030](https://knowledge.wharton.upenn.edu/article/four-scenarios-for-ai-in-2030/), one recommendation spans several possible futures: make the organisation’s knowledge usable by people and AI agents alike, with clear ownership and permissions.
 
-[Read in Swedish on Substack](https://beyondbrev.substack.com/p/vad-hander-nar-min-second-brain-blir)
+<p><a hreflang="sv" href="https://beyondbrev.substack.com/p/vad-hander-nar-min-second-brain-blir">Read in Swedish on Substack</a></p>
