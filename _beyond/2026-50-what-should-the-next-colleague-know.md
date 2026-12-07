@@ -14,6 +14,8 @@ image: /assets/beyond/nr2/en/beyond-02-cover-en.png
 
 A caseworker in a Danish municipality wanted a summary of two medical reports. The caseworker put them into ChatGPT, along with the resident’s name. At an after-school programme, a staff member uploaded pictures of children to make football-themed images ahead of a World Cup. These were two of at least 77 incidents reported since 2024 by Danish public bodies, according to [TV 2’s investigation](https://nyheder.tv2.dk/samfund/2026-11-25-stort-ai-brud-af-danskeres-oplysninger-afsloeret).
 
+The caseworker needed a summary. The next colleague needs the lesson. Neither needs access to everything.
+
 Some incidents involved private or free accounts. Others involved tools the employer had approved. TV 2 does not say how the cases were split. A contract can govern what a supplier does with the information. It cannot decide for the caseworker what to include when asking for a summary.
 
 ## What were they trying to get done?
@@ -52,8 +54,6 @@ In our work on Dignami AOS, we are asking a question about financial advice: whe
 In one test, the storage system refused to delete a locked version of a file. In that test, the locked version stayed put. It did not tell us how long it would remain protected from unauthorised access. We have to do both: preserve what we need to show later and keep protecting what others are not entitled to read.
 
 I would start with one workflow. Follow the task from the person who needs help to the colleague who ought to be able to learn from it. Decide what AI can read, what the next colleague needs to see and what you must be able to show later.
-
-**The caseworker needed a summary. The next colleague needs the lesson. Not everything has to go with it.**
 
 **This week’s question:** What lesson should the next colleague be able to find without getting access to everything?
 

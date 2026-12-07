@@ -15,6 +15,8 @@ substack: "https://beyondbrev.substack.com/p/vad-ska-nasta-kollega-fa-veta-2"
 
 En handläggare i en dansk kommun ville få två läkarutlåtanden sammanfattade. Handläggaren lade in dem i ChatGPT tillsammans med invånarens namn. På en fritidsverksamhet laddade en anställd upp bilder på barn för att göra fotbollsbilder inför ett världsmästerskap. Det är två av minst 77 incidenter som danska offentliga verksamheter anmält sedan 2024, enligt [TV 2:s granskning](https://nyheder.tv2.dk/samfund/2026-11-25-stort-ai-brud-af-danskeres-oplysninger-afsloeret).
 
+Handläggaren behövde en sammanfattning. Nästa kollega behöver en lärdom. Ingen av dem behöver tillgång till allt.
+
 En del av fallen skedde på privata eller kostnadsfria konton. Andra skedde i verktyg som arbetsgivaren hade godkänt. TV 2 anger inte hur fallen fördelar sig. Ett avtal kan styra vad leverantören får göra med uppgifterna. Det kan inte avgöra åt handläggaren vad som får följa med till AI-tjänsten i en sådan förfrågan.
 
 ## Vad försökte de få gjort?
@@ -53,8 +55,6 @@ I Dignami AOS arbetar vi med en fråga för finansiell rådgivning: När AI hjä
 I ett av våra tester vägrade lagringen att radera en låst version av en fil. I det testet blev den låsta versionen kvar. Det sa inget om hur länge det förblir skyddat mot insyn. Vi behöver kunna göra båda sakerna: bevara det vi måste kunna visa i efterhand och fortsätta skydda det som inte får läsas av obehöriga.
 
 Jag skulle börja med ett enda arbetsflöde. Följ uppgiften från den som behöver hjälp till den som ska kunna lära av arbetet senare. Bestäm vad AI får läsa, vad nästa kollega behöver se och vad ni måste kunna visa i efterhand.
-
-**Handläggaren behövde en sammanfattning. Nästa kollega behöver en lärdom. Allt behöver inte följa med.**
 
 **Veckans fråga:** Vilken lärdom ska nästa kollega kunna hitta utan att få tillgång till allt?
 
