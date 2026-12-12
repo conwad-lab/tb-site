@@ -2,9 +2,9 @@
 
 This repo is worked on by an agent team. The team's rulebook, roles and templates are a pinned git submodule at `.claude/skills/agent-team/`.
 
-**Read `.claude/skills/agent-team/team/TEAM.md` now.** It tells you which role you are, what you own, and how handoffs work. Who the human is and which models run which role: `.team/team.md`.
+**Read `.claude/skills/agent-team/team/READING.md` now and the list for your role and mode; local mode: `team/TEAM.md`.** It tells you which role you are, what you own, and how handoffs work. Who the human is and which models run which role: `.team/team.md`.
 
-**Cloud mode is on** (`mode:` in `.team/team.md`): read `.claude/skills/agent-team/team/CLOUD.md` right after `TEAM.md`. Where they disagree, `CLOUD.md` wins. `AGENTS.md`, `.team/team.md`, `REVIEW.md` and `.team/roles/*` are the rulebook.
+**Cloud mode is on** (`mode:` in `.team/team.md`): your reading list is in `READING.md` as above. `AGENTS.md`, `.team/team.md`, `REVIEW.md` and `.team/roles/*` are the rulebook.
 
 ## Project conventions
 
