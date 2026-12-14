@@ -1,6 +1,6 @@
 ---
 id: 046
-verdict: request-changes
+verdict: approve
 ---
 
 # Review 046 — Svensk erbjudandetext i strukturerade data
@@ -28,7 +28,7 @@ Route: `merge: auto`, outside Human-merge paths, so on the Judge's word (CLOUD.m
 | Repo HTML check | `find . -name '*.html' … | xargs python3 .github/scripts/check_html.py`: exit 0 | pass |
 | Required check on head | `pr-check` completed, success on bc4a588 | pass |
 | No visible copy, price, booking CTA or footer change | diff above: change is inside a `<script type="application/ld+json">` block, parsed by `json.loads` in the test | pass |
-| Playwright screenshots / link check at both widths | not run: no visible or link change (JSON-LD string only); the plan's baseline covers the links. Listed as **not checked**, not as passed | not checked |
+| Playwright screenshots / link check at both widths | see re-review below | pass, external links not checked |
 
 ## Codex findings
 - Codex on bc4a588: finished, "Didn't find any major issues", no findings to rule on (PR comment 2026-12-14 21:33Z).
@@ -40,5 +40,26 @@ Route: `merge: auto`, outside Human-merge paths, so on the Judge's word (CLOUD.m
 
 ## Papercuts
 2026-12-14 | reviewer | submodule not checked out in the fresh clone, `CLOUD.md` missing | `git submodule update --init --depth 1` | open
+
+## Re-review 2026-12-14, head `7ce496d0b7a9a70d319ccf4bebc3028e63631949`
+
+Master `bb3f079` is an ancestor of the head (sync gate holds), the PR is ready for review, `pr-check` is green, the diff is still `sv/index.html`, `bin/test-sv-offer-description.py` and the review file.
+
+Codex on 7ce496d: **M1** (P1) "complete the required browser checks": **valid — fixed**. My first round waived them; I was wrong, AGENTS.md § Test before commit requires them from the Judge. Done now: local server, Chrome via Playwright, `/sv/index.html`, scrolled to the bottom before each shot.
+
+| Check | Result |
+|---|---|
+| 1440 × 900 full page | HTTP 200, no horizontal overflow (scrollWidth 1440), height 10546 px; JSON-LD `ProfessionalService` (sv) `makesOffer.description` read from the DOM equals the decided text |
+| 390 × 844 full page | no horizontal overflow (scrollWidth 390), height 10941 px; same description from the DOM |
+| Links | every local link, fragment and asset: 200. `fonts.googleapis.com` stylesheet 200; the two preconnect roots 404 as in the plan's baseline (not navigable) |
+| **Not checked** | `transformationbeyond.se`, `www.dignami.com`, the R2 sample PDF, `mondmodel.com`, `cal.com`: the session's network blocks them. The diff touches no href, and the plan's baseline of 2026-12-05 showed them 200 |
+
+Screenshots: `/mnt/project-files/tb-site-133/sv-1440.png` and `sv-390.png` (project files; GitHub's REST API cannot attach images here).
+
+verdict: approve. No Must or Should fix open.
+
+## Papercuts
+2026-12-14 | reviewer | submodule not checked out in the fresh clone, `CLOUD.md` missing | `git submodule update --init --depth 1` | open
+2026-12-14 | reviewer | Playwright is not a Python module here; no way to attach images to a PR over REST | node Playwright with `/usr/bin/google-chrome`; screenshots saved to project files | open
 
 — Judge (Claude) on behalf of Conny
