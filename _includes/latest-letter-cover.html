@@ -1,5 +1,6 @@
 {%- comment -%}Latest & Beyond letter as a cover, for both home pages (stories 025, 026). lang: "sv" (default) or "en"; the letters are Swedish, so their title and lead keep lang="sv". Renders nothing while there are no letters.{%- endcomment -%}
-{%- if include.lang == "en" -%}{%- assign pool = site.beyond | where: "lang", "en" -%}{%- if pool.size == 0 -%}{%- assign pool = site.beyond -%}{%- endif -%}{%- else -%}{%- assign pool = site.beyond | where_exp: "l", "l.lang != 'en'" -%}{%- endif -%}
+{%- assign numbered_letters = site.beyond | where_exp: "letter", "letter.kind != 'sunday-column'" -%}
+{%- if include.lang == "en" -%}{%- assign pool = numbered_letters | where: "lang", "en" -%}{%- if pool.size == 0 -%}{%- assign pool = numbered_letters -%}{%- endif -%}{%- else -%}{%- assign pool = numbered_letters | where_exp: "l", "l.lang != 'en'" -%}{%- endif -%}
 {%- assign latest = pool | sort: "date" | last -%}
 {%- assign titlelang = ' lang="sv"' -%}{%- if latest.lang == "en" -%}{%- assign titlelang = "" -%}{%- endif -%}
 {%- if latest -%}

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {%- assign page_title = page.title | default: "& Beyond" -%}
-{%- if page.collection == "beyond" -%}{%- if en -%}{%- assign full_title = page_title | append: " — & Beyond week " | append: page.week -%}{%- else -%}{%- assign full_title = page_title | append: " — & Beyond vecka " | append: page.week -%}{%- endif -%}{%- else -%}{%- assign full_title = page_title | append: " — Transformation & Beyond" -%}{%- endif -%}
+{%- if page.kind == "sunday-column" -%}{%- assign full_title = page_title | append: " — & Beyond" -%}{%- elsif page.collection == "beyond" -%}{%- if en -%}{%- assign full_title = page_title | append: " — & Beyond week " | append: page.week -%}{%- else -%}{%- assign full_title = page_title | append: " — & Beyond vecka " | append: page.week -%}{%- endif -%}{%- else -%}{%- assign full_title = page_title | append: " — Transformation & Beyond" -%}{%- endif -%}
 {%- assign desc = page.lead | default: page.description -%}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ desc | strip_html | escape }}">
