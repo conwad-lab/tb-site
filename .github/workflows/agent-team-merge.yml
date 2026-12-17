@@ -616,6 +616,10 @@ jobs:
             for wf in ${AFTER_MERGE_WORKFLOWS:-}; do
               gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref="$defb" >/dev/null 2>&1 || echo "could not dispatch $wf"
             done
+            # tb-site only (not in the agent-team asset): a merge made with GITHUB_TOKEN starts no Pages build, so ask for one (Codex M1 on #138)
+            if gh api -X POST "repos/$REPO/pages/builds" >/dev/null 2>&1; then echo "Pages build requested"; else
+              gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="agent-team-merge merged head $head but could not request a GitHub Pages build; the live site may still show the previous version." >/dev/null || true
+            fi
             case "$class" in release) what='release bump' ;; agreed) what=agreed ;; rules) what='rules, green' ;; codexj) what='codex-judged' ;; *) what='rules, tightening' ;; esac
             gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="Merged by agent-team-merge ($what): head $head" >/dev/null || true
           }
