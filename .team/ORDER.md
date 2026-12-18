@@ -82,7 +82,7 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 
 - [x] Se om sajten leder till ett första betalt samtal, (a): cookiefria klickräknare på bokningsknapparna (meny, hero, erbjudandet, bokningsbandet), egen räknare utan tredjepartsskript och utan cookie; antalet klick per knapp och dag ska gå att läsa ur repot eller sajtens egen ändpunkt, utan personuppgifter. Ingen copy, ingen länk och ingen pris- eller Cal.com-URL ändras. Beslutat av Conny 2026-12-18 ("ja tb-site egen räknare"; Förslag Mål 1/3). Planen namnger var siffrorna lagras; om en statisk sajt inte kan ta emot en räknare utan tredjepart skrivs det som "Decision needed" i `.team/notes/`, inte en gissning. 048
 - [x] Se om sajten leder till ett första betalt samtal, (b): länkkollen och läsningen av live-sidan https://transformationbeyond.se/ körs från värd-Macen så att "not checked" försvinner. Bara skript och rutin, ingen sidändring. Beslutat av Conny 2026-12-18 (samma ja). (efter a) 049
-- [ ] Se om sajten leder till ett första betalt samtal, (c): bevakning av blocket "Senaste brevet" så att `/` och `/sv/` aldrig visar ett tomt block (kontroll i `pr-check` eller ett litet test). Ingen copy ändras. Beslutat av Conny 2026-12-18 (samma ja). (efter b)
+- [x] Se om sajten leder till ett första betalt samtal, (c): bevakning av blocket "Senaste brevet" så att `/` och `/sv/` aldrig visar ett tomt block (kontroll i `pr-check` eller ett litet test). Ingen copy ändras. Beslutat av Conny 2026-12-18 (samma ja). (efter b) 050
 
 ## Förslag
 
