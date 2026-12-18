@@ -1,6 +1,7 @@
 ---
 id: 038
 title: "The core words on the first screen"
+superseded-by: "#104 (merged; built on delivery/core-words, so the board never saw a feat/038 branch)"
 ---
 
 ## Outcome
