@@ -80,6 +80,10 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 
 - [x] Svenska sidans JSON-LD: `makesOffer.description` i `sv/index.html` står på engelska ("Fixed-scope two-week AI value review for the leadership team: …"). Översätt den till svenska utan att ändra vad erbjudandet innehåller och utan att röra andra fält (pris, namn, `areaServed`, adress). Bara en översättning, men Conny sa "JSON-LD orörd" 2026-11-20 (rad 025/026), så raden kräver Connys ja innan den flyttas till Kö. Svenska sidan behåller Malmö, Lund och Skåne enligt Connys val 2026-11-23 ("Dela efter språk"). `model: light`. Vad blir publikt: svensk erbjudandetext i sökmotorernas strukturerade data på `/sv/`. (koordinatorn 2026-11-23) Conny godkände flytten till Kö 2026-12-05. — Coordinator (Codex) on behalf of Conny 046
 
+- [ ] Se om sajten leder till ett första betalt samtal, (a): cookiefria klickräknare på bokningsknapparna (meny, hero, erbjudandet, bokningsbandet), egen räknare utan tredjepartsskript och utan cookie; antalet klick per knapp och dag ska gå att läsa ur repot eller sajtens egen ändpunkt, utan personuppgifter. Ingen copy, ingen länk och ingen pris- eller Cal.com-URL ändras. Beslutat av Conny 2026-12-18 ("ja tb-site egen räknare"; Förslag Mål 1/3). Planen namnger var siffrorna lagras; om en statisk sajt inte kan ta emot en räknare utan tredjepart skrivs det som "Decision needed" i `.team/notes/`, inte en gissning.
+- [ ] Se om sajten leder till ett första betalt samtal, (b): länkkollen och läsningen av live-sidan https://transformationbeyond.se/ körs från värd-Macen så att "not checked" försvinner. Bara skript och rutin, ingen sidändring. Beslutat av Conny 2026-12-18 (samma ja). (efter a)
+- [ ] Se om sajten leder till ett första betalt samtal, (c): bevakning av blocket "Senaste brevet" så att `/` och `/sv/` aldrig visar ett tomt block (kontroll i `pr-check` eller ett litet test). Ingen copy ändras. Beslutat av Conny 2026-12-18 (samma ja). (efter b)
+
 ## Förslag
 
 Rutinen och PO skriver förslag hit, en rad var med underlaget. PO tar inte en rad härifrån förrän Conny flyttat den till **Kö** eller sagt ja.
