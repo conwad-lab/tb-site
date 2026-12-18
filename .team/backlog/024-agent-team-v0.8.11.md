@@ -1,6 +1,7 @@
 ---
 id: 024
 title: "Upgrade agent-team to v0.8.11"
+superseded-by: "#58"
 ---
 
 Rulebook story.
