@@ -18,7 +18,7 @@ Tänk dig att det är tio minuter till Kalle på julafton när driftchefen ringe
 
 Ni kanske redan har övat på ett avbrott. Öva också på att själva läget förändras. Det krävs inget angrepp för att pröva beslutsvägen. Det kan räcka att en leverantör drar tillbaka sitt besked när ni ska ta nästa steg.
 
-[Microsofts vd Satya Nadella](https://www.linkedin.com/posts/satyanadella_the-asymmetry-of-fire-and-new-physics-of-share-7540441595351908353-P5ID/) pekar på just den tidspressen: om en sårbarhet redan utnyttjas kan tiden att testa en kritisk uppdatering krympa. Det är hans bedömning, inte ett mått på hur ofta det händer. Samtidigt kan mängden som behöver granskas växa.
+Av det jag läste den veckan stack två texter ut för mig: Anthropics rapport den 15 december och Satya Nadellas inlägg på söndagen den 20 december. [Microsofts vd Satya Nadella](https://www.linkedin.com/posts/satyanadella_the-asymmetry-of-fire-and-new-physics-of-share-7540441595351908353-P5ID/) pekar på just den tidspressen: om en sårbarhet redan utnyttjas kan tiden att testa en kritisk uppdatering krympa. Det är hans bedömning, inte ett mått på hur ofta det händer. Samtidigt kan mängden som behöver granskas växa.
 
 ## Mer att granska, mindre tid att agera
 

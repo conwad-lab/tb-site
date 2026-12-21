@@ -22,7 +22,7 @@ This is where AI can change how we work. Say a draft includes an integration we'
 
 Imagine a call from your head of operations on Christmas Eve. A vulnerability in the system that takes customer orders is already being exploited. An update is available, but you haven't tested it in your environment. Deploy it and orders could stop. Wait and the damage could spread.
 
-That's the kind of time pressure [Microsoft CEO Satya Nadella](https://www.linkedin.com/posts/satyanadella_the-asymmetry-of-fire-and-new-physics-of-share-7540441595351908353-P5ID/) warns about. It's a judgement, not a measure of how often this happens. But the question is one a management team can answer in advance: who gets to say go or wait, and what do they need to know first?
+Two pieces stood out in my reading that week: Anthropic’s report on 15 December and Satya Nadella’s post on Sunday, 20 December. That's the kind of time pressure [Microsoft CEO Satya Nadella](https://www.linkedin.com/posts/satyanadella_the-asymmetry-of-fire-and-new-physics-of-share-7540441595351908353-P5ID/) warns about. It's a judgement, not a measure of how often this happens. But the question is one a management team can answer in advance: who gets to say go or wait, and what do they need to know first?
 
 The philosopher J. Adam Carter describes a simpler case in [*Who acts when the machine decides?*](https://www.tandfonline.com/doi/full/10.1080/0020174X.2026.2685308). If the cancel button appears only after an irreversible purchase, you had a button, but no way to stop the purchase.
 
