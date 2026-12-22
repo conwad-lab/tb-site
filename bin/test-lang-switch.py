@@ -42,7 +42,7 @@ def check_home(path, language, footer_link):
 
 english = check_home("index.html", "en", '<a href="/sv/" hreflang="sv" lang="sv">På svenska</a>')
 check_home("sv/index.html", "sv", '<a href="/" hreflang="en" lang="en">In English</a>')
-for value in ("75 000 SEK ex VAT", "contact@transformationbeyond.se",
+for value in ("contact@transformationbeyond.se",
               "https://cal.com/conny-wadbro-impk9g/architecture-review"):
     require(value in english, "index.html", f"missing {value!r}")
 

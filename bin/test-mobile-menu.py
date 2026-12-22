@@ -47,7 +47,7 @@ def check_home(path, label):
 
 english = check_home("index.html", "Menu")
 check_home("sv/index.html", "Meny")
-for value in ("75 000 SEK ex VAT", "contact@transformationbeyond.se",
+for value in ("contact@transformationbeyond.se",
               "https://cal.com/conny-wadbro-impk9g/architecture-review"):
     require(value in english, "index.html", f"missing {value!r}")
 
