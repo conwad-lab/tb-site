@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
+from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +32,7 @@ We compare a deal you have delivered with a bid you have coming up. What did you
 Together, sales, delivery and legal review the exceptions that could change the deal. You get a recommendation: submit the bid, change it or walk away. You also get criteria to use on the next deal.
 This is one example of a first assignment. We agree on scope, timing and price once we understand what you need. We do not replace your legal counsel.
 Experience in practice
-Two examples from my earlier career: a security offering that was changed so the customer kept control of its environment and data, and a bid process that was redesigned to bring sales, delivery and legal in earlier.""", """Book an introductory call
-→
+Two examples from my earlier career: a security offering that was changed so the customer kept control of its environment and data, and a bid process that was redesigned to bring sales, delivery and legal in earlier.""", """Book an introductory call→
 Tell us what you want to change in how you sell and deliver. Book a time or write to contact@transformationbeyond.se."""],
     "sv/index.html": ["""Vinn affärer ni kan leverera lönsamt.
 Transformation & Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar, från att sätta riktningen till att genomföra förändringen. Det gäller vilka affärer ni väljer, hur ni prissätter dem och vad ni lovar.
@@ -49,14 +49,14 @@ Vi jämför en affär ni har levererat med ett anbud ni står inför. Vad lovade
 Sälj, leverans och juridik prövar tillsammans de avsteg som kan förändra affären. Ni får en rekommendation: lämna anbudet, ändra det eller avstå. Ni får också kriterier att använda i nästa affär.
 Det är ett exempel på ett första uppdrag. Omfattning, tid och pris bestämmer vi när vi har förstått vad ni behöver. Vi ersätter inte er jurist.
 Erfarenhet i praktiken
-Två exempel ur min tidigare yrkeskarriär: ett säkerhetserbjudande som ändrades så att kunden behöll kontrollen över sin miljö och sina data, och en anbudsprocess som gjordes om så att sälj, leverans och juridik kom in tidigare.""", """Boka ett inledande samtal
-→
+Två exempel ur min tidigare yrkeskarriär: ett säkerhetserbjudande som ändrades så att kunden behöll kontrollen över sin miljö och sina data, och en anbudsprocess som gjordes om så att sälj, leverans och juridik kom in tidigare.""", """Boka ett inledande samtal→
 Berätta vad ni vill förändra i hur ni säljer och levererar. Boka en tid eller skriv till contact@transformationbeyond.se."""],
 }
 ANCHORS = {
     "index.html": ("darfor", "praktiken", "arbetssatt", "review", "efter", "grundaren", "kontakt", "book-cta"),
     "sv/index.html": ("darfor", "praktiken", "arbetssatt", "skane", "review", "efter", "grundaren", "kontakt", "book-cta"),
 }
+SUBJECT = {"index.html": "Introductory call", "sv/index.html": "Inledande samtal"}
 LETTER = (
     "In my open weekly letter, I test my own thinking against research, practical experience and the perspectives of others. "
     '<a href="{{ latest.url | relative_url }}">Read the latest issue.</a>',
@@ -100,9 +100,9 @@ for path, blocks in COPY.items():
     source = (ROOT / path).read_text(encoding="utf-8")
     page = Text()
     page.feed(source)
-    text, at = re.sub(r"\s+", "", page.text), 0
+    text, at = flat(page.text), 0
     for block in blocks:
-        found = text.find(re.sub(r"\s+", "", block), at)
+        found = text.find(flat(block), at)
         if found < 0:
             failures.append(f"{path}: approved copy missing or out of order: {flat(block)[:60]!r}")
         else:
@@ -115,6 +115,8 @@ for path, blocks in COPY.items():
             failures.append(f"{path}: dead anchor {href!r}")
     if source.count(f"var CALCOM_URL = '{CAL}';") != 1 or f"mailto:{MAIL}" not in source:
         failures.append(f"{path}: booking or contact target changed")
+    if f"mailto:{MAIL}?subject={SUBJECT[path]}" not in map(unquote, page.hrefs):
+        failures.append(f"{path}: expected the mail subject {SUBJECT[path]!r}")
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)[1])
     if "makesOffer" in ld or ld.get("email") != MAIL:
         failures.append(f"{path}: JSON-LD still holds an offer or lost the contact address")
@@ -125,7 +127,7 @@ for token in LETTER:
         failures.append(f"{INCLUDE}: expected one {token!r}")
 for path in (*COPY, INCLUDE, "_layouts/beyond-base.html"):
     for number, line in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
-        if match := OLD.search(line.replace("&nbsp;", " ")):
+        if match := OLD.search(unquote(line).replace("&nbsp;", " ")):
             failures.append(f"{path}:{number}: trace of the former offer: {match[0]!r}")
 
 if failures:
