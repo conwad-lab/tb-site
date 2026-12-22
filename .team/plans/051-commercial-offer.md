@@ -40,7 +40,7 @@ The new body strings are verbatim in the story.
 |---|---|---|
 | h1 sv | AI-rådgivning för ledningsgruppen — affär, juridik och AI hos en rådgivare. | Vinn affärer ni kan leverera lönsamt. |
 | h1 en | Commercial excellence, law and AI — in one advisor, not three consultancies. | Win business you can deliver profitably. |
-| Hero text, both | two paragraphs and the Dignami line | the two approved intro paragraphs |
+| Hero text, both, now `#darfor` | two paragraphs and the Dignami line | the two approved intro paragraphs |
 | Booking label en | Book a scoping call | Book an introductory call |
 | Booking label sv | Boka ett inledande samtal | unchanged |
 | Menu sv | Genomlysningen · Vem du får | Ett sätt att börja · Erfarenhet |
@@ -59,7 +59,7 @@ The new body strings are verbatim in the story.
 | Removed | Dignami proof band, sketch and "gap" line, six questions and roles, the Skåne section, link to the sample memo | — |
 
 ## Steps
-1. Edit the files above. 2. Test before commit and every `bin/test-*.py`. 3. Jekyll build, screenshots after scrolling to the bottom, overflow check, link and anchor check. 4. Diff the built site against the baseline: only the home pages, the two archive menus, CSS, the share image and the feed's build time may differ.
+1. Edit the files above. 2. Test before commit and every `bin/test-*.py`. 3. Jekyll build, then on `/` and `/sv/` at both sizes: a first-viewport screenshot with the measured top of the booking band above the fold, full-page screenshots after scrolling to the bottom, overflow check, link and anchor check. 4. Diff the built site against the baseline: only the home pages, the two archive menus, CSS, the share image and the feed's build time may differ.
 
 ## Tests
 - `bin/test-home-offer.py`: approved copy verbatim and in order, anchors, booking and contact targets, no trace of the former offer.
@@ -73,5 +73,8 @@ The new body strings are verbatim in the story.
 - See the story. "Understand · Rethink · Rebuild" / "Förstå · Ompröva · Bygg om" stays as part of the visual identity.
 
 ## Plan attack
+Codex on PR #148, head dbff45b, two findings:
+- M1 (`#darfor` has no new target) — changed in plan: the id moves to the approved intro paragraphs in the hero on both pages; `bin/test-home-offer.py` checks it.
+- M2 (no check that the booking band shows on the first screen) — changed in plan: step 3 measures the band's top in the first viewport at both sizes on both pages.
 
 — Architect (Claude) on behalf of Conny Wadbro
