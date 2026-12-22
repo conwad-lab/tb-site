@@ -84,6 +84,8 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 - [x] Se om sajten leder till ett första betalt samtal, (b): länkkollen och läsningen av live-sidan https://transformationbeyond.se/ körs från värd-Macen så att "not checked" försvinner. Bara skript och rutin, ingen sidändring. Beslutat av Conny 2026-12-18 (samma ja). (efter a) 049
 - [x] Se om sajten leder till ett första betalt samtal, (c): bevakning av blocket "Senaste brevet" så att `/` och `/sv/` aldrig visar ett tomt block (kontroll i `pr-check` eller ett litet test). Ingen copy ändras. Beslutat av Conny 2026-12-18 (samma ja). (efter b) 050
 
+- [x] Nytt huvudlöfte på `/` och `/sv/`: den av Conny godkända tvåspråkiga texten ("Vinn affärer ni kan leverera lönsamt." / "Win business you can deliver profitably.") ersätter The AI Value Review som huvudlöfte. Prisblocket 75 000 kr och två veckor tas bort från sidan, metadata och JSON-LD, utan ny fast prissättning. Påståendena om grundaren i den godkända texten är Connys egna och får publiceras. Cal.com-URL:en, kontaktadressen, adresser, språkväxling, nyhetsbrev, arkiv, RSS och visuell identitet är oförändrade. Publiceringsorder av Conny 2026-12-22; godkännandet gäller produktion när ordinarie kontroller håller. 051
+
 ## Förslag
 
 Rutinen och PO skriver förslag hit, en rad var med underlaget. PO tar inte en rad härifrån förrän Conny flyttat den till **Kö** eller sagt ja.
