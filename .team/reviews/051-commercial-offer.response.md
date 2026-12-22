@@ -8,6 +8,6 @@
 
 ## Outcome
 built-by: claude
-model: claude-opus-5-6
+model: strongest (the plan's class)
 parts: none
 missed: the Codex usage limit
