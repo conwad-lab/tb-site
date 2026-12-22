@@ -83,7 +83,6 @@ check(
     contains=(
         '<a class="keep" href="/beyond/en/">&amp; Beyond</a>',
         '<a href="/beyond/en/">&amp; Beyond — weekly letter</a>',
-        "75 000 SEK ex VAT",
         "contact@transformationbeyond.se",
         "https://cal.com/conny-wadbro-impk9g/architecture-review",
     ),

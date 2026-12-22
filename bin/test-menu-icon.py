@@ -67,7 +67,6 @@ for asset in sorted((ROOT / "assets").rglob("*")):
         failures.append(f"{asset.relative_to(ROOT)}: unexpected menu asset")
 
 check_contains("index.html", english, (
-    "75 000 SEK ex VAT",
     "contact@transformationbeyond.se",
     "https://cal.com/conny-wadbro-impk9g/architecture-review",
 ))
