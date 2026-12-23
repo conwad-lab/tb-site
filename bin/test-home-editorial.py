@@ -6,11 +6,12 @@ Usage:
   JEKYLL="bundle exec jekyll" python3 bin/test-home-editorial.py        # also builds a copy with fixtures
 
 The build adds, per language, a newer published column and letter and a still newer
-`published: false` column and letter, then checks what each page and the feed show.
+`published: false` column and letter, dated after the newest real text, then checks what each page and the feed show.
 JEKYLL_DIR: the directory to run the JEKYLL command in (where the Gemfile is), never the repo root:
 Jekyll would take _layouts from there. Not needed when BUNDLE_GEMFILE is set.
 """
 from html.parser import HTMLParser
+from datetime import date, timedelta
 from pathlib import Path
 import json
 import os
@@ -59,11 +60,13 @@ for path in HOME.values():
     order = [source.find(f'id="{i}"') for i in ("praktiken", "grundaren", "arbetssatt", "review")]
     require(-1 not in order and order == sorted(order), f"{path}: expected experience before method")
 keys = re.findall(r"^- key: (\S+)", (ROOT / "_data/beyond_topics.yml").read_text(encoding="utf-8"), re.M)
+newest = date.min
 for doc in sorted((ROOT / "_beyond").glob("*.md")):
     front = doc.read_text(encoding="utf-8").split("---\n", 2)[1]
     found = re.search(r"^topics: \[(.*)\]$", front, re.M)
     topics = [t.strip() for t in found[1].split(",")] if found else []
     require(topics and set(topics) <= set(keys), f"{doc.name}: expected topics from {keys}, got {topics}")
+    newest = max(newest, date.fromisoformat(re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1]))
 
 
 def build(jekyll, source, out):
@@ -85,10 +88,10 @@ if jekyll:
         shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(".git", ".github", "vendor", ".team", ".claude", "docs", "_site"))
         for lang in HOME:
             for kind in ("column", "letter"):
-                for state, day in (("new", "2027-01-04"), ("draft", "2027-01-05")):
+                for state, day in (("new", newest + timedelta(days=7)), ("draft", newest + timedelta(days=8))):
                     name = f"fixture-{state}-{kind}-{lang}"
                     (src / "_beyond" / f"{name}.md").write_text(
-                        f'---\ntitle: "{name} \\"quoted\\" & more"\nlead: "Lead {name}"\ndate: {day}\nyear: 2027\nweek: 1\n'
+                        f'---\ntitle: "{name} \\"quoted\\" & more"\nlead: "Lead {name}"\ndate: {day}\nyear: {day.isocalendar()[0]}\nweek: {day.isocalendar()[1]}\n'
                         f"lang: {lang}\ntopics: [commercial]\n"
                         + ("kind: sunday-column\n" if kind == "column" else "")
                         + ("published: false\n" if state == "draft" else "") + "---\nText.\n", encoding="utf-8")

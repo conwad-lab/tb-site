@@ -85,12 +85,23 @@ with tempfile.TemporaryDirectory() as tmp:
     before = tree()
     require(run(source("a", topics="[ai]", status="utkast"), "--allow-draft").returncode != 0 and tree() == before,
             "--allow-draft without --out: expected a refusal")
+    draft = source("a", topics="[ai]", status="utkast")
+    for inside in (site, site / "_beyond"):
+        require(run(draft, "--allow-draft", "--out", str(inside)).returncode != 0 and tree() == before,
+                f"--allow-draft --out {inside.name}: expected a refusal inside the site")
+    clone = Path(tmp) / "clone"
+    (clone / ".git").mkdir(parents=True)
+    require(run(draft, "--allow-draft", "--out", str(clone)).returncode != 0, "--allow-draft into another clone: expected a refusal")
+    require(run(draft, "--allow-draft", "--out", str(Path(tmp) / "scratch")).returncode == 0, "--allow-draft into a scratch folder: expected exit 0")
 
     # language and kind decide where a text is listed, so a wrong value stops too
     refused("unknown language", source("a", topics="[ai]", lang="de"), "lang:")
     refused("unknown kind", source("a", topics="[ai]", kind="column"), "kind:")
     refused("English text without lang", source("a", topics="[ai]", heading="### Sources"), "'### Källor'")
     refused("bad alt_url", source("a", topics="[ai]", alt_url="https://example.com/"), "alt_url:")
+
+    refused("alt_url to a text in the same language",
+            source("a", "en", lang="en", alt_url="/beyond/2026-48-anthropic-interviewed-58-companies/"), "samma språk")
 
     # a letter and a column in both languages
     imported("Swedish letter", WEEK, source("brev-sv", topics="[ai, governance]", alt_url=f"/beyond/{WEEK}-en/"), "ai, governance")

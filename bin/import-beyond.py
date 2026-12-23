@@ -226,6 +226,8 @@ def main():
     if a.allow_draft and not a.out:
         sys.exit("--allow-draft kräver --out: ett utkast skrivs aldrig in i repot")
     out_root = pathlib.Path(a.out).resolve() if a.out else SITE
+    if a.allow_draft and (out_root == SITE or SITE in out_root.parents or (out_root / ".git").exists()):
+        sys.exit("--allow-draft kräver en katalog utanför repot i --out: ett utkast skrivs aldrig in i repot")
 
     problems = []
     fm, body = front_matter(src.read_text(encoding="utf-8"))
@@ -259,6 +261,11 @@ def main():
     alt = ALT_URL.fullmatch(str(alt_url)) if alt_url is not None else None
     if alt_url is not None and not alt:
         problems.append(f"alt_url: är {alt_url!r}, ska ha formen /beyond/<sida>/")
+    alt_doc = out_root / "_beyond" / f"{alt.group(1)}.md" if alt else None
+    if alt_doc and alt_doc.is_file():
+        alt_lang = (front_matter(alt_doc.read_text(encoding="utf-8"))[0] or {}).get("lang", "sv")
+        if alt_lang == lang:
+            problems.append(f"alt_url: {alt_url} har samma språk som brevet ({lang}), ska vara den andra språkversionen")
 
     text = article(body)
     if text is None:
@@ -296,7 +303,7 @@ def main():
         problems.append("bild i form som inte stöds: använd bara ![alt](grafik/…) utan titel")
 
     slug = f"{pub.isocalendar()[0]}-v{pub.isocalendar()[1]:02d}{SLUG_SUFFIX[lang, kind]}" if pub else "okand"
-    same_text = [out_root / "_beyond" / f"{name}.md" for name in (slug, alt and alt.group(1)) if name]
+    same_text = [doc for doc in (out_root / "_beyond" / f"{slug}.md", alt_doc) if doc]
     topics, topic_problems = assigned_topics(fm, same_text, topic_keys())
     problems += topic_problems
     images = []

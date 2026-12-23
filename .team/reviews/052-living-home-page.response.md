@@ -25,6 +25,15 @@ Removed: "a security offering that was changed so the customer kept control of i
 - N2, N3, N4 — not changed. N4 is a wording choice for Conny.
 - Not verified: an import of a real published letter. The published sources in ai-insikter since #1 have another layout (no `# Substack / LinkedIn-artikel` section), and the importer refuses them, as before. The V44 draft is refused for both its status and its missing topics.
 
+## Judge round 2 — 2026-12-23 (on ce6c0f2)
+- M1 (fixture dates 2027-01-04 and 2027-01-05 stop being newest) — fixed in the commit that adds this line: the fixtures are dated 7 and 8 days after the newest text in `_beyond/`. Shown with real imports of a letter dated 2027-01-11 and a column dated 2027-01-10 in a copy of the site: the build test passes there, and the old version of the test fails on the same copy.
+- M2 (`AGENTS.md` changed outside a rulebook story) — fixed: the line is restored to master's, and the file is out of the plan's list. The needed update is named in the PR text.
+- S1 (`--allow-draft --out <the repo>` wrote a draft into `_beyond/`) — fixed: refused for the site itself, a folder in it, and any other clone. Tested, with a scratch folder still allowed.
+- N5 (`alt_url:` to a page in the same language) — fixed: refused at once, tested. A page about another text in the right language is still not detected by the importer; the build test stops it.
+- N6 (`ruby/setup-ruby` on a moving tag) — fixed: pinned to a commit.
+- N7 (papercut) — added.
+- N2, N3, N4 — unchanged, see round 1.
+
 ## Outcome
 built-by: claude
 model: claude-opus-5-6

@@ -26,3 +26,4 @@ Format: `YYYY-MM-DD | role | what failed | workaround | status`, where status is
 2026-11-30 | Coder | Previous review could not resolve the English Substack permalink, and LinkedIn blocks anonymous HTTP checks | verified the issue directly and the profile in its authenticated UI; rebuilt with the existing offline Jekyll image | fixed
 2026-12-06 | builder | local Jekyll hit Ruby dependency and macOS /tmp layout-path mismatches | installed Ruby-compatible versions in temporary storage and built from the canonical /private/tmp path | open
 2026-12-22 | builder | no Jekyll on the host Mac and macOS Ruby 2.6 cannot run the github-pages gem | built in a throwaway ruby:3.3 Docker image with the github-pages gem | open
+2026-12-23 | builder | pr-check failed on 3741a6d: setup-ruby installs the gems in the repo's vendor/, and the copied site made Jekyll read them as posts | the tests leave vendor/ out of the copy | open
