@@ -41,7 +41,7 @@ def source(title, written_in="sv", heading=None, **fields):
 
 with tempfile.TemporaryDirectory() as tmp:
     site, letters = Path(tmp) / "site", Path(tmp) / "veckor"
-    shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", ".github", ".team", ".claude", "docs", "_site"))
+    shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", ".github", "vendor", ".team", ".claude", "docs", "_site"))
     (letters / "grafik").mkdir(parents=True)
     shutil.copyfile(ROOT / "assets/favicon-32.png", letters / "grafik/omslag.png")
 

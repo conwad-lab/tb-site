@@ -1,4 +1,4 @@
 __pycache__/
 *.pyc
-.github/pages/vendor/
-.github/pages/.bundle/
+/vendor/
+.bundle/

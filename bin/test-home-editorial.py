@@ -82,7 +82,7 @@ jekyll = os.environ.get("JEKYLL")
 if jekyll:
     with tempfile.TemporaryDirectory() as tmp:
         src, out = Path(tmp) / "src", Path(tmp) / "out"
-        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(".git", ".github", ".team", ".claude", "docs", "_site"))
+        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(".git", ".github", "vendor", ".team", ".claude", "docs", "_site"))
         for lang in HOME:
             for kind in ("column", "letter"):
                 for state, day in (("new", "2027-01-04"), ("draft", "2027-01-05")):
