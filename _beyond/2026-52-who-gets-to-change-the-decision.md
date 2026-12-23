@@ -7,6 +7,7 @@ week: 52
 lang: en
 alt_url: /beyond/2026-52-vem-hinner-ingripa/
 image: /assets/beyond/nr4/en/beyond-4-claude-header.png
+topics: [commercial, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="/assets/beyond/nr4/en/beyond-4-claude-header.png" width="2400" height="1260" alt="One large red circle outweighs many small dots on a seesaw.">

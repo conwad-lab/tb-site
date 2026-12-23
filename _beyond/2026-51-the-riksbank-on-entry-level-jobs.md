@@ -8,6 +8,7 @@ lang: en
 alt_url: /beyond/2026-51-riksbanken-om-instegsjobben/
 image: /assets/beyond/nr3/en/en0.png
 substack: https://beyondbrev.substack.com/p/the-riksbank-on-entry-level-jobs
+topics: [ai, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="/assets/beyond/nr3/en/en0.png" width="2400" height="1260" alt="Navy &amp; Beyond #3 cover. A staircase with a narrow first step. The headline asks who signs off.">

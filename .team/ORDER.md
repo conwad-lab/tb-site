@@ -86,6 +86,8 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 
 - [x] Nytt huvudlöfte på `/` och `/sv/`: den av Conny godkända tvåspråkiga texten ("Vinn affärer ni kan leverera lönsamt." / "Win business you can deliver profitably.") ersätter The AI Value Review som huvudlöfte. Prisblocket 75 000 kr och två veckor tas bort från sidan, metadata och JSON-LD, utan ny fast prissättning. Påståendena om grundaren i den godkända texten är Connys egna och får publiceras. Cal.com-URL:en, kontaktadressen, adresser, språkväxling, nyhetsbrev, arkiv, RSS och visuell identitet är oförändrade. Publiceringsorder av Conny 2026-12-22; godkännandet gäller produktion när ordinarie kontroller håller. 051
 
+- [ ] Levande startsida (Conny 2026-12-23): erfarenhet före metoder med tre anonymiserade case, senaste publicerade krönikan som huvudartikel, senaste veckobrevet som mindre yta och tre ämnesingångar i arkivet. Påståendena i casen är Connys egna och får publiceras först när Conny uttryckligen har godkänt kandidaten; ingen merge före det. Codex-undantaget för PR 150 gäller inte här. 052
+
 ## Förslag
 
 Rutinen och PO skriver förslag hit, en rad var med underlaget. PO tar inte en rad härifrån förrän Conny flyttat den till **Kö** eller sagt ja.

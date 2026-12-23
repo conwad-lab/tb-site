@@ -29,14 +29,17 @@ description: "& Beyond är Conny Wadbros veckobrev om gränslandet mellan teknik
 
     {%- assign letters = site.beyond | where_exp: "l", "l.lang != 'en'" | sort: "date" | reverse %}
     {%- if letters.size > 0 %}
+    {% include beyond-topics.html lang="sv" letters=letters %}
     <ol class="archive-issues">
       {%- for l in letters %}
-      <li>
+      {%- capture topic_class %}{% for t in l.topics %}t-{{ t }} {% endfor %}{% endcapture %}
+      <li class="{{ topic_class | strip }}">
         <a href="{{ l.url | relative_url }}">
           {%- assign m = l.date | date: "%-m" | minus: 1 %}
-          <span class="wk">{{ l.year }} · vecka {{ l.week }} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ l.date | date: "%Y" }}</time></span>
+          <span class="wk">{% if l.kind == 'sunday-column' %}Söndagskrönika{% else %}{{ l.year }} · vecka {{ l.week }}{% endif %} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ l.date | date: "%Y" }}</time></span>
           <span class="t">{{ l.title | escape }}</span>
           {%- if l.lead %}<span class="d">{{ l.lead | escape }}</span>{% endif %}
+          {%- if l.topics %}<span class="tp">{% for t in l.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %}{{ topic.sv.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>{% endif %}
         </a>
       </li>
       {%- endfor %}

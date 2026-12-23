@@ -15,8 +15,15 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.collection == 'beyond' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="{% if en %}en_GB{% else %}sv_SE{% endif %}">
+{%- if page.collection == "beyond" %}
+<meta name="author" content="Conny Wadbro">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:author" content="https://www.linkedin.com/in/connywadbro/">
+{%- endif %}
 {%- if page.alt_url %}
+<link rel="alternate" hreflang="{% if en %}en{% else %}sv{% endif %}" href="{{ page.url | absolute_url }}">
 <link rel="alternate" hreflang="{% if en %}sv{% else %}en{% endif %}" href="{{ page.alt_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{% if en %}{{ page.url | absolute_url }}{% else %}{{ page.alt_url | absolute_url }}{% endif %}">
 {%- endif %}
 <meta property="og:site_name" content="Transformation &amp; Beyond">
 {%- assign share_image = page.image | default: '/assets/og-1200x630.png' | absolute_url | escape %}
@@ -43,6 +50,24 @@
 {% else %}
 <link rel="stylesheet" href="{{ '/assets/beyond.css' | relative_url }}">
 {% endif %}
+{%- if page.collection == "beyond" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  {%- if page.lead %}
+  "description": {{ page.lead | jsonify }},
+  {%- endif %}
+  "image": {{ share_image | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "inLanguage": "{% if en %}en{% else %}sv{% endif %}",
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "author": {"@type": "Person", "name": "Conny Wadbro", "url": "https://www.linkedin.com/in/connywadbro/"},
+  "publisher": {"@type": "Organization", "name": "Transformation & Beyond", "url": "https://transformationbeyond.se/", "logo": "https://transformationbeyond.se/assets/icon-512.png"}
+}
+</script>
+{%- endif %}
 </head>
 <body>
 
@@ -54,7 +79,7 @@
   <a class="name" href="/">Transformation &amp; Beyond</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">Menu</span></button>
   <div class="menu" id="site-menu">
-  <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">One way to start</a><a class="keep" href="/#grundaren">Experience</a><a class="keep" href="/beyond/en/" aria-current="page">&amp; Beyond</a></nav>
+  <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a class="keep" href="/#grundaren">Experience</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">One way to start</a><a class="keep" href="/beyond/en/" aria-current="page">&amp; Beyond</a></nav>
   {{ lang_switch }}
   </div>
 </header>
@@ -63,7 +88,7 @@
   <a class="name" href="/sv/">Transformation &amp; Beyond</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">Meny</span></button>
   <div class="menu" id="site-menu">
-  <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Ett sätt att börja</a><a class="keep" href="/sv/#grundaren">Erfarenhet</a><a class="keep" href="/beyond/" aria-current="page">&amp; Beyond</a></nav>
+  <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a class="keep" href="/sv/#grundaren">Erfarenhet</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Ett sätt att börja</a><a class="keep" href="/beyond/" aria-current="page">&amp; Beyond</a></nav>
   {{ lang_switch }}
   </div>
 </header>

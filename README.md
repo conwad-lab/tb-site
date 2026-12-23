@@ -29,6 +29,12 @@ Add a letter only after Conny has published it and set `status: publicerad` in c
 
     python3 bin/import-beyond.py ../ai-insikter/veckor/2026-V44-publicering.md
 
+Columns have `kind: sunday-column`. The newest one is the lead article on the home page in its language, and the newest
+numbered letter is the smaller surface below it. Both are picked at build time. Every text needs `topics:` with keys from
+`_data/beyond_topics.yml`. `illustration:` in a column replaces its cover on the home page. A text with
+`published: false` is not built; a future date does not hold it back (`future: true`).
+Test: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=<dir with the Gemfile> python3 bin/test-home-editorial.py`.
+
 The script (Python 3 with PyYAML) copies the article section and its images, and refuses drafts, malformed front matter, missing or unsupported images, a missing source list
 and internal material. Merging the PR publishes the letter. Local build (Pages versions):
 `gem install github-pages -v 232`, a Gemfile with `gem "github-pages", "= 232"`, then

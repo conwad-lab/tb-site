@@ -8,6 +8,7 @@ lang: sv
 alt_url: /beyond/2026-51-the-riksbank-on-entry-level-jobs/
 image: /assets/beyond/nr3/sv/sv0.png
 substack: https://beyondbrev.substack.com/p/riksbanken-om-instegsjobben-hbr-om
+topics: [ai, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="/assets/beyond/nr3/sv/sv0.png" width="2400" height="1260" alt="Marint omslag till &amp; Beyond #3. Trappa med en tunn nedersta del. Rubriken frågar vem som skriver under.">

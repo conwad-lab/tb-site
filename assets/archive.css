@@ -39,3 +39,21 @@
 .archive-issues .d { max-width: 56ch; }
 .archive-issues a:hover .t { text-decoration: underline; }
 .archive .empty { border-top: var(--lw) solid var(--black); padding-top: 24px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  scroll-margin-top: 24px;
+}
+.topics a:hover { text-decoration: underline; }
+.topics a:target, .topics:not(:has(a:target)) .t-all { background: var(--blue); color: var(--on-blue); }
+.archive-body:has(.topics .t-commercial:target) .archive-issues li:not(.t-commercial),
+.archive-body:has(.topics .t-ai:target) .archive-issues li:not(.t-ai),
+.archive-body:has(.topics .t-governance:target) .archive-issues li:not(.t-governance) { display: none; }
+.topics + .archive-issues { margin-top: 20px; }
+.archive-issues .tp { font-size: 15px; color: var(--grey); }

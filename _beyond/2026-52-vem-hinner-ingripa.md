@@ -7,6 +7,7 @@ week: 52
 lang: sv
 alt_url: /beyond/2026-52-who-gets-to-change-the-decision/
 image: /assets/beyond/nr4/sv/beyond-4-claude-header.png
+topics: [commercial, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="/assets/beyond/nr4/sv/beyond-4-claude-header.png" width="2400" height="1260" alt="En stor röd cirkel väger tyngre än många små prickar på en gungbräda.">

@@ -1,0 +1,15 @@
+{%- comment -%}Topic entries above an archive list (story 052). Each link is its own target; assets/archive.css then shows only that topic's rows. Without :has() support every row stays visible. Only topics with a published text are listed.{%- endcomment -%}
+<nav class="topics" aria-label="{% if include.lang == 'en' %}Topics{% else %}Ämnen{% endif %}">
+  {%- if include.lang == "en" %}
+  <a id="all" class="t-all" href="#all">All</a>
+  {%- else %}
+  <a id="alla" class="t-all" href="#alla">Alla</a>
+  {%- endif %}
+  {%- for t in site.data.beyond_topics %}
+  {%- assign label = t[include.lang] %}
+  {%- assign hits = include.letters | where_exp: "l", "l.topics contains t.key" %}
+  {%- if hits.size > 0 %}
+  <a id="{{ label.id }}" class="t-{{ t.key }}" href="#{{ label.id }}">{{ label.name }}</a>
+  {%- endif %}
+  {%- endfor %}
+</nav>
