@@ -7,7 +7,8 @@ Usage:
 
 The build adds, per language, a newer published column and letter and a still newer
 `published: false` column and letter, then checks what each page and the feed show.
-JEKYLL_DIR: the directory to run the JEKYLL command in (where the Gemfile is).
+JEKYLL_DIR: the directory to run the JEKYLL command in (where the Gemfile is), never the repo root:
+Jekyll would take _layouts from there. Not needed when BUNDLE_GEMFILE is set.
 """
 from html.parser import HTMLParser
 from pathlib import Path
@@ -67,7 +68,7 @@ for doc in sorted((ROOT / "_beyond").glob("*.md")):
 
 def build(jekyll, source, out):
     run = subprocess.run([*shlex.split(jekyll), "build", "-s", str(source), "-d", str(out)],
-                         cwd=os.environ.get("JEKYLL_DIR") or None, capture_output=True, text=True)
+                         cwd=os.environ.get("JEKYLL_DIR") or source.parent, capture_output=True, text=True)
     if run.returncode:
         raise SystemExit(run.stdout + run.stderr)
 
@@ -81,7 +82,7 @@ jekyll = os.environ.get("JEKYLL")
 if jekyll:
     with tempfile.TemporaryDirectory() as tmp:
         src, out = Path(tmp) / "src", Path(tmp) / "out"
-        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(".git", ".team", ".claude", "docs", "_site"))
+        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(".git", ".github", ".team", ".claude", "docs", "_site"))
         for lang in HOME:
             for kind in ("column", "letter"):
                 for state, day in (("new", "2027-01-04"), ("draft", "2027-01-05")):

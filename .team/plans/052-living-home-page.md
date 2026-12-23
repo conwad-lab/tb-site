@@ -34,6 +34,7 @@ model: strongest — human-merge risk (founder claims)
 - `_beyond/*.md` — `topics:` in the front matter, two new excerpts, no change to published text
 - `assets/site.css`, `assets/archive.css`, `assets/beyond.css`, `assets/beyond/kronika-leverera/`
 - `bin/test-home-editorial.py` (new), `bin/test-home-offer.py`, `README.md`
+- `bin/import-beyond.py`, `bin/test-import-beyond.py` (new), `.github/workflows/pr-check.yml`, `.github/pages/` (new), `.gitignore`, `AGENTS.md` (the CI-only checks line) — added after the Judge's N1, on Conny's order
 
 ## Copy strings (old → new)
 | Place | Old | New |

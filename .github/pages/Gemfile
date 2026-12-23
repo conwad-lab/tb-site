@@ -1,0 +1,4 @@
+# The GitHub Pages build, for pr-check and local tests. Pages itself does not read this file.
+source "https://rubygems.org"
+gem "github-pages", group: :jekyll_plugins
+gem "webrick"

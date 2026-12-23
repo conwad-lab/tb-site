@@ -13,7 +13,17 @@
 Removed: "a security offering that was changed so the customer kept control of its environment and data". Case 3 replaces it. No numbers, no company names, no adjectives of praise. The English is written as English, not word by word.
 
 ## Codex round 1
-- Requested when the PR opened.
+- Requested when the PR opened, on 357ffd9. Not run: Codex answered that the usage limit for code reviews was reached. No exception is approved for this PR, so a finished Codex review is still needed.
+
+## Judge round 1 — 2026-12-23
+- N1 (`bin/import-beyond.py` writes no `topics:`) — fixed in the commit that adds this line, on Conny's order the same day ("rätta importen först"). The importer takes topics from the letter's front matter, or reuses those already given to the same text on the site (an earlier import, or the other language through `alt_url:`). None, an unknown key, or two different sets stop the import with a message, and nothing is written. It never guesses.
+- It could only write Swedish letters. It now also reads `lang:` (or `språk:`) and `kind: sunday-column`, so a column or an English letter gets its own address and lands in the right list.
+- `published: false` in the source is refused, besides every status other than `publicerad`.
+- `bin/test-import-beyond.py` (new) runs the real script on a copy of the site: letter and column in both languages, missing, empty and invalid topics, drafts. With a Jekyll build it then reads the home pages, archives, feed, sitemap and pages. It fails against the old importer.
+- `pr-check` runs that test and `bin/test-home-editorial.py`, both with the Jekyll build from `.github/pages/`. The job name is unchanged, since the ruleset requires it.
+- Site output: a build before and after this commit is identical, apart from the build time in the feed.
+- N2, N3, N4 — not changed. N4 is a wording choice for Conny.
+- Not verified: an import of a real published letter. The published sources in ai-insikter since #1 have another layout (no `# Substack / LinkedIn-artikel` section), and the importer refuses them, as before. The V44 draft is refused for both its status and its missing topics.
 
 ## Outcome
 built-by: claude

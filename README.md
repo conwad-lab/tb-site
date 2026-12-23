@@ -33,9 +33,14 @@ Columns have `kind: sunday-column`. The newest one is the lead article on the ho
 numbered letter is the smaller surface below it. Both are picked at build time. Every text needs `topics:` with keys from
 `_data/beyond_topics.yml`. `illustration:` in a column replaces its cover on the home page. A text with
 `published: false` is not built; a future date does not hold it back (`future: true`).
-Test: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=<dir with the Gemfile> python3 bin/test-home-editorial.py`.
+Tests, both also in `pr-check`: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=.github/pages python3 bin/test-home-editorial.py`
+and the same with `bin/test-import-beyond.py`.
+
+The importer reads `topics:` from the letter's front matter and stops if there is none, if a key is unknown, or if the
+site already has other topics for the same text. It never guesses. `lang: en`, `kind: sunday-column` and `alt_url:` are
+described at the top of the script.
 
 The script (Python 3 with PyYAML) copies the article section and its images, and refuses drafts, malformed front matter, missing or unsupported images, a missing source list
 and internal material. Merging the PR publishes the letter. Local build (Pages versions):
-`gem install github-pages -v 232`, a Gemfile with `gem "github-pages", "= 232"`, then
+`export BUNDLE_GEMFILE=$PWD/.github/pages/Gemfile; bundle install`, then
 `LC_ALL=C.UTF-8 PAGES_REPO_NWO=conwad-lab/tb-site bundle exec jekyll build`.

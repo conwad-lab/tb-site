@@ -20,6 +20,7 @@ När en ny krönika eller ett nytt brev läggs i `_beyond/` och slås ihop visar
 - [ ] Ämnesingångarna Kommersiell transformation, AI i praktiken och Governance i båda arkiven. Varje text listas en gång och inga nya sidor skapas.
 - [ ] Innehållet kommer från `_beyond/` vid bygget. Ett dokument med `published: false` syns ingenstans.
 - [ ] Oförändrat: befintliga adresser och ankare, brevens text, prenumerationen, RSS-adressen, Cal.com-URL:en, kontaktadressen, `CNAME`, `_config.yml` och visuell identitet.
+- [ ] Importen kräver giltiga ämnen, på båda språken och för både brev och krönika. Saknade eller felaktiga ämnen stoppar importen med ett tydligt besked. `pr-check` prövar det (Conny 2026-12-23, efter domarens N1).
 - [ ] Crawlbar HTML, metadata, författare och datum, canonical, ömsesidig hreflang, webbplatskarta och Article-schema.
 - [ ] Ingen vågrät rullning vid 1440×900 och 390×844 på båda språken. Alla interna länkar fungerar.
 - [ ] **Ingen merge före Connys uttryckliga godkännande av just den här kandidaten.** Undantaget från Codex gällde bara PR 150.

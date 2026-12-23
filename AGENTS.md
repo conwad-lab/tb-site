@@ -30,7 +30,7 @@ This repo is worked on by an agent team. The team's rulebook, roles and template
 
 - **Test before commit:** `find . -name '*.html' -not -path './.claude/*' -not -path './.git/*' -print0 | xargs -0 python3 .github/scripts/check_html.py` (the same check as pr-check). Then, by the Builder and the Judge, not the Codex CLI poller: open each changed page with Playwright at 1440×900 and 390×844, take full-page screenshots after scrolling to the bottom (reveal animations), and check that every link returns 200 (mail links excluded).
 - **Baseline:** the same screenshot + link check on `master` before planning.
-- **CI-only checks:** `pr-check` (`.github/workflows/pr-check.yml`: every `*.html` outside `.claude/` passes `.github/scripts/check_html.py`); it is the `master` ruleset's required check (strict, up to date before merge).
+- **CI-only checks:** `pr-check` (`.github/workflows/pr-check.yml`: every `*.html` outside `.claude/` passes `.github/scripts/check_html.py`, and `bin/test-import-beyond.py` and `bin/test-home-editorial.py` pass with a Jekyll build); it is the `master` ruleset's required check (strict, up to date before merge).
 - **A plan must name:** every visible copy string that changes (old → new), and whether the change touches the price block, booking CTA or footer.
 - **Review checks:** every factual claim on the page traced to a source or to the brief; compare Dignami-related wording against https://www.dignami.com/en/proof and /en/about; WCAG AA contrast for any colour that changes; screenshots at both widths attached to the PR.
 - **Operator triggers:** every merged PR (it deploys to production — Conny checks the live page); any needed URL the brief says Conny must supply.
