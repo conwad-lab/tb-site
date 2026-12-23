@@ -23,6 +23,14 @@ The business sets the direction. Technology makes new ways of working possible. 
 Book an introductory call""", """Business first, with AI as support
 For more than 20 years, I have worked in commercial leadership and technology, with law as part of the commercial and contract negotiations. AI has made that combination relevant in a new way. The technology does not create the business value by itself. The value comes from what it lets you change.
 We use AI to look for patterns and exceptions in the material. You make the decisions.
+Experience in practice
+Three examples from my earlier career. I leave the companies unnamed.
+From consulting hours to services
+The work was to move from selling consulting hours to service offerings close to the customer's business. The offerings were built for recurring revenue, with clear responsibility for delivery.
+From individual selling to a commercial organisation
+As CCO and head of sales, I led the change from individual selling to a commercial organisation with clear roles and shared ways of working. Sales, delivery and contracts came together earlier, while the price and the promises could still be changed.
+A standard core, with change in the customer's hands
+In ERP and security deals, we standardised most of the solution so that customers could own their ability to change. That includes organisation, responsibilities and ways of working, not just the systems.
 How we work
 We start with what the business needs to achieve and which assumptions should be questioned. We then test ways of working in the customer's real operating environment and whether the change holds up commercially.
 Our approach draws on First Principles, Design Thinking and Business Model Canvas.
@@ -30,9 +38,7 @@ Governance is part of the work throughout: mandate, data, risk and accountabilit
 One way to start: your next major bid
 We compare a deal you have delivered with a bid you have coming up. What did you promise? What did you charge for? What did it take to keep the promise?
 Together, sales, delivery and legal review the exceptions that could change the deal. You get a recommendation: submit the bid, change it or walk away. You also get criteria to use on the next deal.
-This is one example of a first assignment. We agree on scope, timing and price once we understand what you need. We do not replace your legal counsel.
-Experience in practice
-Two examples from my earlier career: a security offering that was changed so the customer kept control of its environment and data, and a bid process that was redesigned to bring sales, delivery and legal in earlier.""", """Book an introductory call→
+This is one example of a first assignment. We agree on scope, timing and price once we understand what you need. We do not replace your legal counsel.""", """Book an introductory call→
 Tell us what you want to change in how you sell and deliver. Book a time or write to contact@transformationbeyond.se."""],
     "sv/index.html": ["""Vinn affärer ni kan leverera lönsamt.
 Transformation & Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar, från att sätta riktningen till att genomföra förändringen. Det gäller vilka affärer ni väljer, hur ni prissätter dem och vad ni lovar.
@@ -40,6 +46,14 @@ Affären sätter riktningen. Tekniken gör nya arbetssätt möjliga. Juridiken k
 Boka ett inledande samtal""", """Affären först, AI som stöd
 I över 20 år har jag arbetat med kommersiellt ledarskap och teknik, med juridiken som en del av affärs- och avtalsförhandlingarna. AI har gett den kombinationen en ny relevans. Det är inte tekniken i sig som skapar affärsvärdet, utan vad den gör möjligt att förändra.
 Vi använder AI för att söka efter mönster och avsteg i underlaget. Besluten fattar ni.
+Erfarenhet i praktiken
+Tre exempel ur min tidigare yrkeskarriär. Bolagen är inte namngivna.
+Från konsulttimmar till tjänster
+Arbetet gick ut på att gå från sålda konsulttimmar till tjänsteerbjudanden nära kundens verksamhet. Erbjudandena byggdes för återkommande intäkter, med ett tydligt ansvar för leveransen.
+Från individuell försäljning till en kommersiell organisation
+Som CCO och säljchef ledde jag förändringen från individuell försäljning till en kommersiell organisation med tydliga roller och gemensamma arbetssätt. Sälj, leverans och avtal kom samman tidigare, medan pris och löften fortfarande gick att ändra.
+Standard i grunden, förändring i kundens händer
+I ERP- och säkerhetsaffärer standardiserade vi huvuddelen, så att kunden själv äger möjligheten att förändra. Det gäller även organisation, ansvar och arbetssätt, inte bara systemen.
 Så arbetar vi
 Vi börjar med vad verksamheten behöver uppnå och vilka antaganden som behöver omprövas. Därefter prövar vi arbetssätt i kundens verklighet och om förändringen håller kommersiellt.
 Arbetssättet bygger på First Principles, Design Thinking och Business Model Canvas.
@@ -47,9 +61,7 @@ Governance finns med genom hela arbetet: mandat, data, risk och ansvar. Affärsv
 Ett sätt att börja: nästa stora anbud
 Vi jämför en affär ni har levererat med ett anbud ni står inför. Vad lovade ni? Vad tog ni betalt för? Vad krävdes för att hålla löftet?
 Sälj, leverans och juridik prövar tillsammans de avsteg som kan förändra affären. Ni får en rekommendation: lämna anbudet, ändra det eller avstå. Ni får också kriterier att använda i nästa affär.
-Det är ett exempel på ett första uppdrag. Omfattning, tid och pris bestämmer vi när vi har förstått vad ni behöver. Vi ersätter inte er jurist.
-Erfarenhet i praktiken
-Två exempel ur min tidigare yrkeskarriär: ett säkerhetserbjudande som ändrades så att kunden behöll kontrollen över sin miljö och sina data, och en anbudsprocess som gjordes om så att sälj, leverans och juridik kom in tidigare.""", """Boka ett inledande samtal→
+Det är ett exempel på ett första uppdrag. Omfattning, tid och pris bestämmer vi när vi har förstått vad ni behöver. Vi ersätter inte er jurist.""", """Boka ett inledande samtal→
 Berätta vad ni vill förändra i hur ni säljer och levererar. Boka en tid eller skriv till contact@transformationbeyond.se."""],
 }
 ANCHORS = {

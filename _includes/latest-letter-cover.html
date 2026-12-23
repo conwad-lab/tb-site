@@ -1,38 +1,60 @@
-{%- comment -%}Latest & Beyond letter as a cover, for both home pages (stories 025, 026). lang: "sv" (default) or "en"; the letters are Swedish, so their title and lead keep lang="sv". Renders nothing while there are no letters.{%- endcomment -%}
-{%- assign numbered_letters = site.beyond | where_exp: "letter", "letter.kind != 'sunday-column'" -%}
-{%- if include.lang == "en" -%}{%- assign pool = numbered_letters | where: "lang", "en" -%}{%- if pool.size == 0 -%}{%- assign pool = numbered_letters -%}{%- endif -%}{%- else -%}{%- assign pool = numbered_letters | where_exp: "l", "l.lang != 'en'" -%}{%- endif -%}
-{%- assign latest = pool | sort: "date" | last -%}
-{%- assign titlelang = ' lang="sv"' -%}{%- if latest.lang == "en" -%}{%- assign titlelang = "" -%}{%- endif -%}
-{%- if latest -%}
-  {%- if include.lang == "en" -%}
-    {%- assign aria = "Latest letter" -%}{%- assign heading = "Latest letter (in Swedish)" -%}{%- assign cta = "Read the letter" -%}{%- assign all = "All letters" -%}{%- assign allurl = "/beyond/en/" -%}{%- assign subscribe = "Subscribe" -%}{%- assign leadlang = ' lang="sv"' -%}
-    {%- if latest.lang == "en" -%}{%- assign heading = "Latest letter" -%}{%- assign leadlang = "" -%}{%- endif -%}
-  {%- else -%}
-    {%- assign aria = "Senaste brevet" -%}{%- assign heading = "Senaste brevet" -%}{%- assign cta = "Läs brevet" -%}{%- assign all = "Alla nummer" -%}{%- assign allurl = "/beyond/" -%}{%- assign subscribe = "Prenumerera" -%}{%- assign leadlang = "" -%}
-  {%- endif -%}
+{%- comment -%}& Beyond on both home pages (stories 025, 026, 052): the latest column as the lead article, the latest numbered letter as a separate, smaller surface. lang: "sv" (default) or "en". Built from _beyond/ only, so a document with `published: false` never shows. `illustration:` in a column's front matter replaces its cover here. Each part renders nothing while it has no text in the page's language.{%- endcomment -%}
+{%- if include.lang == "en" -%}{%- assign pool = site.beyond | where: "lang", "en" -%}{%- else -%}{%- assign pool = site.beyond | where_exp: "l", "l.lang != 'en'" -%}{%- endif -%}
+{%- assign column = pool | where: "kind", "sunday-column" | sort: "date" | last -%}
+{%- assign latest = pool | where_exp: "letter", "letter.kind != 'sunday-column'" | sort: "date" | last -%}
+{%- if include.lang == "en" -%}
+  {%- assign columnhead = "Latest column" -%}{%- assign columncta = "Read the column" -%}{%- assign heading = "Latest weekly letter" -%}{%- assign cta = "Read the letter" -%}{%- assign all = "All letters" -%}{%- assign allurl = "/beyond/en/" -%}{%- assign subscribe = "Subscribe" -%}{%- assign weekword = "Week" -%}{%- assign other = "Läs på svenska" -%}{%- assign otherlang = "sv" -%}
+{%- else -%}
+  {%- assign columnhead = "Senaste krönikan" -%}{%- assign columncta = "Läs krönikan" -%}{%- assign heading = "Senaste veckobrevet" -%}{%- assign cta = "Läs brevet" -%}{%- assign all = "Alla nummer" -%}{%- assign allurl = "/beyond/" -%}{%- assign subscribe = "Prenumerera" -%}{%- assign weekword = "Vecka" -%}{%- assign other = "Read in English" -%}{%- assign otherlang = "en" -%}
+{%- endif -%}
+{%- if latest or column -%}
   <section class="letter-intro w" id="beyond">
     <div class="sk">
       <h2>&amp; Beyond</h2>
+      {%- if latest %}
       <div>
         {% if include.lang == "en" %}<p>In my open weekly letter, I test my own thinking against research, practical experience and the perspectives of others. <a href="{{ latest.url | relative_url }}">Read the latest issue.</a></p>{% else %}<p>I mitt öppna veckobrev prövar jag mina egna tankar mot forskning, praktisk erfarenhet och andras perspektiv. <a href="{{ latest.url | relative_url }}">Läs senaste numret.</a></p>{% endif %}
       </div>
+      {%- endif %}
     </div>
+    {%- if column %}
+    {%- assign art = column.illustration | default: column.image %}
+    <article class="lead-story{% unless art %} no-art{% endunless %}">
+      {%- if art %}
+      <a class="lead-art" href="{{ column.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ art | relative_url }}" alt="" width="1200" height="630" loading="lazy"></a>
+      {%- endif %}
+      <div>
+        <p class="tag">{{ columnhead }}</p>
+        <h3><a href="{{ column.url | relative_url }}">{{ column.title | escape }}</a></h3>
+        {%- if column.lead %}
+        <p class="lead-in">{{ column.lead | escape }}</p>
+        {%- endif %}
+        <p class="by">Conny Wadbro · {% include beyond-date.html date=column.date lang=include.lang %}</p>
+        <p class="lk"><a href="{{ column.url | relative_url }}">{{ columncta }} →</a>{% if column.alt_url %} <a href="{{ column.alt_url | relative_url }}" hreflang="{{ otherlang }}" lang="{{ otherlang }}">{{ other }}</a>{% endif %}</p>
+      </div>
+    </article>
+    {%- endif %}
   </section>
+  {%- if latest %}
   <section class="brev w">
-    <a class="cover" href="{{ latest.url | relative_url }}" aria-label="{{ aria }}: {{ latest.title | escape }}">{% if latest.image %}<img src="{{ latest.image | relative_url }}" alt="" width="1200" height="630" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">{% else %}<span class="ca" aria-hidden="true">&amp;</span><span class="ct">&amp; Beyond · {{ latest.date | date: '%Y' }}</span><span class="ch"{{ titlelang }}>{{ latest.title | escape }}</span>{% if latest.lead %}<span class="cs"{{ leadlang }}>{{ latest.lead | escape }}</span>{% endif %}<span class="cm">Transformation &amp; Beyond</span>{% endif %}</a>
-    <div><p class="tag">{{ heading }}</p>{% if include.lang == "en" %}<p>Week {{ latest.week }} · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>{% endif %}<h2 translate="yes"{{ titlelang }}>{{ latest.title | escape }}</h2>{% if latest.lead %}<p translate="yes"{{ leadlang }}>{{ latest.lead | escape }}</p>{% endif %}
+    <div>
+      <h3 class="tag">{{ heading }}</h3>
+      <p class="by">{{ weekword }} {{ latest.week }} · {% include beyond-date.html date=latest.date lang=include.lang %}</p>
+    </div>
+    <div>
+      <p class="brev-t"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></p>
+      {%- if latest.lead %}
+      <p>{{ latest.lead | escape }}</p>
+      {%- endif %}
       <p class="lk">
         <a href="{{ latest.url | relative_url }}">{{ cta }} →</a>
         <a href="{{ allurl | relative_url }}">{{ all }}</a>
-        {% if latest.alt_url %}
-          {% if include.lang == "en" and latest.lang == "en" %}
-            <a href="{{ latest.alt_url | relative_url }}" hreflang="sv" lang="sv">Läs på svenska</a>
-          {% elsif include.lang != "en" %}
-            <a href="{{ latest.alt_url | relative_url }}" hreflang="en" lang="en">Read in English</a>
-          {% endif %}
-        {% endif %}
+        {%- if latest.alt_url %}
+        <a href="{{ latest.alt_url | relative_url }}" hreflang="{{ otherlang }}" lang="{{ otherlang }}">{{ other }}</a>
+        {%- endif %}
         <a href="{{ '/prenumerera/' | relative_url }}">{{ subscribe }}</a>
       </p>
     </div>
   </section>
-{%- endif -%}
+  {%- endif %}
+{%- endif %}

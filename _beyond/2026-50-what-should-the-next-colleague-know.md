@@ -7,6 +7,7 @@ week: 50
 lang: en
 alt_url: /beyond/2026-50-vad-ska-nasta-kollega-fa-veta/
 image: /assets/beyond/nr2/en/beyond-02-cover-en.png
+topics: [ai, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/nr2/en/beyond-02-cover-en.png' | relative_url }}" width="1200" height="630" alt="Navy &amp; Beyond #2 cover. A red line carries on from a cluster of grey lines while the rest stay behind. Title: What should the next colleague know?">

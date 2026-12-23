@@ -10,7 +10,11 @@ permissions:
 jobs:
   pr-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      LC_ALL: C.UTF-8
+      BUNDLE_GEMFILE: ${{ github.workspace }}/.github/pages/Gemfile
+      JEKYLL: bundle exec jekyll
     steps:
       - uses: actions/checkout@v4
       - name: HTML tags balance
@@ -18,3 +22,15 @@ jobs:
           set -euo pipefail
           find . -name '*.html' -not -path './.claude/*' -not -path './.git/*' -print0 \
             | xargs -0 python3 .github/scripts/check_html.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.3
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Import of a published letter and column
+        run: python3 bin/test-import-beyond.py
+      - name: Home pages, archives, topics and drafts
+        run: python3 bin/test-home-editorial.py
