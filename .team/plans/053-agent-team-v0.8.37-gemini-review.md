@@ -3,13 +3,13 @@ id: 053
 verdict: plan
 ---
 
-# Plan 053: agent-team v0.8.36, a Gemini review stands in for Codex's
+# Plan 053: agent-team v0.8.37, a Gemini review stands in for Codex's
 
-Story: `.team/backlog/053-agent-team-v0.8.36-gemini-review.md`. Branch `feat/053-agent-team-v0.8.36-gemini-review`. Title `053: Rulebook story. Upgrade agent-team to v0.8.36 (a Gemini review stands in for Codex's)`
+Story: `.team/backlog/053-agent-team-v0.8.37-gemini-review.md`. Branch `feat/053-agent-team-v0.8.37-gemini-review`. Title `053: Rulebook story. Upgrade agent-team to v0.8.37 (a Gemini review stands in for Codex's)`
 
 ## Approach
-1. Move the submodule to 1391ed8; update the pin line in `.team/team.md`.
-2. Port `agent-team-merge.yml`: the asset at 1391ed8 with this repo's local edits carried over by a patch from the asset at 64cf9ce.
+1. Move the submodule to 715ae95; update the pin line in `.team/team.md`.
+2. Port `agent-team-merge.yml`: the asset at 715ae95 with this repo's local edits carried over by a patch from the asset at 64cf9ce.
 3. Add `agent-team-model-review.yml` (asset, this repo's `runs-on`).
 
 ## Estimate
