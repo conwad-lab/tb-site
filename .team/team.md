@@ -4,11 +4,11 @@ human: Conny Wadbro
 project: transformationbeyond.se
 
 models:
-  product-owner: claude-fable-5-1
-  architect: claude-fable-5-1
+  product-owner: claude-fable-5-2
+  architect: claude-fable-5-2
   coder: codex — Astra or Sol through the host poller (codex-cli, team/CODEX-CLI.md), else a @codex task on the story's issue NNN: <story title>; the Claude Builder thread drives the rest (team/CLOUD.md § Builder)
   attacker: codex (GPT) — automatic review + @codex review on every round
-  reviewer: claude-fable-5-1 — Judge thread per PR, without planning context
+  reviewer: claude-fable-5-2 — Judge thread per PR, without planning context
 
 # One seat = one human's subscriptions; every commit carries `Seat: <name>`.
 seats:
@@ -24,7 +24,7 @@ runner: github
 # cloud only: the GitHub login the agents act as (CLOUD.md § Walls); none = the human's login, signed "on behalf of".
 agent-account: none
 
-team: .claude/skills/agent-team @ v0.8.37 (715ae95: v0.8.37, a card's yes outlives newer main, file-only data packages and Gemini reviews; tag not pushed, pinned by commit)
+team: .claude/skills/agent-team @ v0.8.37 (ca031ab: v0.8.37 plus one push per round, current standard model ids, job auto asks by type whether a path exists; tag not pushed, pinned by commit)
 <!-- upgrade with /agent-team upgrade, or: git submodule update --remote .claude/skills/agent-team -->
 
 Project specifics go in AGENTS.md § Team settings, not in role overrides: a file in `.team/roles/<role>.md` replaces the whole role and cuts the project off from team upgrades.
