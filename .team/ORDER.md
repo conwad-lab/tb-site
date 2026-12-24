@@ -13,6 +13,7 @@ Regler:
 ## Kö
 
 - [x] 053 — **Rulebook story.** Ompinning till agent-team v0.8.37 (715ae95, agent-team #90: en Gemini Neon-granskning räknas som Codex granskning vid enighet) och de två workflows som behövs. `GEMINI_REVIEWER` sätts av en människa efter en testkörning på minin. Skriven som story 053, plan 053.
+- [ ] 054 — **Rulebook story.** Ompinning till agent-team ca031ab (agent-team #95: en push per runda, modell-id Opus 5.6/Sonnet 5.6/Fable 5.2 som standard, och #94:s has()-rättning i merge-workflowen). Ingen ny Team settings-nyckel. Skriven som story 054, plan 054.
 
 - **merge: auto bekräftad av Conny 2026-10-12** för hela arbetsordern, även design review-raderna, C6 och namnbytet.
 
