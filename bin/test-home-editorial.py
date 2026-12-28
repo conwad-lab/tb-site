@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the columns, letters and topic links on the home pages, the articles pages and in the archives (stories 052, 064).
+"""Check the columns, letters and topic links on the home pages, the articles pages and in the archives (stories 052, 064),
+and that every built page has the same header, menu and footer.
 
 Usage:
   python3 bin/test-home-editorial.py                                    # sources only
@@ -90,6 +91,18 @@ def lead_of(html):
     return lead, re.sub(r'<li class="now.*?</li>', "", rest, flags=re.S)
 
 
+def frame_of(html):
+    """The shared head links, the header and the footer, without what each page sets for itself."""
+    head = re.findall(r'<link (?:rel="(?:preconnect|icon|apple-touch-icon)"[^>]*|href="https://fonts[^>]*|rel="stylesheet" href="/assets/site.css")>', html)
+    headers, footers = re.findall(r'<header class="top w.*?</header>', html, re.S), re.findall(r"<footer.*?</footer>\s*<script[^>]*>", html, re.S)
+    if len(headers) != 1 or len(footers) != 1 or len(re.findall(r"<body>\s*<header|<footer", html)) != 2:
+        return head, f"{len(headers)} headers", f"{len(footers)} footers"
+    header = re.sub(r' aria-current="\w+"| bar(?=")', "", headers[0])
+    header = re.sub(r'href="(?:/|/sv/)#', 'href="#', header)
+    header = re.sub(r'href="[^"]*"(?= hreflang)', 'href=""', header)
+    return head, header, re.sub(r'href="[^"]*"(?= hreflang="\w+" lang)', 'href=""', footers[0])
+
+
 jekyll = os.environ.get("JEKYLL")
 if jekyll:
     with tempfile.TemporaryDirectory() as tmp:
@@ -163,8 +176,33 @@ if jekyll:
             for name in (ARTICLES[lang], ARCHIVE[lang]):
                 url = "/" + name.removesuffix("index.html")
                 require(f'href="{url}"' in menu, f"built {path}: {url} is not in the menu")
-                current = re.findall(r'href="([^"]+)" aria-current="page"', re.search(r"<nav\b.*?</nav>", built[name], re.S)[0])
-                require(current == [url], f"built {name}: the menu marks {current}")
+        # one frame: every page has the home page's header, menu and footer, with its own section and language pair
+        frame = {lang: frame_of(built[path]) for lang, path in HOME.items()}
+        for name, text in built.items():
+            if name == "prenumerera/index.html":  # a redirect to Substack, never shown as a page
+                continue
+            lang = re.search(r'<html lang="(\w+)"', text)[1]
+            for part, got, expected in zip(("head", "header", "footer"), frame_of(text), frame[lang]):
+                require(got == expected, f"built {name}: its {part} differs from {HOME[lang]}")
+            header = re.search(r'<header class="top w.*?</header>', text, re.S)[0]
+            require((name in HOME.values()) != ('class="top w bar"' in header), f"built {name}: the header lies wrong")
+            stem = f"/{name.removesuffix('index.html')}"
+            column = any(stem == url for _, url in register[lang]["column"])
+            if name in HOME.values() or name == "404.html":
+                expected = []
+            elif name in (ARTICLES[lang], ARCHIVE[lang]):
+                expected = [(stem, "page")]
+            else:
+                expected = [("/" + (ARTICLES if column else ARCHIVE)[lang].removesuffix("index.html"), "true")]
+            current = re.findall(r'href="([^"]+)" aria-current="(\w+)"', re.search(r"<nav\b.*?</nav>", header, re.S)[0])
+            require(current == expected, f"built {name}: the menu marks {current}, expected {expected}")
+            switch = dict(re.findall(r'<a href="([^"]+)" hreflang="(\w+)"', header.partition('"lang-switch"')[2]))
+            switch = {code: url for url, code in switch.items()}
+            other = "en" if lang == "sv" else "sv"
+            if name != "404.html":
+                require(switch[lang] == stem, f"built {name}: the language switch does not name the page itself")
+            if pages[name].alternates:
+                require(SITE + switch[other] == pages[name].alternates[other], f"built {name}: the language switch and hreflang differ")
         for name, page in pages.items():
             require(len(page.ids) == len(set(page.ids)), f"built {name}: duplicate id")
             for href in page.links:

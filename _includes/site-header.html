@@ -1,0 +1,20 @@
+{%- comment -%}The site header, the same on every page (story 064).
+lang: "sv" or "en". sv_url, en_url: the page's language pair. section: "articles", "beyond", "home" or "none".
+overview: true on the section's own overview page, which the menu then marks as the current page and not only the current section.
+Only the home page lets the header lie on top of its hero.{%- endcomment -%}
+{%- assign here = "true" -%}{%- if include.overview -%}{%- assign here = "page" -%}{%- endif -%}
+{%- assign self = "page" -%}{%- if include.section == "none" -%}{%- assign self = "true" -%}{%- endif -%}
+{%- if include.lang == "en" -%}{%- assign home = "/" -%}{%- else -%}{%- assign home = "/sv/" -%}{%- endif -%}
+{%- assign base = home -%}{%- if include.section == "home" -%}{%- assign base = "" -%}{%- endif -%}
+<header class="top w{% unless include.section == 'home' %} bar{% endunless %}">
+  <a class="name" href="{{ home }}">Transformation &amp; Beyond</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">{% if include.lang == "en" %}Menu{% else %}Meny{% endif %}</span></button>
+  <div class="menu" id="site-menu">
+{%- if include.lang == "en" %}
+  <nav aria-label="Primary"><a href="{{ base }}#praktiken">What we do</a><a href="{{ base }}#grundaren">Experience</a><a href="{{ base }}#arbetssatt">How we work</a><a href="{{ base }}#review">One way to start</a><a href="/insights/"{% if include.section == "articles" %} aria-current="{{ here }}"{% endif %}>Insights</a><a href="/beyond/en/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a></nav>
+{%- else %}
+  <nav aria-label="Huvudmeny"><a href="{{ base }}#praktiken">Vad vi gör</a><a href="{{ base }}#grundaren">Erfarenhet</a><a href="{{ base }}#arbetssatt">Arbetssätt</a><a href="{{ base }}#review">Ett sätt att börja</a><a href="/sv/artiklar/"{% if include.section == "articles" %} aria-current="{{ here }}"{% endif %}>Artiklar</a><a href="/beyond/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a></nav>
+{%- endif %}
+  <p class="lang-switch"><a href="{{ include.sv_url }}" hreflang="sv" lang="sv" aria-label="Svenska"{% unless include.lang == "en" %} aria-current="{{ self }}"{% endunless %}>SV</a><span aria-hidden="true">|</span><a href="{{ include.en_url }}" hreflang="en" lang="en" aria-label="English"{% if include.lang == "en" %} aria-current="{{ self }}"{% endif %}>EN</a></p>
+  </div>
+</header>

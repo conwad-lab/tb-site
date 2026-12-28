@@ -2,7 +2,6 @@
    The title plate and the side field share one navy surface; --split is where the side field starts. */
 main { --split: 58.75%; --gut: 3.75vw; }
 main section { padding: 0; }
-.top { position: relative; background: var(--blue); }
 input:focus-visible, button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 8px var(--black); }
 
 .plate {

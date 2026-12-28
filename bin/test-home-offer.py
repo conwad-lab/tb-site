@@ -66,7 +66,7 @@ Berätta vad ni vill förändra i hur ni säljer och levererar. Boka en tid elle
 }
 ANCHORS = {
     "index.html": ("darfor", "praktiken", "arbetssatt", "review", "efter", "grundaren", "kontakt", "book-cta"),
-    "sv/index.html": ("darfor", "praktiken", "arbetssatt", "skane", "review", "efter", "grundaren", "kontakt", "book-cta"),
+    "sv/index.html": ("darfor", "praktiken", "arbetssatt", "review", "efter", "grundaren", "kontakt", "book-cta"),
 }
 SUBJECT = {"index.html": "Introductory call", "sv/index.html": "Inledande samtal"}
 LETTER = (

@@ -59,13 +59,20 @@ check(
               "Det första numret läggs upp här när det är publicerat."),
 )
 check(
-    "_layouts/beyond-base.html",
+    "_includes/site-header.html",
     contains=(
-        """<a class="keep" href="/beyond/en/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>""",
-        """<a class="keep" href="/beyond/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>""",
+        """<a href="/beyond/en/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a>""",
+        """<a href="/beyond/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a>""",
         'aria-label="Huvudmeny"',
+    ),
+)
+check(
+    "_includes/site-footer.html",
+    contains=(
         "reg. no 559411-1634 · Lomma, Sweden",
-        "org.nr 559411-1634 · Lomma, Skåne",
+        '<span id="skane">org.nr 559411-1634 · Lomma, Skåne</span>',
+        '<a href="/beyond/en/">&amp; Beyond — weekly letter</a>',
+        '<a href="/beyond/">&amp; Beyond — veckobrev</a>',
     ),
 )
 check(
@@ -86,8 +93,6 @@ check(
 check(
     "index.html",
     contains=(
-        '<a class="keep" href="/beyond/en/">&amp; Beyond</a>',
-        '<a href="/beyond/en/">&amp; Beyond — weekly letter</a>',
         "contact@transformationbeyond.se",
         "https://cal.com/conny-wadbro-impk9g/architecture-review",
     ),

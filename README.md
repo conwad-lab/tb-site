@@ -22,8 +22,13 @@ Operator gate G1 — registrar side only (the GitHub side is done):
 ## & Beyond (the weekly letter, story 016)
 
 Letters live in `_beyond/` (one Markdown file per issue) and are built by the Jekyll that GitHub Pages runs:
-`/beyond/` (archive), `/beyond/<year>-v<week>/` (one letter) and `/beyond/feed.xml` (Atom). `index.html` has no
-front matter, so Jekyll copies it unchanged.
+`/beyond/` (archive), `/beyond/<year>-v<week>/` (one letter) and `/beyond/feed.xml` (Atom). `index.html` has
+empty front matter, so Jekyll fills in its includes.
+
+Every page has the same frame (story 064): `_includes/site-head.html` (fonts, icons, `site.css`), `site-header.html`
+(name, menu, language switch) and `site-footer.html`. Colours, fonts and the frame are styled only in `assets/site.css`;
+`archive.css` (overviews) and `beyond.css` (text pages, 404) hold the rest. Change the menu or footer in the includes.
+`/prenumerera/` is a redirect without a frame.
 
 Add a letter only after Conny has published it and set `status: publicerad` in conwad-lab/ai-insikter:
 

@@ -12,7 +12,18 @@ Two new pages, `/sv/artiklar/` and `/insights/`, follow the home pages' address 
 
 Topic links on the text pages, and older links to `/beyond/#<topic>`, still open a filtered list; without such a link no filter is visible. Links from columns go to the articles page.
 
-Touches the price block: no. Booking CTA: no. Footer: no. Founder claims: no.
+Touches the price block: no. Booking CTA: no. Footer: yes, see below. Founder claims: no.
+
+## One frame on every page (added 2026-12-28)
+Cause: `_layouts/beyond-base.html` loaded `site.css` and the full menu only for `archive_home`; text pages and `404.html` had `beyond.css` with its own colours, name, menu and footer.
+
+- `_includes/site-head.html`, `site-header.html` and `site-footer.html` are used by the home pages, the layout and `404.html`. `site.css` loads everywhere and is the only place for colours, fonts and the frame; `beyond.css` keeps the reading column.
+- A text page marks its section with `aria-current="true"`, an overview marks itself with `"page"`. The reading column starts at the same margin as the name.
+- The footers differed between home and overviews. All pages now have both the letter link and RSS. The feed is Swedish, so the English link has `hreflang="sv"`.
+- The English column without a Swedish version now switches to `/sv/artiklar/`, not `/beyond/`.
+- The menu button takes over at 900 px, not 860: the English menu does not fit below 865.
+- `/prenumerera/` is an immediate redirect to Substack and stays without a frame.
+- `bin/test-home-editorial.py` (in `pr-check`) compares every built page's head links, header and footer with the home page.
 
 ## Copy strings (new; the only reworded label is the back link on column pages)
 | Place | Swedish | English |
