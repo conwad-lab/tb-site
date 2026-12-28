@@ -20,6 +20,10 @@
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) set(false);
   });
+  // focus has landed outside the menu: close it, so the panel does not cover what is now in focus
+  document.addEventListener('focusin', function (e) {
+    if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
   document.addEventListener('click', function (e) {
     if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
   });

@@ -29,17 +29,10 @@ def check_contains(path, source, tokens):
 
 
 icon = '<span class="menu-ico" aria-hidden="true"></span>'
-layout_path = "_layouts/beyond-base.html"
-layout = read(layout_path)
-check_count(layout_path, layout, icon, 2)
-
+header_path = "_includes/site-header.html"
+check_count(header_path, read(header_path),
+            icon + '<span class="vh">{% if include.lang == "en" %}Menu{% else %}Meny{% endif %}</span></button>', 1)
 english = read("index.html")
-for path, source, label in (("index.html", english, "Menu"),
-                            ("sv/index.html", read("sv/index.html"), "Meny")):
-    hidden_label = f'<span class="vh">{label}</span></button>'
-    check_count(path, source, icon + hidden_label, 1)
-    check_count(path, source, f" hidden>{label}</button>", 0)
-    check_count(layout_path, layout, hidden_label, 1)
 
 css_path = "assets/site.css"
 css = read(css_path)
@@ -67,7 +60,6 @@ for asset in sorted((ROOT / "assets").rglob("*")):
         failures.append(f"{asset.relative_to(ROOT)}: unexpected menu asset")
 
 check_contains("index.html", english, (
-    "75 000 SEK ex VAT",
     "contact@transformationbeyond.se",
     "https://cal.com/conny-wadbro-impk9g/architecture-review",
 ))

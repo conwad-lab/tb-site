@@ -1,0 +1,38 @@
+{%- comment -%}The articles page in one language (story 064): the newest published column leads, earlier ones follow. Built from _beyond/ only.{%- endcomment -%}
+{%- if include.lang == "en" -%}
+  {%- assign columns = site.beyond | where: "kind", "sunday-column" | where: "lang", "en" | sort: "date" | reverse -%}
+  {%- assign latesthead = "Latest column" -%}{%- assign cta = "Read the column" -%}{%- assign other = "Läs på svenska" -%}{%- assign otherlang = "sv" -%}{%- assign earlier = "Earlier insights" -%}{%- assign joinline = "The columns and the weekly letter share one subscription." -%}{%- assign subscribe = "Subscribe" -%}
+{%- else -%}
+  {%- assign columns = site.beyond | where: "kind", "sunday-column" | where_exp: "l", "l.lang != 'en'" | sort: "date" | reverse -%}
+  {%- assign latesthead = "Senaste krönikan" -%}{%- assign cta = "Läs krönikan" -%}{%- assign other = "Read in English" -%}{%- assign otherlang = "en" -%}{%- assign earlier = "Tidigare artiklar" -%}{%- assign joinline = "Krönikorna och veckobrevet har en gemensam prenumeration." -%}{%- assign subscribe = "Prenumerera" -%}
+{%- endif -%}
+{%- assign column = columns | first -%}
+{%- if column %}
+{%- capture art %}{% include column-art.html column=column %}{% endcapture %}
+<section class="duo{% if art == '' %} no-art{% endif %}">
+  <article class="lead">
+    {% include column-anchors.html column=column columns=columns lang=include.lang %}
+    <p class="meta">{{ latesthead }} · {% include beyond-date.html date=column.date lang=include.lang %}</p>
+    <h2><a href="{{ column.url | relative_url }}">{{ column.title | escape }}</a></h2>
+    {%- if column.lead %}
+    <p class="in">{{ column.lead | escape }}</p>
+    {%- endif %}
+    <p class="by">Conny Wadbro{% for t in column.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %} · {{ topic[include.lang].name }}{% endfor %}</p>
+    <p class="lk"><a href="{{ column.url | relative_url }}">{{ cta }} →</a>{% if column.alt_url %} <a href="{{ column.alt_url | relative_url }}" hreflang="{{ otherlang }}" lang="{{ otherlang }}">{{ other }}</a>{% endif %}</p>
+  </article>
+  {%- if art != '' %}
+  <div class="side art">{{ art }}</div>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- if columns.size > 1 %}
+<section class="old">
+  <h2>{{ earlier }}</h2>
+  <ul>
+    {%- for l in columns offset: 1 %}
+    <li><h3>{% include column-anchors.html column=l columns=columns lang=include.lang %}<a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a></h3><p class="d">{% include beyond-date.html date=l.date lang=include.lang %}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+<section class="join w"><p>{{ joinline }}</p><a href="{{ '/prenumerera/' | relative_url }}">{{ subscribe }}</a></section>

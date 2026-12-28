@@ -8,6 +8,7 @@ lang: sv
 alt_url: /beyond/2026-48-anthropic-interviewed-58-companies/
 image: /assets/beyond/nr1/omslag.png
 substack: "https://beyondbrev.substack.com/p/anthropic-intervjuade-58-bolag-de"
+topics: [ai]
 ---
 <figure>
   <img style="width:100%;height:auto" src="{{ '/assets/beyond/nr1/omslag.png' | relative_url }}" width="1200" height="630" alt="Omslag till veckobrevet &amp; Beyond #1 på marin bakgrund: grå linjer som snurrar i var sin avgränsad ficka, och en röd linje som går tvärs genom alla fickorna. Rubriken Anthropic intervjuade 58 bolag. De flesta nämnda hindren kom inifrån.">

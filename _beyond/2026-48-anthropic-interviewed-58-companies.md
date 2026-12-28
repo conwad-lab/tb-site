@@ -8,6 +8,7 @@ lang: en
 alt_url: /beyond/2026-48-anthropic-intervjuade-58-bolag/
 image: /assets/beyond/nr1/en/omslag.png
 substack: "https://beyondbrev.substack.com/p/anthropic-interviewed-58-companies"
+topics: [ai]
 ---
 <figure>
   <img style="width:100%;height:auto" src="{{ '/assets/beyond/nr1/en/omslag.png' | relative_url }}" width="1200" height="630" alt="Cover of the newsletter &amp; Beyond #1 on a navy background: grey lines circling in separate, bounded pockets, and a red line running straight through all the pockets. The headline reads Anthropic interviewed 58 companies. Most of the obstacles they named came from inside.">

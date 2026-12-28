@@ -1,0 +1,10 @@
+# Topic entries in the & Beyond archives (story 052). A letter names keys in its `topics:` list.
+- key: commercial
+  sv: {name: Kommersiell transformation, id: kommersiell-transformation}
+  en: {name: Commercial transformation, id: commercial-transformation}
+- key: ai
+  sv: {name: AI i praktiken, id: ai-i-praktiken}
+  en: {name: AI in practice, id: ai-in-practice}
+- key: governance
+  sv: {name: Governance, id: governance}
+  en: {name: Governance, id: governance}

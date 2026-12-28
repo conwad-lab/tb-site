@@ -6,6 +6,7 @@ lang: en
 kind: sunday-column
 image: /assets/beyond/sunday-column/en/offer-case.png
 substack: "https://beyondbrev.substack.com/p/when-does-my-second-brain-become"
+topics: [ai]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/sunday-column/en/header.png' | relative_url }}" width="1440" height="320" alt="">

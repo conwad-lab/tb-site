@@ -1,6 +1,7 @@
 ---
 id: 019
 title: "Two stories in flight on the strict ruleset"
+superseded-by: "#41"
 ---
 
 Rulebook story.

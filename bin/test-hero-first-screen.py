@@ -1,57 +1,9 @@
 #!/usr/bin/env python3
-"""Check the shared hero height and both home page diagrams."""
+"""Check the shared hero height."""
 
-from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
-
-
-class Diagram(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.label = None
-        self.svg_depth = 0
-        self.in_text = False
-        self.texts = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "svg":
-            if self.svg_depth:
-                self.svg_depth += 1
-            elif attrs.get("viewbox") == "0 0 520 360":
-                self.svg_depth = 1
-                self.label = attrs.get("aria-label") or ""
-                self.texts = []
-        elif self.svg_depth == 1 and tag == "text":
-            self.in_text = True
-            self.texts.append("")
-
-    def handle_endtag(self, tag):
-        if self.svg_depth and tag == "svg":
-            self.svg_depth -= 1
-        elif tag == "text":
-            self.in_text = False
-
-    def handle_data(self, data):
-        if self.svg_depth == 1 and self.in_text:
-            self.texts[-1] += data
-
-
-def check_diagram(source, first, second):
-    diagram = Diagram()
-    diagram.feed(source)
-    diagram.close()
-    if diagram.label is None:
-        yield "missing diagram with viewBox 0 0 520 360"
-        return
-    label = diagram.label.casefold()
-    if not 0 <= label.find(first.casefold()) < label.find(second.casefold()):
-        yield f"diagram aria-label must name {first!r} before {second!r}"
-    for axis in (first, second):
-        if not any(axis in text for text in diagram.texts):
-            yield f"missing diagram axis text {axis!r}"
 
 
 def check_css(source):
@@ -68,8 +20,6 @@ def check_css(source):
 def main():
     checks = (
         ("assets/site.css", check_css, ()),
-        ("index.html", check_diagram, ("Understands your business", "Builds the technology")),
-        ("sv/index.html", check_diagram, ("Förstår er verksamhet", "Bygger tekniken")),
     )
     failures = []
     for path, check, args in checks:

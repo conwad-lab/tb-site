@@ -1,0 +1,3 @@
+{%- comment -%}A date in a time element, in English for lang "en", else in Swedish.{%- endcomment -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{% if include.lang == "en" %}{{ include.date | date: "%-d %B %Y" }}{% else %}{{ include.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ include.date | date: "%Y" }}{% endif %}</time>

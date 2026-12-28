@@ -8,6 +8,7 @@ lang: sv
 alt_url: /beyond/2026-50-what-should-the-next-colleague-know/
 image: /assets/beyond/nr2/sv/beyond-02-omslag.png
 substack: "https://beyondbrev.substack.com/p/vad-ska-nasta-kollega-fa-veta-2"
+topics: [ai, governance]
 ---
 <figure style="margin-inline:0">
   <img style="width:100%;height:auto;display:block" src="{{ '/assets/beyond/nr2/sv/beyond-02-omslag.png' | relative_url }}" width="1200" height="630" alt="Marint omslag till &amp; Beyond #2. En röd linje går från en tät bunt grå linjer vidare till en öppen form, medan resten av de grå linjerna stannar kvar. Rubrik: Vad ska nästa kollega få veta?">

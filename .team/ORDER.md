@@ -12,6 +12,9 @@ Regler:
 
 ## Kö
 
+- [x] 053 — **Rulebook story.** Ompinning till agent-team v0.8.37 (715ae95, agent-team #90: en Gemini Neon-granskning räknas som Codex granskning vid enighet) och de två workflows som behövs. `GEMINI_REVIEWER` sätts av en människa efter en testkörning på minin. Skriven som story 053, plan 053.
+- [ ] 054 — **Rulebook story.** Ompinning till agent-team ca031ab (agent-team #95: en push per runda, modell-id Opus 5.6/Sonnet 5.6/Fable 5.2 som standard, och #94:s has()-rättning i merge-workflowen). Ingen ny Team settings-nyckel. Skriven som story 054, plan 054.
+
 - **merge: auto bekräftad av Conny 2026-10-12** för hela arbetsordern, även design review-raderna, C6 och namnbytet.
 
 Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — läs det först).
@@ -79,6 +82,14 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 - [x] Hamburgarikon i mobilmenyn (Conny 2026-11-30 i byggtråden för 041: "varför meny istället för hamburgare?" och sedan "ja"): textknappen "Meny"/"Menu" i de fyra sidhuvudena byts mot en hamburgarikon (☰) i samma vita linjestil, ritad i CSS, utan nya skript eller typsnitt. Den har en dold etikett "Meny"/"Menu" för skärmläsare och blir ett kryss (×) när menyn är öppen (domarens nit på 041). Med från `.team/reviews/041-mobile-menu.md`: panelens sidmarginal följer sidhuvudets. Heronas övre luft på mobil tas inte med, eftersom rubriken då krockar med &-glyfen (rad 038). Pris, Cal.com-URL, kontaktadress, grundarpåståenden och CNAME oförändrade. `model: light`, builder codex-cli. Vad blir publikt: menyknappen på mobilen blir en ikon som blir ett kryss när menyn är öppen. 043
 
 - [x] Svenska sidans JSON-LD: `makesOffer.description` i `sv/index.html` står på engelska ("Fixed-scope two-week AI value review for the leadership team: …"). Översätt den till svenska utan att ändra vad erbjudandet innehåller och utan att röra andra fält (pris, namn, `areaServed`, adress). Bara en översättning, men Conny sa "JSON-LD orörd" 2026-11-20 (rad 025/026), så raden kräver Connys ja innan den flyttas till Kö. Svenska sidan behåller Malmö, Lund och Skåne enligt Connys val 2026-11-23 ("Dela efter språk"). `model: light`. Vad blir publikt: svensk erbjudandetext i sökmotorernas strukturerade data på `/sv/`. (koordinatorn 2026-11-23) Conny godkände flytten till Kö 2026-12-05. — Coordinator (Codex) on behalf of Conny 046
+
+- [x] Se om sajten leder till ett första betalt samtal, (a): cookiefria klickräknare på bokningsknapparna (meny, hero, erbjudandet, bokningsbandet), egen räknare utan tredjepartsskript och utan cookie; antalet klick per knapp och dag ska gå att läsa ur repot eller sajtens egen ändpunkt, utan personuppgifter. Ingen copy, ingen länk och ingen pris- eller Cal.com-URL ändras. Beslutat av Conny 2026-12-18 ("ja tb-site egen räknare"; Förslag Mål 1/3). Planen namnger var siffrorna lagras; om en statisk sajt inte kan ta emot en räknare utan tredjepart skrivs det som "Decision needed" i `.team/notes/`, inte en gissning. 048
+- [x] Se om sajten leder till ett första betalt samtal, (b): länkkollen och läsningen av live-sidan https://transformationbeyond.se/ körs från värd-Macen så att "not checked" försvinner. Bara skript och rutin, ingen sidändring. Beslutat av Conny 2026-12-18 (samma ja). (efter a) 049
+- [x] Se om sajten leder till ett första betalt samtal, (c): bevakning av blocket "Senaste brevet" så att `/` och `/sv/` aldrig visar ett tomt block (kontroll i `pr-check` eller ett litet test). Ingen copy ändras. Beslutat av Conny 2026-12-18 (samma ja). (efter b) 050
+
+- [x] Nytt huvudlöfte på `/` och `/sv/`: den av Conny godkända tvåspråkiga texten ("Vinn affärer ni kan leverera lönsamt." / "Win business you can deliver profitably.") ersätter The AI Value Review som huvudlöfte. Prisblocket 75 000 kr och två veckor tas bort från sidan, metadata och JSON-LD, utan ny fast prissättning. Påståendena om grundaren i den godkända texten är Connys egna och får publiceras. Cal.com-URL:en, kontaktadressen, adresser, språkväxling, nyhetsbrev, arkiv, RSS och visuell identitet är oförändrade. Publiceringsorder av Conny 2026-12-22; godkännandet gäller produktion när ordinarie kontroller håller. 051
+
+- [ ] Levande startsida (Conny 2026-12-23): erfarenhet före metoder med tre anonymiserade case, senaste publicerade krönikan som huvudartikel, senaste veckobrevet som mindre yta och tre ämnesingångar i arkivet. Påståendena i casen är Connys egna och får publiceras först när Conny uttryckligen har godkänt kandidaten; ingen merge före det. Codex-undantaget för PR 150 gäller inte här. 052
 
 ## Förslag
 

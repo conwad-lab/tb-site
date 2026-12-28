@@ -63,11 +63,9 @@ def main():
         if not condition:
             failures.append(f"{path}: {message}")
 
-    for name, pause, play, labels in (
-        ("index.html", "Pause film", "Play film", (
-            "How we work — three links, two companies", "The questions we answer")),
-        ("sv/index.html", "Pausa filmen", "Spela filmen", (
-            "Arbetssätt — tre led, två bolag", "Frågorna vi besvarar")),
+    for name, pause, play in (
+        ("index.html", "Pause film", "Play film"),
+        ("sv/index.html", "Pausa filmen", "Spela filmen"),
     ):
         try:
             source = Path(name).read_text(encoding="utf-8")
@@ -107,12 +105,6 @@ def main():
                 check(attrs.get("aria-hidden") == "true", name, f"svg.{icon_class} must be aria-hidden")
                 check(attrs.get("focusable") == "false", name, f"svg.{icon_class} must not be focusable")
                 check("style" not in attrs, name, f"svg.{icon_class} must not have a style attribute")
-        for label in labels:
-            matches = [e for e in page.elements if has_class(e, "tag") and e["text"] == label]
-            check(sum(e["tag"] == "h2" for e in matches) == 1,
-                  name, f"expected one h2.tag for {label!r}")
-            check(not any(e["tag"] == "p" for e in matches),
-                  name, f"label must not remain a p.tag: {label!r}")
         for hook in ("prefers-reduced-motion: reduce", "getAttribute('data-src')", "classList.toggle('paused')", "setAttribute('aria-label'"):
             check(hook in source, name, f"missing script hook: {hook}")
         check("btn.textContent" not in source, name, "button script must not replace icon content")

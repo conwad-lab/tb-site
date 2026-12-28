@@ -4,6 +4,7 @@ lead: "När jag godkänner något som en AI har föreslagit, vad har jag då ege
 date: 2026-12-13 18:10:00 +0100
 lang: sv
 kind: sunday-column
+topics: [ai, governance]
 image: /assets/beyond/kronika-mitt-ja/omslag.png
 substack: "https://beyondbrev.substack.com/p/vad-tillfor-mitt-ja"
 ---

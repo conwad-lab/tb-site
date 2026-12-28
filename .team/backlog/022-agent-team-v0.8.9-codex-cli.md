@@ -1,6 +1,7 @@
 ---
 id: 022
 title: "Upgrade agent-team to v0.8.9 and make Test before commit runnable by the Codex CLI poller"
+superseded-by: "#53"
 ---
 
 Rulebook story.
