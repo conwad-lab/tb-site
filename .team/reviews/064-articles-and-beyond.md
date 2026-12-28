@@ -5,7 +5,7 @@ verdict: approve
 
 # Review 064 — Artiklar och & Beyond som två ingångar
 
-PR: #155 · 2026-12-28 · round 3 · code head 1c5f5a2 (round 1: ca456cd, request-changes; round 2: 5dc2133, approve)
+PR: #155 · 2026-12-28 · round 4 · code head 85745d0 (round 1: ca456cd, request-changes; round 2: 5dc2133, approve; round 3: 1c5f5a2, approve)
 
 **Not a merge request.** The PR stays a draft until Conny decides on the merge. No Must or Should fix is open.
 
@@ -23,6 +23,20 @@ PR: #155 · 2026-12-28 · round 3 · code head 1c5f5a2 (round 1: ca456cd, reques
 - N4 — the new commit has the trailer; the first one keeps its message, which is right without a force-push.
 - N5 `_layouts/beyond-letter.html:6` — a column page still has "& Beyond · Söndagskrönika" / "& Beyond · Sunday column" above its title, while the menu now marks Artiklar / Insights. The label is older than this PR and no text change was ordered, so it is a wording point for Conny.
 - N6 `_includes/site-footer.html:7` — the footer of the English pages, the home page included, links to a feed that holds only Swedish texts. `hreflang="sv"` tells machines, not readers. English text pages had the same link before.
+- N7 `_includes/articles-page.html:33` — on a wide screen the articles page is too short for the older column to reach the top. At 1280 and 1440 its title is in view about 460 to 540 px down, below the end of the newest column, and nothing marks it as the target. It solves itself as the list grows.
+- N8 `bin/test-browser.js` — not in `pr-check`, since no workflow may change here. The menu's keyboard behaviour is therefore guarded only when someone runs the test; the README says when.
+
+## Round 4: two findings from an external review of 1c5f5a2
+My approval in round 3 missed both. I had checked that topic anchors exist and come into view, not that they belong to the right column, and I had tried Enter and Escape in the menu but not Tab out of it. Only the correction d197d56..85745d0 was reviewed in this round.
+
+| Finding | Shown by | Result |
+|---|---|---|
+| M1: `/insights/#ai-in-practice` landed at a column on another topic | Clicked the link from the column itself and by way of `/beyond/en/#ai-in-practice`, at 1440, 1280 and 390: "When does my second brain become ours?" is in view and holds the anchor. A newer column on the topic takes the anchor over in the test's made-up build. No anchor is lost, and a topic without a column gets none | fixed |
+| M2: the open menu stayed open when Tab left it and covered the focused link | Tab through and out, Shift+Tab, Escape and clicks on 404, a Swedish column and an English letter in the browser test. I also tried both home pages and two overviews: the menu closes and focus stays on the next link | fixed |
+| S1: the tests did not check behaviour | `bin/test-browser.js` (385 checks) and `bin/test-home-editorial.py` pass. With the old anchors put back both fail; with the old `menu.js` the browser test fails. Two wrong fixes also fail: a menu that takes focus back, and anchors in the oldest matching column | fixed |
+| Nothing else changed | The built site differs only in `menu.js`, the two articles pages and the feed's build time. Both articles pages are pixel-identical to round 3 at 1440, 1280 and 390 | met |
+
+`pr-check` success on 85745d0. All twelve `bin/test-*.py` and `check_html.py` exit 0. Only Chromium was tried.
 
 ## Round 3: one frame on every page
 | Criterion | Shown by | Result |
