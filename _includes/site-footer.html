@@ -1,0 +1,18 @@
+{%- comment -%}The site footer and the menu script, the same on every page (story 064). lang: "sv" or "en". other_url: the page in the other language.{%- endcomment -%}
+<footer class="w">
+  <span>© {{ site.time | date: "%Y" }} Transformation &amp; Beyond AB</span>
+{%- if include.lang == "en" %}
+  <span>reg. no 559411-1634 · Lomma, Sweden</span>
+  <a href="/beyond/en/">&amp; Beyond — weekly letter</a>
+  <a href="/beyond/feed.xml" hreflang="sv">RSS</a>
+  <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; Platform → Dignami ↗</a>
+  <a href="{{ include.other_url }}" hreflang="sv" lang="sv">På svenska</a>
+{%- else %}
+  <span id="skane">org.nr 559411-1634 · Lomma, Skåne</span>
+  <a href="/beyond/">&amp; Beyond — veckobrev</a>
+  <a href="/beyond/feed.xml">RSS</a>
+  <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; plattform → Dignami ↗</a>
+  <a href="{{ include.other_url }}" hreflang="en" lang="en">In English</a>
+{%- endif %}
+</footer>
+<script src="/assets/menu.js" defer></script>

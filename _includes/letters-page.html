@@ -1,0 +1,40 @@
+{%- comment -%}Below the title plate on /beyond/ and /beyond/en/ (story 064): the newest letter beside the page's sign-up form (`signup`), then the earlier issues. `letters` holds numbered letters only, newest first.{%- endcomment -%}
+{%- if include.lang == "en" -%}
+  {%- assign latesthead = "Latest issue" -%}{%- assign cta = "Read the letter" -%}{%- assign other = "Läs på svenska" -%}{%- assign otherlang = "sv" -%}{%- assign earlier = "Earlier issues" -%}{%- assign none = "The first English issue is posted here once it is published." -%}
+{%- else -%}
+  {%- assign latesthead = "Senaste numret" -%}{%- assign cta = "Läs brevet" -%}{%- assign other = "Read in English" -%}{%- assign otherlang = "en" -%}{%- assign earlier = "Tidigare nummer" -%}{%- assign none = "Det första numret läggs upp här när det är publicerat." -%}
+{%- endif -%}
+{%- assign letter = include.letters | first %}
+<section class="duo">
+  {%- if letter %}
+  {%- include issue-title.html title=letter.title %}
+  <article class="lead">
+    <p class="meta">{{ latesthead }}{% if issue_no != "" %} · {{ issue_no }}{% endif %} · {% include beyond-date.html date=letter.date lang=include.lang %}</p>
+    <h2><a href="{{ letter.url | relative_url }}">{{ issue_title | escape }}</a></h2>
+    {%- if letter.lead %}
+    <p class="in">{{ letter.lead | escape }}</p>
+    {%- endif %}
+    <p class="by">Conny Wadbro</p>
+    <p class="lk"><a href="{{ letter.url | relative_url }}">{{ cta }} →</a>{% if letter.alt_url %} <a href="{{ letter.alt_url | relative_url }}" hreflang="{{ otherlang }}" lang="{{ otherlang }}">{{ other }}</a>{% endif %}</p>
+  </article>
+  {%- else %}
+  <div class="lead"><p class="in">{{ none }}</p></div>
+  {%- endif %}
+  <div class="side sub">{{ include.signup }}</div>
+</section>
+<section class="old">
+  {%- include topic-targets.html lang=include.lang columns=include.columns %}
+  {%- if include.letters.size > 1 %}
+  <h2>{{ earlier }}</h2>
+  {%- endif %}
+  {%- if letter %}
+  <ol class="num">
+    {%- comment -%}The newest letter leads the page, so its row (`now`) shows only in a topic view.{%- endcomment -%}
+    {%- for l in include.letters %}
+    {%- include issue-title.html title=l.title %}
+    {%- capture topic_class %}{% if forloop.first %}now {% endif %}{% for t in l.topics %}t-{{ t }} {% endfor %}{% endcapture %}
+    <li class="{{ topic_class | strip }}"><span class="n">{{ issue_no }}</span><div><h3><a href="{{ l.url | relative_url }}">{{ issue_title | escape }}</a></h3>{% if l.lead %}<p>{{ l.lead | escape }}</p>{% endif %}</div><p class="d">{% include beyond-date.html date=l.date lang=include.lang %}</p></li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+</section>

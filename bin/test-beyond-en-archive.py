@@ -42,25 +42,37 @@ check(
         'action="https://beyondbrev.substack.com/subscribe"',
         'method="get"',
         'name="email"',
-        "week {{ l.week }}",
-        '"%-d %B %Y"',
-        "The first English issue is posted here once it is published.",
+        'letters-page.html lang="en"',
+        "One subscription for the weekly letter and the columns",
     ),
     excludes=("l.lang != 'en'", "beyond_months", "vecka", "Prenumerera", 'class="follow"'),
 )
 check(
     "beyond/index.html",
     front_matter=("alt_url: /beyond/en/",),
-    contains=("l.lang != 'en'", "Din e-postadress", 'class="follow"'),
+    contains=("l.lang != 'en'", "Din e-postadress", 'class="follow"', 'letters-page.html lang="sv"',
+              "En prenumeration för veckobrevet och krönikorna"),
 )
 check(
-    "_layouts/beyond-base.html",
+    "_includes/letters-page.html",
+    contains=("The first English issue is posted here once it is published.",
+              "Det första numret läggs upp här när det är publicerat."),
+)
+check(
+    "_includes/site-header.html",
     contains=(
-        '<a class="keep" href="/beyond/en/" aria-current="page">',
-        '<a class="keep" href="/beyond/" aria-current="page">',
+        """<a href="/beyond/en/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a>""",
+        """<a href="/beyond/"{% if include.section == "beyond" %} aria-current="{{ here }}"{% endif %}>&amp; Beyond</a>""",
         'aria-label="Huvudmeny"',
+    ),
+)
+check(
+    "_includes/site-footer.html",
+    contains=(
         "reg. no 559411-1634 · Lomma, Sweden",
-        "org.nr 559411-1634 · Lomma, Skåne",
+        '<span id="skane">org.nr 559411-1634 · Lomma, Skåne</span>',
+        '<a href="/beyond/en/">&amp; Beyond — weekly letter</a>',
+        '<a href="/beyond/">&amp; Beyond — veckobrev</a>',
     ),
 )
 check(
@@ -81,8 +93,6 @@ check(
 check(
     "index.html",
     contains=(
-        '<a class="keep" href="/beyond/en/">&amp; Beyond</a>',
-        '<a href="/beyond/en/">&amp; Beyond — weekly letter</a>',
         "contact@transformationbeyond.se",
         "https://cal.com/conny-wadbro-impk9g/architecture-review",
     ),

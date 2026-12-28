@@ -1,0 +1,5 @@
+{%- comment -%}Landing points for topic links to the articles page (story 064): each topic points at the newest column that has it, so a topic without a column gets none. column: the column shown here. columns: all of them, newest first.{%- endcomment -%}
+{%- for t in site.data.beyond_topics -%}
+  {%- assign hit = include.columns | where_exp: "l", "l.topics contains t.key" | first -%}
+  {%- if hit and hit.url == include.column.url %}<span class="ta" id="{{ t[include.lang].id }}"></span>{% endif -%}
+{%- endfor -%}

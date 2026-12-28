@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the column, letter and topic entries on the home pages and in the archives (story 052).
+"""Check the columns, letters and topic links on the home pages, the articles pages and in the archives (stories 052, 064),
+and that every built page has the same header, menu and footer.
 
 Usage:
   python3 bin/test-home-editorial.py                                    # sources only
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://transformationbeyond.se"
 HOME = {"sv": "sv/index.html", "en": "index.html"}
 ARCHIVE = {"sv": "beyond/index.html", "en": "beyond/en/index.html"}
+ARTICLES = {"sv": "sv/artiklar/index.html", "en": "insights/index.html"}
 failures = []
 
 
@@ -60,12 +62,17 @@ for path in HOME.values():
     order = [source.find(f'id="{i}"') for i in ("praktiken", "grundaren", "arbetssatt", "review")]
     require(-1 not in order and order == sorted(order), f"{path}: expected experience before method")
 keys = re.findall(r"^- key: (\S+)", (ROOT / "_data/beyond_topics.yml").read_text(encoding="utf-8"), re.M)
+IDS = {lang: dict(zip(keys, re.findall(rf"^  {lang}: .*\bid: ([\w-]+)", (ROOT / "_data/beyond_topics.yml").read_text(encoding="utf-8"), re.M))) for lang in HOME}
 newest = date.min
+columns = {lang: [] for lang in HOME}
 for doc in sorted((ROOT / "_beyond").glob("*.md")):
     front = doc.read_text(encoding="utf-8").split("---\n", 2)[1]
     found = re.search(r"^topics: \[(.*)\]$", front, re.M)
     topics = [t.strip() for t in found[1].split(",")] if found else []
     require(topics and set(topics) <= set(keys), f"{doc.name}: expected topics from {keys}, got {topics}")
+    if "kind: sunday-column" in front and not re.search(r"^published: false", front, re.M):
+        columns["en" if re.search(r"^lang: en$", front, re.M) else "sv"].append(
+            (re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1], f"/beyond/{doc.stem}/", topics))
     newest = max(newest, date.fromisoformat(re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1]))
 
 
@@ -76,9 +83,40 @@ def build(jekyll, source, out):
         raise SystemExit(run.stdout + run.stderr)
 
 
-def editorial(html):
-    start = html.index('id="beyond"')
-    return html[start:html.index('id="kontakt"', start)]
+def editorial(html, lang):
+    """The two parts between the offer and the contact section: the column, then the letter."""
+    start = html.index('id="artiklar"' if lang == "sv" else 'id="insights"')
+    lead, _, letter = html[start:html.index('id="kontakt"', start)].partition('id="beyond"')
+    return lead, letter
+
+
+def landings(name, html, lang, columns):
+    """Where each topic link lands on an articles page: in the newest column with that topic, and nowhere for a topic without one.
+    `columns`: (date, url, topics) for every published column in the language."""
+    articles = re.findall(r'<article class="lead">.*?</article>|<li>.*?</li>', html[html.index("<main>"):], re.S)
+    got = {i: re.search(r'<h[23]>.*?<a href="([^"]+)"', a, re.S)[1] for a in articles for i in re.findall(r'<span class="ta" id="([^"]+)"', a)}
+    expected = {}
+    for _, url, topics in sorted(columns):
+        expected.update({IDS[lang][t]: url for t in topics})
+    require(got == expected, f"built {name}: topic links land at {got}, expected {expected}")
+
+
+def lead_of(html):
+    """The lead article of an articles page or an archive, and the rows after it (the archive's first row repeats the lead)."""
+    lead, _, rest = html[html.index('<article class="lead">'):].partition("</article>")
+    return lead, re.sub(r'<li class="now.*?</li>', "", rest, flags=re.S)
+
+
+def frame_of(html):
+    """The shared head links, the header and the footer, without what each page sets for itself."""
+    head = re.findall(r'<link (?:rel="(?:preconnect|icon|apple-touch-icon)"[^>]*|href="https://fonts[^>]*|rel="stylesheet" href="/assets/site.css")>', html)
+    headers, footers = re.findall(r'<header class="top w.*?</header>', html, re.S), re.findall(r"<footer.*?</footer>\s*<script[^>]*>", html, re.S)
+    if len(headers) != 1 or len(footers) != 1 or len(re.findall(r"<body>\s*<header|<footer", html)) != 2:
+        return head, f"{len(headers)} headers", f"{len(footers)} footers"
+    header = re.sub(r' aria-current="\w+"| bar(?=")', "", headers[0])
+    header = re.sub(r'href="(?:/|/sv/)#', 'href="#', header)
+    header = re.sub(r'href="[^"]*"(?= hreflang)', 'href=""', header)
+    return head, header, re.sub(r'href="[^"]*"(?= hreflang="\w+" lang)', 'href=""', footers[0])
 
 
 jekyll = os.environ.get("JEKYLL")
@@ -91,9 +129,9 @@ if jekyll:
                 for state, day in (("new", newest + timedelta(days=7)), ("draft", newest + timedelta(days=8))):
                     name = f"fixture-{state}-{kind}-{lang}"
                     (src / "_beyond" / f"{name}.md").write_text(
-                        f'---\ntitle: "{name} \\"quoted\\" & more"\nlead: "Lead {name}"\ndate: {day}\nyear: {day.isocalendar()[0]}\nweek: {day.isocalendar()[1]}\n'
-                        f"lang: {lang}\ntopics: [commercial]\n"
-                        + ("kind: sunday-column\n" if kind == "column" else "")
+                        f'---\ntitle: "{name} \\"quoted\\" & more{" #900" if kind == "letter" else ""}"\nlead: "Lead {name}"\ndate: {day}\nyear: {day.isocalendar()[0]}\nweek: {day.isocalendar()[1]}\n'
+                        f"lang: {lang}\ntopics: [{'ai, governance' if kind == 'column' else 'commercial'}]\n"
+                        + ("kind: sunday-column\nimage: /assets/beyond/nr2/sv/beyond-02-omslag.png\n" if kind == "column" else "")
                         + ("published: false\n" if state == "draft" else "") + "---\nText.\n", encoding="utf-8")
         build(jekyll, src, out)
         built = {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8")
@@ -101,17 +139,25 @@ if jekyll:
         for name, text in built.items():
             require("fixture-draft" not in text and "fixture-draft" not in name, f"built {name}: shows an unpublished text")
         for lang, path in HOME.items():
-            part = editorial(built[path])
-            lead, _, letter = part.partition('class="brev w"')
+            lead, letter = editorial(built[path], lang)
             require(f"/beyond/fixture-new-column-{lang}/" in lead, f"built {path}: the newest column is not the lead article")
-            require("no-art" in lead and "lead-art" not in lead, f"built {path}: a column without a picture leaves an empty frame")
+            require("no-art" in lead and "lead-art" not in lead, f"built {path}: a column without illustration or motif shows its cover or an empty frame")
             require(f"/beyond/fixture-new-letter-{lang}/" in letter, f"built {path}: the newest letter is not in the letter surface")
             other = "en" if lang == "sv" else "sv"
-            require(f"-{other}/" not in part, f"built {path}: a text in the other language")
-            archive = Page(built[ARCHIVE[lang]])
-            for kind in ("column", "letter"):
-                require(archive.links.count(f"/beyond/fixture-new-{kind}-{lang}/") == 1,
-                        f"built {ARCHIVE[lang]}: expected the new {kind} exactly once")
+            require(f"-{other}/" not in lead + letter, f"built {path}: a text in the other language")
+            require(f"-letter-{lang}" not in lead and f"-column-{lang}" not in letter, f"built {path}: a text in the wrong part")
+            for name, kind, wrong in ((ARCHIVE[lang], "letter", "column"), (ARTICLES[lang], "column", "letter")):
+                first, rest = lead_of(built[name])
+                url = f"/beyond/fixture-new-{kind}-{lang}/"
+                require(url in first and url not in rest, f"built {name}: the newest {kind} does not lead, or is listed again")
+                require(f"fixture-new-{wrong}" not in built[name] and f"-{other}/" not in built[name],
+                        f"built {name}: a {wrong} or a text in the other language")
+            landings(ARTICLES[lang], built[ARTICLES[lang]], lang, [
+                *columns[lang], (str(newest + timedelta(days=7)), f"/beyond/fixture-new-column-{lang}/", ["ai", "governance"])])
+            for name, text in ((path, letter), (ARCHIVE[lang], lead_of(built[ARCHIVE[lang]])[0])):
+                require(" · #900 · " in text and "more</a>" in text, f"built {name}: the issue number is not split from the title")
+            require("no-art" in built[ARTICLES[lang]] and 'class="side' not in built[ARTICLES[lang]],
+                    f"built {ARTICLES[lang]}: a column without illustration or motif shows its cover or an empty field")
         require("fixture-new-column-sv" in built["beyond/feed.xml"], "built feed: the new Swedish column is missing")
         require("fixture-new-column-en" in built["sitemap.xml"], "built sitemap: the new column is missing")
 
@@ -123,12 +169,59 @@ if jekyll:
         built = {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8") for p in out.rglob("*.html")}
         pages = {name: Page(text) for name, text in built.items()}
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-        for lang, path in ARCHIVE.items():
-            page = pages[path]
+        register = {lang: {"column": [], "letter": []} for lang in HOME}
+        for doc in (src / "_beyond").glob("*.md"):
+            front = doc.read_text(encoding="utf-8").split("---\n", 2)[1]
+            if not re.search(r"^published: false", front, re.M):
+                register["en" if re.search(r"^lang: en$", front, re.M) else "sv"][
+                    "column" if "kind: sunday-column" in front else "letter"].append(
+                    (re.search(r"^date: '?([\d-]{10}[ \d:]*)", front, re.M)[1], f"/beyond/{doc.stem}/"))
+        for lang in HOME:
+            for name, kind in ((ARCHIVE[lang], "letter"), (ARTICLES[lang], "column")):
+                expected = [url for _, url in sorted(register[lang][kind], reverse=True)]
+                first, rest = lead_of(built[name])
+                got = [re.search(r'<h2><a href="([^"]+)"', first)[1], *re.findall(r'<h3>(?:<span class="ta"[^>]*></span>)*<a href="([^"]+)"', rest)]
+                require(got == expected, f"built {name}: expected {expected}, got {got}")
+                require(('class="old"' in built[name]) == (kind == "letter" or len(expected) > 1), f"built {name}: an empty list")
+            landings(ARTICLES[lang], built[ARTICLES[lang]], lang, columns[lang])
+            numbers = re.findall(r'<span class="n">(.*?)</span>', built[ARCHIVE[lang]])
+            require(all(re.fullmatch(r"#\d+", n) for n in numbers), f"built {ARCHIVE[lang]}: a letter's title does not end with its number: {numbers}")
+            page = pages[ARCHIVE[lang]]
             rows = [r for r in page.rows if r]
-            require(len(rows) == len(set(l for l in page.links if re.match(r"/beyond/(?!en/|feed)[^#]+", l))),
-                    f"built {path}: a text is listed more than once or has no topic")
-            require(all(c[2:] in keys for r in rows for c in r), f"built {path}: unknown topic class in {rows}")
+            require(len(rows) == len(register[lang]["letter"]), f"built {ARCHIVE[lang]}: a text without a topic")
+            require(all(c == "now" or c[2:] in keys for r in rows for c in r), f"built {ARCHIVE[lang]}: unknown topic class in {rows}")
+        for lang, path in HOME.items():
+            menu = re.search(r"<nav\b.*?</nav>", built[path], re.S)[0]
+            for name in (ARTICLES[lang], ARCHIVE[lang]):
+                url = "/" + name.removesuffix("index.html")
+                require(f'href="{url}"' in menu, f"built {path}: {url} is not in the menu")
+        # one frame: every page has the home page's header, menu and footer, with its own section and language pair
+        frame = {lang: frame_of(built[path]) for lang, path in HOME.items()}
+        for name, text in built.items():
+            if name == "prenumerera/index.html":  # a redirect to Substack, never shown as a page
+                continue
+            lang = re.search(r'<html lang="(\w+)"', text)[1]
+            for part, got, expected in zip(("head", "header", "footer"), frame_of(text), frame[lang]):
+                require(got == expected, f"built {name}: its {part} differs from {HOME[lang]}")
+            header = re.search(r'<header class="top w.*?</header>', text, re.S)[0]
+            require((name in HOME.values()) != ('class="top w bar"' in header), f"built {name}: the header lies wrong")
+            stem = f"/{name.removesuffix('index.html')}"
+            column = any(stem == url for _, url in register[lang]["column"])
+            if name in HOME.values() or name == "404.html":
+                expected = []
+            elif name in (ARTICLES[lang], ARCHIVE[lang]):
+                expected = [(stem, "page")]
+            else:
+                expected = [("/" + (ARTICLES if column else ARCHIVE)[lang].removesuffix("index.html"), "true")]
+            current = re.findall(r'href="([^"]+)" aria-current="(\w+)"', re.search(r"<nav\b.*?</nav>", header, re.S)[0])
+            require(current == expected, f"built {name}: the menu marks {current}, expected {expected}")
+            switch = dict(re.findall(r'<a href="([^"]+)" hreflang="(\w+)"', header.partition('"lang-switch"')[2]))
+            switch = {code: url for url, code in switch.items()}
+            other = "en" if lang == "sv" else "sv"
+            if name != "404.html":
+                require(switch[lang] == stem, f"built {name}: the language switch does not name the page itself")
+            if pages[name].alternates:
+                require(SITE + switch[other] == pages[name].alternates[other], f"built {name}: the language switch and hreflang differ")
         for name, page in pages.items():
             require(len(page.ids) == len(set(page.ids)), f"built {name}: duplicate id")
             for href in page.links:

@@ -8,40 +8,23 @@ alt_url: /beyond/
 title: "& Beyond"
 description: "& Beyond is Conny Wadbro's weekly letter on the borderland between technology and business: AI, governance and the work around it. In English and Swedish every Monday."
 ---
-<section class="archive">
-  <div class="hero w">
-    <p class="tag">Weekly letter · Every Monday · In English and Swedish</p>
-    <h1>&amp; Beyond</h1>
-    <div class="hero-foot"><p>A weekly letter on the borderland between technology and business: what the week's studies and reports mean for a Nordic leadership team. Written by <a href="https://www.linkedin.com/in/connywadbro/">Conny Wadbro</a>, Transformation &amp; Beyond.</p></div>
-  </div>
-  <div class="archive-body w">
-    <form class="archive-signup" action="https://beyondbrev.substack.com/subscribe" method="get">
-      <label for="signup-email-en">Your email address</label>
-      <div>
-        <input id="signup-email-en" type="email" name="email" required autocomplete="email" aria-describedby="signup-note-en">
-        <button type="submit">Subscribe</button>
-      </div>
-      <p id="signup-note-en">The letter is sent via Substack. You confirm your subscription there.</p>
-    </form>
-
-    {%- assign letters = site.beyond | where: "lang", "en" | sort: "date" | reverse %}
-    {%- if letters.size > 0 %}
-    {% include beyond-topics.html lang="en" letters=letters %}
-    <ol class="archive-issues">
-      {%- for l in letters %}
-      {%- capture topic_class %}{% for t in l.topics %}t-{{ t }} {% endfor %}{% endcapture %}
-      <li class="{{ topic_class | strip }}">
-        <a href="{{ l.url | relative_url }}">
-          <span class="wk">{% if l.kind == 'sunday-column' %}Sunday column{% else %}{{ l.year }} · week {{ l.week }}{% endif %} · <time datetime="{{ l.date | date: '%Y-%m-%d' }}">{{ l.date | date: "%-d %B %Y" }}</time></span>
-          <span class="t">{{ l.title | escape }}</span>
-          {%- if l.lead %}<span class="d">{{ l.lead | escape }}</span>{% endif %}
-          {%- if l.topics %}<span class="tp">{% for t in l.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %}{{ topic.en.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>{% endif %}
-        </a>
-      </li>
-      {%- endfor %}
-    </ol>
-    {%- else %}
-    <p class="empty">The first English issue is posted here once it is published.</p>
-    {%- endif %}
-  </div>
+<section class="plate">
+  <div><p class="tag">Weekly letter · Every Monday · In English and Swedish</p>
+  <h1><span class="red">&amp;</span> Beyond</h1></div>
+  <p class="ing">A weekly letter on the borderland between technology and business: what the week's studies and reports mean for a Nordic leadership team. Written by <a href="https://www.linkedin.com/in/connywadbro/">Conny Wadbro</a>, Transformation &amp; Beyond.</p>
 </section>
+{%- capture signup %}
+  <h2>One subscription for the weekly letter and the columns</h2>
+  <form action="https://beyondbrev.substack.com/subscribe" method="get">
+    <label for="signup-email-en">Your email address</label>
+    <div>
+      <input id="signup-email-en" type="email" name="email" required autocomplete="email" aria-describedby="signup-note-en">
+      <button type="submit">Subscribe</button>
+    </div>
+    <p id="signup-note-en">The letter is sent via Substack. You confirm your subscription there.</p>
+  </form>
+{% endcapture %}
+{%- assign pool = site.beyond | where: "lang", "en" | sort: "date" | reverse %}
+{%- assign letters = pool | where_exp: "l", "l.kind != 'sunday-column'" %}
+{%- assign columns = pool | where: "kind", "sunday-column" %}
+{% include letters-page.html lang="en" letters=letters columns=columns signup=signup %}

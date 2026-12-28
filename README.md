@@ -22,19 +22,30 @@ Operator gate G1 — registrar side only (the GitHub side is done):
 ## & Beyond (the weekly letter, story 016)
 
 Letters live in `_beyond/` (one Markdown file per issue) and are built by the Jekyll that GitHub Pages runs:
-`/beyond/` (archive), `/beyond/<year>-v<week>/` (one letter) and `/beyond/feed.xml` (Atom). `index.html` has no
-front matter, so Jekyll copies it unchanged.
+`/beyond/` (archive), `/beyond/<year>-v<week>/` (one letter) and `/beyond/feed.xml` (Atom). `index.html` has
+empty front matter, so Jekyll fills in its includes.
+
+Every page has the same frame (story 064): `_includes/site-head.html` (fonts, icons, `site.css`), `site-header.html`
+(name, menu, language switch) and `site-footer.html`. Colours, fonts and the frame are styled only in `assets/site.css`;
+`archive.css` (overviews) and `beyond.css` (text pages, 404) hold the rest. Change the menu or footer in the includes.
+`/prenumerera/` is a redirect without a frame.
 
 Add a letter only after Conny has published it and set `status: publicerad` in conwad-lab/ai-insikter:
 
     python3 bin/import-beyond.py ../ai-insikter/veckor/2026-V44-publicering.md
 
-Columns have `kind: sunday-column`. The newest one is the lead article on the home page in its language, and the newest
-numbered letter is the smaller surface below it. Both are picked at build time. Every text needs `topics:` with keys from
-`_data/beyond_topics.yml`. `illustration:` in a column replaces its cover on the home page. A text with
+Columns have `kind: sunday-column`. `/sv/artiklar/` and `/insights/` list the columns, `/beyond/` and `/beyond/en/`
+list only the weekly letters, newest first. The number at the end of a title (` #4`) is shown in its own column. The
+newest column leads the home page in its language, and the newest letter is the smaller surface below it. All of it is
+picked at build time; every text keeps its `/beyond/<name>/` address, and the feed holds both kinds. Every text needs
+`topics:` with keys from `_data/beyond_topics.yml`. `illustration:` in a column is its picture on the home page and
+the articles page. Without it the column shows its motif, if `_includes/column-art.html` has one, and otherwise no
+picture; its cover is never shown there. A weekly letter's title must end with its number. A text with
 `published: false` is not built; a future date does not hold it back (`future: true`).
 Tests, both also in `pr-check`: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=.github/pages python3 bin/test-home-editorial.py`
 and the same with `bin/test-import-beyond.py`.
+`node bin/test-browser.js` with the same variables follows every topic link and tries the mobile menu with a keyboard in
+Chromium. It needs Playwright and is not in `pr-check`: run it after a change to the menu, the topic links or the lists.
 
 The importer reads `topics:` from the letter's front matter and stops if there is none, if a key is unknown, or if the
 site already has other topics for the same text. It never guesses. `lang: en`, `kind: sunday-column` and `alt_url:` are

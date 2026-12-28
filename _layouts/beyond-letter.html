@@ -1,23 +1,21 @@
 ---
 layout: beyond-base
 ---
-<article class="letter">
-  <div class="wrap">
-    <header class="letter-head">
-      <p class="eyebrow">&amp; Beyond · {% if page.kind == 'sunday-column' %}{% if page.lang == 'en' %}Sunday column{% else %}Söndagskrönika{% endif %}{% else %}{{ page.year }} {% if page.lang == "en" %}week{% else %}vecka{% endif %} {{ page.week }}{% endif %}</p>
-      <h1>{{ page.title | escape }}</h1>
-      {%- if page.lead %}
-      <p class="lead">{{ page.lead | escape }}</p>
-      {%- endif %}
-      <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ page.date | date: "%-d %B %Y" }}{% else %}{% assign m = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ page.date | date: "%Y" }}{% endif %}</time> · Conny Wadbro</p>
-    </header>
-    <div class="prose">
-{{ content }}
-    </div>
-    {%- if page.topics %}
-    {%- assign lk = "sv" %}{% if page.lang == "en" %}{% assign lk = "en" %}{% endif %}
-    <p class="letter-topics">{% if lk == "en" %}Topics{% else %}Ämnen{% endif %}: {% for t in page.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %}<a href="{% if lk == 'en' %}/beyond/en/{% else %}/beyond/{% endif %}#{{ topic[lk].id }}">{{ topic[lk].name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+<article class="letter w">
+  <header class="letter-head">
+    <p class="eyebrow">&amp; Beyond · {% if page.kind == 'sunday-column' %}{% if page.lang == 'en' %}Sunday column{% else %}Söndagskrönika{% endif %}{% else %}{{ page.year }} {% if page.lang == "en" %}week{% else %}vecka{% endif %} {{ page.week }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.lead %}
+    <p class="lead">{{ page.lead | escape }}</p>
     {%- endif %}
-    <p class="back">{% if page.lang == "en" %}<a href="{{ '/beyond/en/' | relative_url }}">← All issues of &amp; Beyond</a>{% else %}<a href="{{ '/beyond/' | relative_url }}">← Alla nummer av &amp; Beyond</a>{% endif %}</p>
+    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ page.date | date: "%-d %B %Y" }}{% else %}{% assign m = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ page.date | date: "%Y" }}{% endif %}</time> · Conny Wadbro</p>
+  </header>
+  <div class="prose">
+{{ content }}
   </div>
+  {%- if page.topics %}
+  {%- assign lk = "sv" %}{% if page.lang == "en" %}{% assign lk = "en" %}{% endif %}
+  <p class="letter-topics">{% if lk == "en" %}Topics{% else %}Ämnen{% endif %}: {% for t in page.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %}<a href="{% if page.kind == 'sunday-column' %}{% if lk == 'en' %}/insights/{% else %}/sv/artiklar/{% endif %}{% elsif lk == 'en' %}/beyond/en/{% else %}/beyond/{% endif %}#{{ topic[lk].id }}">{{ topic[lk].name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  {%- endif %}
+  <p class="back">{% if page.kind == 'sunday-column' %}{% if page.lang == "en" %}<a href="{{ '/insights/' | relative_url }}">← All insights</a>{% else %}<a href="{{ '/sv/artiklar/' | relative_url }}">← Alla artiklar</a>{% endif %}{% elsif page.lang == "en" %}<a href="{{ '/beyond/en/' | relative_url }}">← All issues of &amp; Beyond</a>{% else %}<a href="{{ '/beyond/' | relative_url }}">← Alla nummer av &amp; Beyond</a>{% endif %}</p>
 </article>

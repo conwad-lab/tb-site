@@ -24,25 +24,11 @@ permalink: /sv/
 <meta property="og:site_name" content="Transformation &amp; Beyond">
 <meta name="twitter:image" content="https://transformationbeyond.se/assets/og-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+{% include site-head.html %}
 </head>
 <body>
 
-<header class="top w">
-  <a class="name" href="/sv/">Transformation &amp; Beyond</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">Meny</span></button>
-  <div class="menu" id="site-menu">
-  <nav aria-label="Huvudmeny"><a href="#praktiken">Vad vi gör</a><a class="keep" href="#grundaren">Erfarenhet</a><a href="#arbetssatt">Arbetssätt</a><a class="keep" href="#review">Ett sätt att börja</a><a class="keep" href="/beyond/">&amp; Beyond</a></nav>
-  <p class="lang-switch"><a href="/sv/" hreflang="sv" lang="sv" aria-label="Svenska" aria-current="page">SV</a><span aria-hidden="true">|</span><a href="/" hreflang="en" lang="en" aria-label="English">EN</a></p>
-  </div>
-</header>
-
+{% include site-header.html lang="sv" section="home" sv_url="/sv/" en_url="/" %}
 <main>
   <div class="hero w">
     <!-- film: Sluseholmen, Copenhagen — Pixabay video 262412, Pixabay content licence -->
@@ -115,13 +101,6 @@ permalink: /sv/
   </section>
 </main>
 
-<footer class="w">
-  <span>© 2026 Transformation &amp; Beyond AB</span>
-  <span id="skane">org.nr 559411-1634 · Lomma, Skåne</span>
-  <a href="/beyond/" lang="sv">&amp; Beyond — veckobrev</a>
-  <a href="https://www.dignami.com/en" target="_blank" rel="noopener">Assurance &amp; plattform → Dignami ↗</a>
-  <a href="/" hreflang="en" lang="en">In English</a>
-</footer>
 
 <script>
 // G2 CLOSED 2026-07-19: booking goes to the Cal.com event (verified 200).
@@ -161,6 +140,6 @@ if (CALCOM_URL) { var b = document.getElementById('book-cta'); if (b) { b.href =
   "description": "Transformation & Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar, från att sätta riktningen till att genomföra förändringen."
 }
 </script>
-<script src="/assets/menu.js" defer></script>
+{% include site-footer.html lang="sv" other_url="/" %}
 </body>
 </html>

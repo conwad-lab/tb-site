@@ -1,0 +1,9 @@
+{%- comment -%}Splits a letter's title for display (story 064): "Title #4" gives issue_no "#4" and issue_title "Title". The text in _beyond/ is not changed. Without a trailing number issue_no is empty.{%- endcomment -%}
+{%- assign issue_title = include.title -%}{%- assign issue_no = "" -%}
+{%- assign n = include.title | split: " #" | last -%}
+{%- assign digits = n | plus: 0 | append: "" -%}
+{%- if digits == n and n != include.title -%}
+  {%- assign issue_no = "#" | append: n -%}
+  {%- assign keep = include.title.size | minus: issue_no.size | minus: 1 -%}
+  {%- assign issue_title = include.title | slice: 0, keep -%}
+{%- endif -%}

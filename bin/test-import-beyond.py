@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WEEK = "2099-v02"
 HOME = {"sv": "sv/index.html", "en": "index.html"}
 ARCHIVE = {"sv": "beyond/index.html", "en": "beyond/en/index.html"}
+ARTICLES = {"sv": "sv/artiklar/index.html", "en": "insights/index.html"}
 SOURCES = {"sv": "### Källor", "en": "### Sources"}
 failures = []
 
@@ -130,13 +131,16 @@ with tempfile.TemporaryDirectory() as tmp:
         read = lambda name: (out / name).read_text(encoding="utf-8")
         for lang, letter, column in (("sv", WEEK, f"{WEEK}-kronika"), ("en", f"{WEEK}-en", f"{WEEK}-column")):
             home = read(HOME[lang])
-            lead, _, small = home[home.index('id="beyond"'):].partition('class="brev w"')
+            lead, _, small = home[home.index('class="articles w"'):].partition('id="beyond"')
             require(f"/beyond/{column}/" in lead, f"built {HOME[lang]}: the imported column is not the lead article")
             require(f"/beyond/{letter}/" in small, f"built {HOME[lang]}: the imported letter is not in the letter surface")
             rows = re.findall(r'<li class="([^"]*)">(.*?)</li>', read(ARCHIVE[lang]), re.S)
-            for slug, topics in ((letter, ["t-ai", "t-governance"]), (column, ["t-commercial"])):
-                found = [classes.split() for classes, row in rows if f'href="/beyond/{slug}/"' in row]
-                require(found == [topics], f"built {ARCHIVE[lang]}: expected {slug} once under {topics}, got {found}")
+            found = [classes.split() for classes, row in rows if f'href="/beyond/{letter}/"' in row]
+            require(found == [["now", "t-ai", "t-governance"]], f"built {ARCHIVE[lang]}: expected {letter} once under its topics, got {found}")
+            articles = read(ARTICLES[lang])
+            require(f"/beyond/{column}/" in articles and f"/beyond/{letter}/" not in articles and f"/beyond/{column}/" not in read(ARCHIVE[lang]),
+                    f"built {ARTICLES[lang]}: the imported column belongs here and not in the archive, the letter the other way round")
+            for slug in (letter, column):
                 page = read(f"beyond/{slug}/index.html")
                 require(page.count('class="letter-topics"') == 1 and "Inte med på sajten" not in page,
                         f"built {slug}: topic links missing or text outside the article shown")

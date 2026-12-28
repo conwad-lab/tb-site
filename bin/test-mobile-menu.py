@@ -22,44 +22,27 @@ def require(condition, path, message):
         failures.append(f"{path}: {message}")
 
 
-def check_home(path, label):
+path = "_includes/site-header.html"
+header = read(path)
+button = ('<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>'
+          '<span class="menu-ico" aria-hidden="true"></span><span class="vh">'
+          '{% if include.lang == "en" %}Menu{% else %}Meny{% endif %}</span></button>')
+opening = '<div class="menu" id="site-menu">'
+require(header.count(button) == 1, path, "expected one menu button")
+require(header.count(opening) == 1, path, "expected one site-menu wrapper")
+menu = header.partition(opening)[2].partition("</div>")[0]
+require(menu.count("</nav>") == 2 and '<p class="lang-switch">' in menu, path,
+        "expected both navigations and the language switch inside the menu")
+require(read("_includes/site-footer.html").count('<script src="/assets/menu.js" defer></script>') == 1,
+        "_includes/site-footer.html", "expected the deferred menu script")
+for path in ("index.html", "sv/index.html", "404.html", "_layouts/beyond-base.html"):
     source = read(path)
-    header = re.search(r'<header class="top w">(.*?)</header>', source, re.S)
-    button = (
-        '<button class="menu-btn" type="button" aria-expanded="false" '
-        f'aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">{label}</span></button>'
-    )
-    opening = '<div class="menu" id="site-menu">'
-    if header:
-        content = header[1]
-        require(content.count(button) == 1, path, f"expected one {label} button in the header")
-        require(content.count(opening) == 1, path, "expected one site-menu wrapper in the header")
-        menu = content.partition(opening)[2].partition("</div>")
-        require(menu[1] and "</nav>" in menu[0] and '<p class="lang-switch">' in menu[0],
-                path, "expected navigation and language switch inside the menu")
-    else:
-        failures.append(f"{path}: missing top header")
-    body, closing, _ = source.partition("</body>")
-    require(closing and '<script src="/assets/menu.js" defer></script>' in body,
-            path, "expected deferred menu script before </body>")
-    return source
-
-
-english = check_home("index.html", "Menu")
-check_home("sv/index.html", "Meny")
+    require(source.count("{% include site-header.html ") == 1 and source.count("{% include site-footer.html ") == 1
+            and "menu.js" not in source and "menu-btn" not in source, path, "expected the shared header and footer")
+english = read("index.html")
 for value in ("contact@transformationbeyond.se",
               "https://cal.com/conny-wadbro-impk9g/architecture-review"):
     require(value in english, "index.html", f"missing {value!r}")
-
-path = "_layouts/beyond-base.html"
-layout = read(path)
-for token, count in (('class="menu-btn"', 2), ('id="site-menu"', 2),
-                     ('<span class="vh">Menu</span></button>', 1), ('<span class="vh">Meny</span></button>', 1)):
-    require(layout.count(token) == count, path, f"expected {count} occurrence(s) of {token!r}")
-require("'/assets/menu.js' | relative_url" in layout, path, "missing relative menu script URL")
-issue_nav = re.search(r'<nav class="nav-r"[^>]*>(.*?)</nav>', layout, re.S)
-require(issue_nav and "'/beyond/en/' | relative_url" in issue_nav[1],
-        path, "missing English archive link in issue navigation")
 
 path = "assets/menu.js"
 script = read(path)
@@ -73,6 +56,10 @@ css = read(path)
 for token in (".menu{display:contents}", ".menu-btn{display:none}",
               ".js-menu .menu.open{display:flex}", "min-height:44px"):
     require(token in css, path, f"missing {token!r}")
+
+# one boundary for the menu button and the space the hero leaves for it
+require("@media(max-width:900px){.js-menu .top{" in css and "@media(max-width:900px){.hero{" in css
+        and "@media(min-width:901px) and (max-width:960px){.top nav{" in css, path, "expected the menu boundary at 900px")
 
 if failures:
     print(*failures, sep="\n")
