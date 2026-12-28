@@ -62,12 +62,17 @@ for path in HOME.values():
     order = [source.find(f'id="{i}"') for i in ("praktiken", "grundaren", "arbetssatt", "review")]
     require(-1 not in order and order == sorted(order), f"{path}: expected experience before method")
 keys = re.findall(r"^- key: (\S+)", (ROOT / "_data/beyond_topics.yml").read_text(encoding="utf-8"), re.M)
+IDS = {lang: dict(zip(keys, re.findall(rf"^  {lang}: .*\bid: ([\w-]+)", (ROOT / "_data/beyond_topics.yml").read_text(encoding="utf-8"), re.M))) for lang in HOME}
 newest = date.min
+columns = {lang: [] for lang in HOME}
 for doc in sorted((ROOT / "_beyond").glob("*.md")):
     front = doc.read_text(encoding="utf-8").split("---\n", 2)[1]
     found = re.search(r"^topics: \[(.*)\]$", front, re.M)
     topics = [t.strip() for t in found[1].split(",")] if found else []
     require(topics and set(topics) <= set(keys), f"{doc.name}: expected topics from {keys}, got {topics}")
+    if "kind: sunday-column" in front and not re.search(r"^published: false", front, re.M):
+        columns["en" if re.search(r"^lang: en$", front, re.M) else "sv"].append(
+            (re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1], f"/beyond/{doc.stem}/", topics))
     newest = max(newest, date.fromisoformat(re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1]))
 
 
@@ -83,6 +88,17 @@ def editorial(html, lang):
     start = html.index('id="artiklar"' if lang == "sv" else 'id="insights"')
     lead, _, letter = html[start:html.index('id="kontakt"', start)].partition('id="beyond"')
     return lead, letter
+
+
+def landings(name, html, lang, columns):
+    """Where each topic link lands on an articles page: in the newest column with that topic, and nowhere for a topic without one.
+    `columns`: (date, url, topics) for every published column in the language."""
+    articles = re.findall(r'<article class="lead">.*?</article>|<li>.*?</li>', html[html.index("<main>"):], re.S)
+    got = {i: re.search(r'<h[23]>.*?<a href="([^"]+)"', a, re.S)[1] for a in articles for i in re.findall(r'<span class="ta" id="([^"]+)"', a)}
+    expected = {}
+    for _, url, topics in sorted(columns):
+        expected.update({IDS[lang][t]: url for t in topics})
+    require(got == expected, f"built {name}: topic links land at {got}, expected {expected}")
 
 
 def lead_of(html):
@@ -114,7 +130,7 @@ if jekyll:
                     name = f"fixture-{state}-{kind}-{lang}"
                     (src / "_beyond" / f"{name}.md").write_text(
                         f'---\ntitle: "{name} \\"quoted\\" & more{" #900" if kind == "letter" else ""}"\nlead: "Lead {name}"\ndate: {day}\nyear: {day.isocalendar()[0]}\nweek: {day.isocalendar()[1]}\n'
-                        f"lang: {lang}\ntopics: [commercial]\n"
+                        f"lang: {lang}\ntopics: [{'ai, governance' if kind == 'column' else 'commercial'}]\n"
                         + ("kind: sunday-column\nimage: /assets/beyond/nr2/sv/beyond-02-omslag.png\n" if kind == "column" else "")
                         + ("published: false\n" if state == "draft" else "") + "---\nText.\n", encoding="utf-8")
         build(jekyll, src, out)
@@ -136,6 +152,8 @@ if jekyll:
                 require(url in first and url not in rest, f"built {name}: the newest {kind} does not lead, or is listed again")
                 require(f"fixture-new-{wrong}" not in built[name] and f"-{other}/" not in built[name],
                         f"built {name}: a {wrong} or a text in the other language")
+            landings(ARTICLES[lang], built[ARTICLES[lang]], lang, [
+                *columns[lang], (str(newest + timedelta(days=7)), f"/beyond/fixture-new-column-{lang}/", ["ai", "governance"])])
             for name, text in ((path, letter), (ARCHIVE[lang], lead_of(built[ARCHIVE[lang]])[0])):
                 require(" · #900 · " in text and "more</a>" in text, f"built {name}: the issue number is not split from the title")
             require("no-art" in built[ARTICLES[lang]] and 'class="side' not in built[ARTICLES[lang]],
@@ -162,9 +180,10 @@ if jekyll:
             for name, kind in ((ARCHIVE[lang], "letter"), (ARTICLES[lang], "column")):
                 expected = [url for _, url in sorted(register[lang][kind], reverse=True)]
                 first, rest = lead_of(built[name])
-                got = [re.search(r'<h2><a href="([^"]+)"', first)[1], *re.findall(r'<h3><a href="([^"]+)"', rest)]
+                got = [re.search(r'<h2><a href="([^"]+)"', first)[1], *re.findall(r'<h3>(?:<span class="ta"[^>]*></span>)*<a href="([^"]+)"', rest)]
                 require(got == expected, f"built {name}: expected {expected}, got {got}")
                 require(('class="old"' in built[name]) == (kind == "letter" or len(expected) > 1), f"built {name}: an empty list")
+            landings(ARTICLES[lang], built[ARTICLES[lang]], lang, columns[lang])
             numbers = re.findall(r'<span class="n">(.*?)</span>', built[ARCHIVE[lang]])
             require(all(re.fullmatch(r"#\d+", n) for n in numbers), f"built {ARCHIVE[lang]}: a letter's title does not end with its number: {numbers}")
             page = pages[ARCHIVE[lang]]

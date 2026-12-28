@@ -44,6 +44,8 @@ picture; its cover is never shown there. A weekly letter's title must end with i
 `published: false` is not built; a future date does not hold it back (`future: true`).
 Tests, both also in `pr-check`: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=.github/pages python3 bin/test-home-editorial.py`
 and the same with `bin/test-import-beyond.py`.
+`node bin/test-browser.js` with the same variables follows every topic link and tries the mobile menu with a keyboard in
+Chromium. It needs Playwright and is not in `pr-check`: run it after a change to the menu, the topic links or the lists.
 
 The importer reads `topics:` from the letter's front matter and stops if there is none, if a key is unknown, or if the
 site already has other topics for the same text. It never guesses. `lang: en`, `kind: sunday-column` and `alt_url:` are

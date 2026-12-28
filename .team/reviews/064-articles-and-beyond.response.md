@@ -8,3 +8,9 @@
 - N4 — the commit with these fixes carries the trailer. The first commit keeps its message, since the branch is not force-pushed.
 
 All twelve `bin/test-*.py` and `check_html.py` pass again. No text in `_beyond/` changes.
+
+## External review of 1c5f5a2 (NO-GO, two findings) — 2026-12-28
+- M1 — fixed. Every topic anchor on `/insights/` and `/sv/artiklar/` sat in the newest column. `_includes/column-anchors.html` now puts each anchor in the newest column that has the topic; a topic without a column gets none. `/insights/#ai-in-practice` lands at "When does my second brain become ours?", also by way of `/beyond/en/#ai-in-practice`. All anchors are kept.
+- M2 — fixed. `assets/menu.js` closes the open menu when focus lands outside the menu and its button, and does not move the focus.
+- S1 — `bin/test-home-editorial.py` (in `pr-check`) checks which column each anchor sits in, for the real texts and with made-up newer columns. `bin/test-browser.js` is new: it follows every topic link and tries the menu in Chromium. Both fail on the code before the fixes. The browser test also fails when the menu takes the focus back; the build test also fails when a topic without a column gets an anchor.
+- Limits: on a wide screen the articles page is too short for an article far down to reach the top, so the newest column stays partly in view above it. The browser test is not in `pr-check`, since no workflow changes here.

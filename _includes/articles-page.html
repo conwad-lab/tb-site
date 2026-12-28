@@ -11,10 +11,7 @@
 {%- capture art %}{% include column-art.html column=column %}{% endcapture %}
 <section class="duo{% if art == '' %} no-art{% endif %}">
   <article class="lead">
-    {%- for t in site.data.beyond_topics %}
-    {%- assign hits = columns | where_exp: "l", "l.topics contains t.key" %}
-    {%- if hits.size > 0 %}<span class="ta" id="{{ t[include.lang].id }}"></span>{% endif %}
-    {%- endfor %}
+    {% include column-anchors.html column=column columns=columns lang=include.lang %}
     <p class="meta">{{ latesthead }} · {% include beyond-date.html date=column.date lang=include.lang %}</p>
     <h2><a href="{{ column.url | relative_url }}">{{ column.title | escape }}</a></h2>
     {%- if column.lead %}
@@ -33,7 +30,7 @@
   <h2>{{ earlier }}</h2>
   <ul>
     {%- for l in columns offset: 1 %}
-    <li><h3><a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a></h3><p class="d">{% include beyond-date.html date=l.date lang=include.lang %}</p></li>
+    <li><h3>{% include column-anchors.html column=l columns=columns lang=include.lang %}<a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a></h3><p class="d">{% include beyond-date.html date=l.date lang=include.lang %}</p></li>
     {%- endfor %}
   </ul>
 </section>
