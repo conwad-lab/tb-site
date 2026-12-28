@@ -29,13 +29,14 @@ Add a letter only after Conny has published it and set `status: publicerad` in c
 
     python3 bin/import-beyond.py ../ai-insikter/veckor/2026-V44-publicering.md
 
-Columns have `kind: sunday-column`. `/sv/artiklar/` and `/insights/` list the columns, `/beyond/` and `/beyond/en/` list
-only the weekly letters, newest first. A title that ends with ` #4` shows the number in its own column; a letter without a
-number shows none. The newest column leads the home page in its language, and the newest letter is the smaller surface
-below it. All of it is picked at build time; every text keeps its `/beyond/<name>/` address, and the feed holds both kinds.
-Every text needs `topics:` with keys from `_data/beyond_topics.yml`. `illustration:` in a column replaces its cover on
-the home page and the articles page (`_includes/column-art.html`). A text with `published: false`
-is not built; a future date does not hold it back (`future: true`).
+Columns have `kind: sunday-column`. `/sv/artiklar/` and `/insights/` list the columns, `/beyond/` and `/beyond/en/`
+list only the weekly letters, newest first. The number at the end of a title (` #4`) is shown in its own column. The
+newest column leads the home page in its language, and the newest letter is the smaller surface below it. All of it is
+picked at build time; every text keeps its `/beyond/<name>/` address, and the feed holds both kinds. Every text needs
+`topics:` with keys from `_data/beyond_topics.yml`. `illustration:` in a column is its picture on the home page and
+the articles page. Without it the column shows its motif, if `_includes/column-art.html` has one, and otherwise no
+picture; its cover is never shown there. A weekly letter's title must end with its number. A text with
+`published: false` is not built; a future date does not hold it back (`future: true`).
 Tests, both also in `pr-check`: `JEKYLL="bundle exec jekyll" JEKYLL_DIR=.github/pages python3 bin/test-home-editorial.py`
 and the same with `bin/test-import-beyond.py`.
 
