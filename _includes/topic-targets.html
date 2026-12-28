@@ -1,0 +1,8 @@
+{%- comment -%}Landing points for the topic links on the text pages and for older links to the archive with a topic anchor (stories 052, 064). Invisible until one is the link target; then its line shows and assets/archive.css filters the list that follows. A topic with a column also links to the articles page.{%- endcomment -%}
+{%- if include.lang == "en" -%}{%- assign allid = "all" -%}{%- assign alllabel = "All letters" -%}{%- assign arturl = "/insights/" -%}{%- assign artname = "Insights" -%}{%- else -%}{%- assign allid = "alla" -%}{%- assign alllabel = "Alla nummer" -%}{%- assign arturl = "/sv/artiklar/" -%}{%- assign artname = "Artiklar" -%}{%- endif -%}
+  <div class="tt" id="{{ allid }}"></div>
+  {%- for t in site.data.beyond_topics %}
+  {%- assign label = t[include.lang] %}
+  {%- assign hits = include.columns | where_exp: "l", "l.topics contains t.key" %}
+  <div class="tt tp t-{{ t.key }}" id="{{ label.id }}"><p><b>{{ label.name }}</b>{% if hits.size > 0 %} <a href="{{ arturl | relative_url }}#{{ label.id }}">{{ artname }} →</a>{% endif %} <a href="#{{ allid }}">{{ alllabel }}</a></p></div>
+  {%- endfor %}

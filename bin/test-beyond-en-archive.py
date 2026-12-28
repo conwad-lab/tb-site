@@ -42,22 +42,27 @@ check(
         'action="https://beyondbrev.substack.com/subscribe"',
         'method="get"',
         'name="email"',
-        "week {{ l.week }}",
-        '"%-d %B %Y"',
-        "The first English issue is posted here once it is published.",
+        'letters-page.html lang="en"',
+        "One subscription for the weekly letter and the columns",
     ),
     excludes=("l.lang != 'en'", "beyond_months", "vecka", "Prenumerera", 'class="follow"'),
 )
 check(
     "beyond/index.html",
     front_matter=("alt_url: /beyond/en/",),
-    contains=("l.lang != 'en'", "Din e-postadress", 'class="follow"'),
+    contains=("l.lang != 'en'", "Din e-postadress", 'class="follow"', 'letters-page.html lang="sv"',
+              "En prenumeration för veckobrevet och krönikorna"),
+)
+check(
+    "_includes/letters-page.html",
+    contains=("The first English issue is posted here once it is published.",
+              "Det första numret läggs upp här när det är publicerat."),
 )
 check(
     "_layouts/beyond-base.html",
     contains=(
-        '<a class="keep" href="/beyond/en/" aria-current="page">',
-        '<a class="keep" href="/beyond/" aria-current="page">',
+        """<a class="keep" href="/beyond/en/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>""",
+        """<a class="keep" href="/beyond/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>""",
         'aria-label="Huvudmeny"',
         "reg. no 559411-1634 · Lomma, Sweden",
         "org.nr 559411-1634 · Lomma, Skåne",

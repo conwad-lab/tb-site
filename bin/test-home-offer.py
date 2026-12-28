@@ -75,7 +75,7 @@ LETTER = (
     "I mitt öppna veckobrev prövar jag mina egna tankar mot forskning, praktisk erfarenhet och andras perspektiv. "
     '<a href="{{ latest.url | relative_url }}">Läs senaste numret.</a>',
     'id="beyond"',
-    "<h2>&amp; Beyond</h2>",
+    '<h2><span class="red">&amp;</span> Beyond</h2>',
 )
 
 

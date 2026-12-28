@@ -79,7 +79,7 @@
   <a class="name" href="/">Transformation &amp; Beyond</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">Menu</span></button>
   <div class="menu" id="site-menu">
-  <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a class="keep" href="/#grundaren">Experience</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">One way to start</a><a class="keep" href="/beyond/en/" aria-current="page">&amp; Beyond</a></nav>
+  <nav aria-label="Primary"><a href="/#praktiken">What we do</a><a class="keep" href="/#grundaren">Experience</a><a href="/#arbetssatt">How we work</a><a class="keep" href="/#review">One way to start</a><a class="keep" href="/insights/"{% if page.section == 'articles' %} aria-current="page"{% endif %}>Insights</a><a class="keep" href="/beyond/en/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>&amp; Beyond</a></nav>
   {{ lang_switch }}
   </div>
 </header>
@@ -88,7 +88,7 @@
   <a class="name" href="/sv/">Transformation &amp; Beyond</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden><span class="menu-ico" aria-hidden="true"></span><span class="vh">Meny</span></button>
   <div class="menu" id="site-menu">
-  <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a class="keep" href="/sv/#grundaren">Erfarenhet</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Ett sätt att börja</a><a class="keep" href="/beyond/" aria-current="page">&amp; Beyond</a></nav>
+  <nav aria-label="Huvudmeny"><a href="/sv/#praktiken">Vad vi gör</a><a class="keep" href="/sv/#grundaren">Erfarenhet</a><a href="/sv/#arbetssatt">Arbetssätt</a><a class="keep" href="/sv/#review">Ett sätt att börja</a><a class="keep" href="/sv/artiklar/"{% if page.section == 'articles' %} aria-current="page"{% endif %}>Artiklar</a><a class="keep" href="/beyond/"{% unless page.section == 'articles' %} aria-current="page"{% endunless %}>&amp; Beyond</a></nav>
   {{ lang_switch }}
   </div>
 </header>
@@ -98,7 +98,7 @@
   <div class="wrap nav">
     <a class="mark" href="{% if en %}/{% else %}/sv/{% endif %}">Transformation <span>&amp;</span> Beyond</a>
     <nav class="nav-r" aria-label="& Beyond">
-      {% if en %}<a href="{{ '/beyond/en/' | relative_url }}">&amp; Beyond</a>{% else %}<a href="{{ '/beyond/' | relative_url }}">&amp; Beyond</a>{% endif %}
+      {% if en %}<a href="{{ '/insights/' | relative_url }}">Insights</a><a href="{{ '/beyond/en/' | relative_url }}">&amp; Beyond</a>{% else %}<a href="{{ '/sv/artiklar/' | relative_url }}">Artiklar</a><a href="{{ '/beyond/' | relative_url }}">&amp; Beyond</a>{% endif %}
       {{ lang_switch }}
     </nav>
   </div>

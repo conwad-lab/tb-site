@@ -1,0 +1,8 @@
+{%- comment -%}The picture beside a column (story 064): `illustration:` first, then the cover's own ring motif drawn without the cover's text, then the cover itself. Renders nothing without a picture.{%- endcomment -%}
+{%- if include.column.illustration -%}
+<img src="{{ include.column.illustration | relative_url }}" alt="" loading="lazy">
+{%- elsif include.column.image contains "/kronika-leverera/" -%}
+<svg class="ring" viewBox="0 0 500 500" fill="none" aria-hidden="true" focusable="false"><path d="M365.0 50.8A230 230 0 1 1 61.6 118.1 M357.5 63.8A215 215 0 1 1 73.9 126.7 M350.0 76.8A200 200 0 1 1 86.2 135.3 M342.5 89.8A185 185 0 1 1 98.5 143.9 M327.5 115.8A155 155 0 1 1 123.0 161.1 M320.0 128.8A140 140 0 1 1 135.3 169.7 M312.5 141.7A125 125 0 1 1 147.6 178.3 M305.0 154.7A110 110 0 1 1 159.9 186.9" stroke="#8FA0AD" stroke-width="1.5"/><circle cx="250" cy="250" r="170" stroke="#CF2318" stroke-width="5"/></svg>
+{%- elsif include.column.image -%}
+<img src="{{ include.column.image | relative_url }}" alt="" loading="lazy">
+{%- endif -%}
