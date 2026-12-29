@@ -47,8 +47,8 @@ permalink: /sv/
 
   <section class="w" id="praktiken">
     <div class="sk sk-founder">
-      <p class="founder-line" id="conny-wadbro">Conny Wadbro, grundare · <a href="https://www.linkedin.com/in/connywadbro/">LinkedIn</a></p>
       <h2>Affären först, AI som stöd</h2>
+      <p class="founder-line" id="conny-wadbro">Conny Wadbro, grundare · <a href="https://www.linkedin.com/in/connywadbro/">LinkedIn</a></p>
       <div>
         <p>I över 20 år har jag arbetat med kommersiellt ledarskap och teknik, med juridiken som en del av affärs- och avtalsförhandlingarna. AI har gett den kombinationen en ny relevans. Det är inte tekniken i sig som skapar affärsvärdet, utan vad den gör möjligt att förändra.</p>
         <p>Vi använder AI för att söka efter mönster och avsteg i underlaget. Besluten fattar ni.</p>
@@ -108,7 +108,14 @@ permalink: /sv/
 // G2 CLOSED 2026-07-19: booking goes to the Cal.com event (verified 200).
 // The mailto in the markup stays as the no-JS fallback.
 var CALCOM_URL = 'https://cal.com/conny-wadbro-impk9g/architecture-review';
-if (CALCOM_URL) { document.querySelectorAll('[data-booking]').forEach(function (b) { b.href = CALCOM_URL; b.target = '_blank'; b.rel = 'noopener'; }); }
+if (CALCOM_URL) {
+  document.querySelectorAll('[data-booking]').forEach(function (b) {
+    b.href = CALCOM_URL; b.target = '_blank'; b.rel = 'noopener';
+    var note = document.createElement('span');
+    note.className = 'booking-note'; note.textContent = ' (Öppnas i ny flik)';
+    (b.querySelector('span:not(.arr)') || b).appendChild(note);
+  });
+}
 </script>
 <script>
 // Story 029: the film loads only without reduced motion; one button pauses all hero motion (WCAG 2.2.2).

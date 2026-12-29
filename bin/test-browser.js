@@ -56,6 +56,34 @@ const settle = page => page.evaluate(() => new Promise(done => {
   requestAnimationFrame(step);
 }));
 
+/* PR #157: preserve semantic founder order and identify new-tab booking only when it opens one. */
+async function commercialPaths(browser, base, root, width) {
+  const page = await open(browser, { viewport: { width, height: 844 } });
+  for (const [url, note] of [['/', 'Opens in a new tab'], ['/sv/', 'Öppnas i ny flik']]) {
+    await page.goto(base + url);
+    const result = await page.evaluate(() => {
+      const h = document.querySelector('.sk-founder h2'), name = document.querySelector('.sk-founder .founder-line');
+      return {order: h.nextElementSibling === name && h.getBoundingClientRect().bottom <= name.getBoundingClientRect().top + 1,
+        booking: [...document.querySelectorAll('[data-booking]')].map(a => ({target: a.target, note: a.querySelector('.booking-note')?.textContent.trim(), visible: !!a.querySelector('.booking-note')?.getClientRects().length}))};
+    });
+    require_(result.order, `${url}: founder heading must precede name in DOM and viewport`);
+    require_(result.booking.length === 3 && result.booking.every(a => a.target === '_blank' && a.note === `(${note})` && a.visible), `${url}: each of three booking links must identify its new tab`);
+    const plain = await open(browser, { viewport: { width, height: 844 }, javaScriptEnabled: false });
+    await plain.goto(base + url);
+    require_(await plain.evaluate(() => [...document.querySelectorAll('[data-booking]')].every(a => a.href.startsWith('mailto:') && !a.target && !a.querySelector('.booking-note'))), `${url}: no-JS booking fallback has no incorrect new-tab hint`);
+    await plain.context().close();
+  }
+  for (const name of fs.readdirSync(path.join(root, 'beyond'))) {
+    if (name === 'en' || !fs.existsSync(path.join(root, 'beyond', name, 'index.html'))) continue;
+    await page.goto(`${base}/beyond/${name}/`);
+    require_(await page.evaluate(() => {
+      const a = document.querySelector('.sender-booking'), note = document.documentElement.lang === 'en' ? '(Opens in a new tab)' : '(Öppnas i ny flik)';
+      return a?.target === '_blank' && a.querySelector('.booking-note')?.textContent.trim() === note && !!a.querySelector('.booking-note').getClientRects().length;
+    }), `${name}: sender booking link must identify its new tab`);
+  }
+  await page.context().close();
+}
+
 /* Follow every topic link on every text page, and the link from the letter archive on to the articles page. */
 async function topics(browser, base, root, label, width) {
   const page = await open(browser, { viewport: { width, height: 844 } });
@@ -193,7 +221,7 @@ async function menu(browser, base, url) {
     const run = async (root, label, urls) => {
       const [server, base] = await serve(root);
       servers.push(server);
-      await Promise.all([...[1280, 390].map(width => topics(browser, base, root, label, width)), ...urls.map(url => menu(browser, base, url))]);
+      await Promise.all([...[1280, 390].map(width => topics(browser, base, root, label, width)), ...urls.map(url => menu(browser, base, url)), ...(label === 'as published' ? [1440,390,320].map(width => commercialPaths(browser, base, root, width)) : [])]);
     };
     await Promise.all([run(made, 'made-up columns', []), run(real, 'as published', ['/404.html', '/beyond/2026-51-vi-kunde-vinna-affaren/', '/beyond/2026-52-who-gets-to-change-the-decision/'])]);
   } finally {

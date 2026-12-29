@@ -27,3 +27,5 @@ Format: `YYYY-MM-DD | role | what failed | workaround | status`, where status is
 2026-12-06 | builder | local Jekyll hit Ruby dependency and macOS /tmp layout-path mismatches | installed Ruby-compatible versions in temporary storage and built from the canonical /private/tmp path | open
 2026-12-22 | builder | no Jekyll on the host Mac and macOS Ruby 2.6 cannot run the github-pages gem | built in a throwaway ruby:3.3 Docker image with the github-pages gem | open
 2026-12-23 | builder | pr-check failed on 3741a6d: setup-ruby installs the gems in the repo's vendor/, and the copied site made Jekyll read them as posts | the tests leave vendor/ out of the copy | open
+2026-12-29 | Coder | LinkedIn anonymous HTTP check blocked (previous 999); pinned team submodule absent in isolated checkout | fetched exact pinned submodule; exact LinkedIn profile URL verified by authenticated read-only Chrome; anonymous check remains blocked | open
+2026-12-29 | Coder | host Python lacked PyYAML for the import tests | installed cached PyYAML 6.0.3 in isolated temporary target; reran all tests | open
