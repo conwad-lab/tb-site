@@ -104,6 +104,15 @@ h2.tag{font-family:var(--f);letter-spacing:normal;line-height:1.5;text-wrap:wrap
 .xp{background:var(--black);color:var(--white)}
 .end-say a{font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
 @media(max-width:860px){.sk{grid-template-columns:1fr}}
+/* Founder and contact paths: keep the original two-column rhythm. */
+.sk-founder{grid-template-areas:"heading copy" "name copy";grid-template-rows:auto 1fr;row-gap:14px}
+.sk-founder h2{grid-area:heading}
+.sk-founder>div{grid-area:copy}
+.sk-founder .founder-line{grid-area:name;margin:0;font-size:15px;font-weight:600;line-height:1.5}
+.founder-line a,.offer-contact a{text-decoration-color:var(--red);text-underline-offset:4px;font-weight:700}
+.offer-contact{overflow-wrap:anywhere}
+@media(max-width:860px){.sk-founder{grid-template-areas:"heading" "name" "copy";grid-template-rows:auto auto auto}}
+
 
 /* the latest column as lead article under Artiklar/Insights, the latest letter as a smaller surface under & Beyond */
 .red{color:var(--red)}

@@ -8,11 +8,22 @@ layout: beyond-base
     {%- if page.lead %}
     <p class="lead">{{ page.lead | escape }}</p>
     {%- endif %}
-    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ page.date | date: "%-d %B %Y" }}{% else %}{% assign m = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ page.date | date: "%Y" }}{% endif %}</time> · Conny Wadbro</p>
+    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ page.date | date: "%-d %B %Y" }}{% else %}{% assign m = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%-d" }} {{ site.data.beyond_months[m] }} {{ page.date | date: "%Y" }}{% endif %}</time> · <a href="{% if page.lang == 'en' %}/#conny-wadbro{% else %}/sv/#conny-wadbro{% endif %}">Conny Wadbro</a></p>
   </header>
   <div class="prose">
 {{ content }}
   </div>
+  <aside class="letter-sender" aria-label="{% if page.lang == 'en' %}About the author{% else %}Om avsändaren{% endif %}">
+    {% if page.lang == 'en' %}
+    <p class="sender-name"><strong><a href="/#conny-wadbro">Conny Wadbro, founder</a></strong> · <a href="https://www.linkedin.com/in/connywadbro/">LinkedIn</a></p>
+    <p>Transformation &amp; Beyond helps leadership teams change how their business sells and delivers.</p>
+    <p><a class="sender-booking" href="https://cal.com/conny-wadbro-impk9g/architecture-review" target="_blank" rel="noopener">Book an introductory call →</a> or <a href="mailto:contact@transformationbeyond.se">contact@transformationbeyond.se</a>.</p>
+    {% else %}
+    <p class="sender-name"><strong><a href="/sv/#conny-wadbro">Conny Wadbro, grundare</a></strong> · <a href="https://www.linkedin.com/in/connywadbro/">LinkedIn</a></p>
+    <p>Transformation &amp; Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar.</p>
+    <p><a class="sender-booking" href="https://cal.com/conny-wadbro-impk9g/architecture-review" target="_blank" rel="noopener">Boka ett inledande samtal →</a> eller <a href="mailto:contact@transformationbeyond.se">contact@transformationbeyond.se</a>.</p>
+    {% endif %}
+  </aside>
   {%- if page.topics %}
   {%- assign lk = "sv" %}{% if page.lang == "en" %}{% assign lk = "en" %}{% endif %}
   <p class="letter-topics">{% if lk == "en" %}Topics{% else %}Ämnen{% endif %}: {% for t in page.topics %}{% assign topic = site.data.beyond_topics | where: "key", t | first %}<a href="{% if page.kind == 'sunday-column' %}{% if lk == 'en' %}/insights/{% else %}/sv/artiklar/{% endif %}{% elsif lk == 'en' %}/beyond/en/{% else %}/beyond/{% endif %}#{{ topic[lk].id }}">{{ topic[lk].name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
