@@ -17,7 +17,7 @@ size: S
 risk: human-merge
 files: 8
 codex-rounds: 2
-builder: codex — existing draft, no new build order to dispatch; Coordinator must link existing branch before any formal continuation
+builder: codex — existing branch `draft/2026-12-29-commercial-path-b`, no new branch or PR; the test fix goes as `@codex fix` on #157 (CLOUD B4), only after the Coordinator's go (B1)
 codex-model: sol — bounded existing diff and regression, no new plan implementation
 model: standard — distinct formal Judge and F5 still required; private Sol passes are not formal approval
 
@@ -25,16 +25,18 @@ model: standard — distinct formal Judge and F5 still required; private Sol pas
 - `index.html`, `sv/index.html` — stable founder identity, heading/name order, 3 current booking entry points each, visible new-tab label.
 - `_layouts/beyond-letter.html` — byline target, post-body sender aside in SV/EN.
 - `assets/site.css`, `assets/beyond.css` — local styling within existing frame, no new colours/hosts.
-- `bin/test-home-offer.py`, `bin/test-browser.js` — exact copy/semantic and booking-path regression checks; M3 permanent test pins 14 baseline article routes, tests all current rendered articles, both home routes, exact destinations/fallbacks, accessible names, unclipped text and real keyboard popup (offline Cal stub).
+- `bin/test-home-offer.py`, `bin/test-browser.js` — exact copy/semantic and booking-path regression checks. At `af82f01` the home test counts three booking links in total and does not bind them to the three surfaces, and no check requires exactly one `#conny-wadbro` anchor per home page; see § Plan attack, M4 and M5. M3 permanent test pins 14 baseline article routes, tests all current rendered articles, both home routes, exact destinations/fallbacks, accessible names, unclipped text and real keyboard popup (offline Cal stub).
 - `.team/PAPERCUTS.md` — mandatory documentation of isolated tooling obstacles.
 
 ## Work order
 ```text
-Goal: attest the existing, narrowly scoped PR #157; do not rebuild or dispatch duplicate task.
-May touch: this Coordinator board correction only changes the one plan file; M3 was separately corrected in the authorized product draft, no new product code or duplicate build order. Existing approved product diff listed above.
+Goal: close the two test gaps M4 and M5 (§ Plan attack) on the existing PR #157; do not rebuild or dispatch duplicate task.
+May touch: bin/test-browser.js; bin/test-home-offer.py only if needed. A need for any other file, a new papercut line included, stops the work and goes to the Coordinator. Existing approved product diff listed above stays unchanged.
 Steps:
 1. Coordinator re-verifies exact current head/base and all evidence; keep product #157 draft. If a board PR changes master and product branch is synchronized, the resulting new head is not the previously reviewed head: rerun necessary exact-head tests and review.
-2. Verify evidence; perform separate plan attack for Human-merge risk and legitimate receipt on last non-review commit after any future sync; obtain distinct Judge evidence before release.
+2. Builder, after the Coordinator's go (B1), on the existing branch draft/2026-12-29-commercial-path-b: bind each of the three home booking surfaces (first red band, offer booking link, lower CTA) to exactly one link each, not only three in total; require exactly one #conny-wadbro anchor, on the founder line, on both home pages. Keep every existing href, JS, no-JS, keyboard and visibility check. Additive only.
+3. Builder: show that these synthetic faults fail: one surface empty while the total is still three; anchor missing; anchor duplicated. Run HTML, Python and full browser checks at 320, 390 and 1440 px on the exact new head and list unchecked Operatör links. If the product itself is wrong, stop and report.
+4. Verify evidence; perform separate plan attack for Human-merge risk and legitimate receipt on last non-review commit after any future sync; obtain distinct Judge evidence before release.
 Proof: bin/test-browser.js — node bin/test-browser.js
 Must not: merge, publish, ready, post approval, change permissions, workflows, rulebook, links, copy beyond approved diff, start a duplicate Builder or alter another story.
 ```
@@ -65,15 +67,35 @@ Non-visible metadata: existing founder Person name retained; add canonical Perso
 
 ## Plan attack
 Private retrospective source review on `829fa49d2e850baa530d251d74b7d3b8bbc6dd7c` against `65fd75c3adab0073942e1793f4f14dbb2fc305c1` identified M1/M2/S1. Proposed Coordinator responses (not formal adjudication):
-- M1: changed in proposed plan — exact historical and current bases/heads and evidence bindings, future sync invalidation explicit.
-- M2: partially changed — concrete current-head Builder evidence, 64 fullpage screenshots, 320 countercase, five exact Operatör URLs and actual required CI receipt recorded. Formal PR attachment, exact-head Codex receipt and distinct Judge/ready verification remain **open**; no release GO.
-- S1: changed in proposed plan — lower booking surface, accessible sender label and unchanged wording enumerated.
-- M3: separate authorized test fix in current product draft, not board modification; 1246/1246 senaste fullsuite och avgränsade negativa motprov enligt ovan.
-Coordinator owns this plan under W2 and must create its own board PR (`board: korrigera plan 065` from `board/2026-12-30-065-plan-delta`) with only this plan path, keep it draft if awaiting decision; no code or review files, no merge marker. Formal plan attack/board checks and distinct Judge process apply; Builder does not edit plan or self-approve. Existing draft product #157 remains untouched by board publication until separately authorized sync. Historical implementation predates plan, never claim sequence happened ex ante.
+- M1: changed in plan — exact historical and current bases/heads and evidence bindings, future sync invalidation explicit.
+- M2: changed in plan — Builder evidence with the head each result belongs to, five exact Operatör URLs and the CI receipt recorded. This settles the plan text only. The formal receipts are **open** and listed below; no release GO.
+- S1: changed in plan — lower booking surface, accessible sender label and unchanged wording enumerated.
+- M3: changed in plan — recorded under Files and Tests; the fix itself is in the product draft's test; 1246/1246 senaste fullsuite och avgränsade negativa motprov enligt ovan.
+
+Second private attack (independent Sol Medel, one sampling, no tools), 2026-12-30, on the plan at board head `3058f6ece38b2bd104095096fdc1d778a068d479` and product head `af82f01c6d6e063df8e8f7418bfa308d6b67dfa4`. It is not the formal F5 attack and not a Judge verdict. M4, M5 and S2 are this plan's own numbers; the attacker's text is not attached. Coordinator dispositions:
+- S2, stale statement that no board PR exists: changed in plan — the plan correction is board PR [#159](https://github.com/conwad-lab/tb-site/pull/159), open draft; see § Risks.
+- M2, disposition hid open formal receipts: changed in plan — the disposition above covers plan text only; what is open is listed under **Open formal receipts**.
+- M4, three booking links counted only in total: changed in plan — Work order steps 2–3, test files only. Confirmed in source: `bin/test-browser.js` at `af82f01` requires `links.count() === 3`.
+- M5, founder anchor not required to be present and unique: changed in plan — Work order steps 2–3, test files only. Both home pages at `af82f01` do hold one such anchor; the gap is in the test.
+
+**Two separate tracks.** Neither replaces the other.
+- Board PR #159 (W2): only this plan file. Its gate is the path check, the required `pr-check` and a Judge under CLOUD § Judge 0. No `@codex review`, no review file. It stays draft until the human says otherwise.
+- Story 065 and product PR #157 (F5, B1): the plan attack is posted on the story issue `065: Tydlig avsändare och befintlig kontaktväg`, which does not exist yet. The Codex review and the Judge's review are on the product PR's exact head. A passed board PR proves nothing about the product.
+
+**Open formal receipts**, none done:
+1. F5 plan attack on the story issue, on the corrected plan.
+2. Codex review of the last commit on #157 outside `.team/reviews/**`.
+3. Screenshots at both widths attached to #157, and the five Operatör links checked or accepted as unresolved.
+4. Required checks on that head after ready.
+5. Judge review of #157.
+
+Every new head on #157, from the test fix or a later sync, needs fresh receipts bound to that head and its tree. Results for `af82f01` or earlier do not carry over.
+
+Coordinator owns this plan under W2. Builder does not edit the plan or self-approve. Conny asked for the test fix on 2026-12-30, through the real roles. B1 lets the Builder start when the formal F5 findings are answered here and the Coordinator says go; no go is given yet. The original implementation predates the plan. Never claim that the sequence happened ex ante.
 
 ## Risks / watch out for
-- Board-only master merge may trigger Pages build despite excluded .team paths. No board merge authorized. No new board branch/PR has been created by this private proposal.
-- Current product head and base are measured at this point; later board merge/sync requires refreshed evidence on the resulting last non-review commit. Private screenshot bundle does not replace formal attachment or Judge.
+- Board-only master merge may trigger Pages build despite excluded .team paths. No board merge authorized. Board PR #159 (`board/2026-12-30-065-plan-delta`) carries this correction and stays draft. `pr-check` [52771897087](https://github.com/conwad-lab/tb-site/actions/runs/52771897087) passed on its head `3058f6ece38b2bd104095096fdc1d778a068d479`; later heads need their own run, and none of them is a product receipt.
+- Product head `af82f01c6d6e063df8e8f7418bfa308d6b67dfa4` and base `65fd75c3adab0073942e1793f4f14dbb2fc305c1` are the locked refs of this plan; the test fix makes a new head. A later board merge/sync also requires refreshed evidence on the resulting last non-review commit. Private screenshot bundle does not replace formal attachment or Judge.
 - `pull_request_target` startup_failure plus ready-state workflow uncertainty: required `pr-check` succeeded, not proof of merge workflow. Do not change Actions rules or assume auto-merge disabled.
 - Ready and Judge approval are potentially production-affecting actions under agreed workflow; keep #157 draft until exact-head explicit approval. M2 formal gate remains open.
 
