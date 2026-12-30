@@ -109,6 +109,33 @@ const bookingTextFits = a => {
   return count > 0 && document.documentElement.scrollWidth <= innerWidth;
 };
 
+/* Plan 065, M4: a total of three is not enough. Each home booking surface (the
+   first red band, the offer's link, the closing band) has exactly one link of its own. */
+const surfaceFaults = () => {
+  const end = document.getElementById('kontakt'), practice = document.getElementById('praktiken');
+  const links = [...document.querySelectorAll('[data-booking]')], closing = links.filter(a => end && end.contains(a));
+  const surfaces = {
+    'first band': links.filter(a => !closing.includes(a) && a.matches('a.band')),
+    'offer': links.filter(a => !closing.includes(a) && a.matches('.offer-contact a')),
+    'closing band': closing,
+  };
+  const faults = Object.entries(surfaces).filter(([, found]) => found.length !== 1).map(([name, found]) => `${name}: ${found.length} booking links`);
+  const [band] = surfaces['first band'], [last] = closing;
+  if (band && !(practice && band.compareDocumentPosition(practice) & Node.DOCUMENT_POSITION_FOLLOWING)) faults.push('first band: not before #praktiken');
+  if (last && !(last.id === 'book-cta' && last.matches('a.band'))) faults.push('closing band: its booking link is not the #book-cta band');
+  const placed = new Set(Object.values(surfaces).flat());
+  if (links.length !== 3 || placed.size !== 3) faults.push(`${links.length} booking links, ${placed.size} on a surface`);
+  return faults;
+};
+
+/* Plan 065, M5: the articles' sender links end in #conny-wadbro. The home page
+   holds that id once, on the founder line. */
+const anchorFaults = () => {
+  const marked = [...document.querySelectorAll('[id="conny-wadbro"]')], lines = [...document.querySelectorAll('.sk-founder .founder-line')];
+  if (marked.length !== 1) return [`${marked.length} elements with id conny-wadbro`];
+  return lines.length === 1 && lines[0] === marked[0] ? [] : [`id conny-wadbro is on <${marked[0].localName}>, with ${lines.length} founder lines`];
+};
+
 async function commercialPaths(browser, base, root, width) {
   const viewport = { width, height: width === 1440 ? 900 : 844 };
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
@@ -165,6 +192,12 @@ async function commercialPaths(browser, base, root, width) {
       require_(await page.locator('.sk-founder .founder-line a').getAttribute('href') === LINKEDIN, `${label}: exact founder LinkedIn destination`);
       const links = page.locator('[data-booking]');
       require_(await links.count() === 3, `${label}: exactly three home booking paths`);
+      for (const [doc, mode] of [[page, ''], [plain, ' without JS']]) {
+        if (doc === plain) await plain.goto(base + url);
+        const surfaces = await doc.evaluate(surfaceFaults), anchors = await doc.evaluate(anchorFaults);
+        require_(!surfaces.length, `${label}${mode}: one booking link on each of the three surfaces; ${surfaces.join('; ')}`);
+        require_(!anchors.length, `${label}${mode}: one #conny-wadbro anchor, on the founder line; ${anchors.join('; ')}`);
+      }
       require_(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no page horizontal overflow`);
       for (let i = 0; i < await links.count(); i++) await booking(links.nth(i), note, `${label} path ${i + 1}`);
       await plain.goto(base + url);
