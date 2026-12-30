@@ -91,6 +91,8 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 
 - [ ] Levande startsida (Conny 2026-12-23): erfarenhet före metoder med tre anonymiserade case, senaste publicerade krönikan som huvudartikel, senaste veckobrevet som mindre yta och tre ämnesingångar i arkivet. Påståendena i casen är Connys egna och får publiceras först när Conny uttryckligen har godkänt kandidaten; ingen merge före det. Codex-undantaget för PR 150 gäller inte här. 052
 
+- [x] Tydlig avsändare och befintlig kontaktväg enligt Connys val av B och riktade rättningar S1/N1 (2026-12-29). Formaliserar redan befintlig draft #157; starta ingen ny Builder eller duplicerad branch. Endast story/plan registreras här. Draft tills separat publiceringsbeslut på aktuell head. 065
+
 ## Förslag
 
 Rutinen och PO skriver förslag hit, en rad var med underlaget. PO tar inte en rad härifrån förrän Conny flyttat den till **Kö** eller sagt ja.
