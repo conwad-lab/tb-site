@@ -56,32 +56,121 @@ const settle = page => page.evaluate(() => new Promise(done => {
   requestAnimationFrame(step);
 }));
 
-/* PR #157: preserve semantic founder order and identify new-tab booking only when it opens one. */
+/* PR #157: exact contact destinations, accessible labels, actual keyboard popup
+   and unclipped text. Pin the 14 baseline routes; future articles are also tested. */
+const CAL = 'https://cal.com/conny-wadbro-impk9g/architecture-review';
+const MAIL = 'mailto:contact@transformationbeyond.se';
+const LINKEDIN = 'https://www.linkedin.com/in/connywadbro/';
+const ARTICLE_ROUTES = [
+  '2026-48-anthropic-interviewed-58-companies', '2026-48-anthropic-intervjuade-58-bolag',
+  '2026-50-vad-ska-nasta-kollega-fa-veta', '2026-50-vad-tillfor-mitt-ja',
+  '2026-50-what-should-the-next-colleague-know', '2026-51-a-quote-is-a-promise',
+  '2026-51-riksbanken-om-instegsjobben', '2026-51-the-riksbank-on-entry-level-jobs',
+  '2026-51-vi-kunde-vinna-affaren', '2026-52-vem-hinner-ingripa',
+  '2026-52-who-gets-to-change-the-decision', '2026-53-vad-har-ni-redan-beslutat-i-vantan-pa-ai',
+  '2026-53-what-have-you-already-decided-while-waiting-for-ai', 'when-does-my-second-brain-become-ours',
+];
+
+/* A rectangle existing is not enough: each rendered text range must fit the
+   anchor, the horizontal viewport, and its clipping ancestors. */
+const bookingTextFits = a => {
+  const bounds = a.getBoundingClientRect(), within = (r, b, x, y) =>
+    (!x || (r.left >= b.left - 1 && r.right <= b.right + 1)) &&
+    (!y || (r.top >= b.top - 1 && r.bottom <= b.bottom + 1));
+  const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+  let node, count = 0;
+  while ((node = walker.nextNode())) {
+    if (!node.textContent.trim() || node.parentElement.closest('[aria-hidden="true"]')) continue;
+    const range = document.createRange(); range.selectNodeContents(node);
+    const rects = [...range.getClientRects()];
+    if (!rects.length) return false;
+    for (const rect of rects) {
+      if (!rect.width || !rect.height) continue;
+      count++;
+      if (!within(rect, bounds, true, true) || rect.left < -1 || rect.right > innerWidth + 1) return false;
+      for (let e = node.parentElement; e && e !== document.documentElement; e = e.parentElement) {
+        const style = getComputedStyle(e);
+        if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+        if (!within(rect, e.getBoundingClientRect(), /^(hidden|clip|auto|scroll)$/.test(style.overflowX), /^(hidden|clip|auto|scroll)$/.test(style.overflowY))) return false;
+      }
+    }
+  }
+  return count > 0 && document.documentElement.scrollWidth <= innerWidth;
+};
+
 async function commercialPaths(browser, base, root, width) {
-  const page = await open(browser, { viewport: { width, height: 844 } });
-  for (const [url, note] of [['/', 'Opens in a new tab'], ['/sv/', 'Öppnas i ny flik']]) {
-    await page.goto(base + url);
-    const result = await page.evaluate(() => {
-      const h = document.querySelector('.sk-founder h2'), name = document.querySelector('.sk-founder .founder-line');
-      return {order: h.nextElementSibling === name && h.getBoundingClientRect().bottom <= name.getBoundingClientRect().top + 1,
-        booking: [...document.querySelectorAll('[data-booking]')].map(a => ({target: a.target, note: a.querySelector('.booking-note')?.textContent.trim(), visible: !!a.querySelector('.booking-note')?.getClientRects().length}))};
-    });
-    require_(result.order, `${url}: founder heading must precede name in DOM and viewport`);
-    require_(result.booking.length === 3 && result.booking.every(a => a.target === '_blank' && a.note === `(${note})` && a.visible), `${url}: each of three booking links must identify its new tab`);
-    const plain = await open(browser, { viewport: { width, height: 844 }, javaScriptEnabled: false });
-    await plain.goto(base + url);
-    require_(await plain.evaluate(() => [...document.querySelectorAll('[data-booking]')].every(a => a.href.startsWith('mailto:') && !a.target && !a.querySelector('.booking-note'))), `${url}: no-JS booking fallback has no incorrect new-tab hint`);
-    await plain.context().close();
-  }
-  for (const name of fs.readdirSync(path.join(root, 'beyond'))) {
-    if (name === 'en' || !fs.existsSync(path.join(root, 'beyond', name, 'index.html'))) continue;
-    await page.goto(`${base}/beyond/${name}/`);
-    require_(await page.evaluate(() => {
-      const a = document.querySelector('.sender-booking'), note = document.documentElement.lang === 'en' ? '(Opens in a new tab)' : '(Öppnas i ny flik)';
-      return a?.target === '_blank' && a.querySelector('.booking-note')?.textContent.trim() === note && !!a.querySelector('.booking-note').getClientRects().length;
-    }), `${name}: sender booking link must identify its new tab`);
-  }
-  await page.context().close();
+  const viewport = { width, height: width === 1440 ? 900 : 844 };
+  const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+  let calRequests = 0;
+  // Popup's initial navigation needs a context route (page routes do not see it).
+  // Stub the exact known destination locally: no actual booking or external call.
+  await context.route('**/*', route => {
+    const url = route.request().url();
+    if (url === CAL) { calRequests++; return route.fulfill({ status: 200, contentType: 'text/plain', body: 'Offline booking-link test only' }); }
+    return url.startsWith(base + '/') ? route.continue() : route.abort();
+  });
+  const plainContext = await browser.newContext({ viewport, javaScriptEnabled: false, reducedMotion: 'reduce' });
+  await plainContext.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+  const page = await context.newPage(), plain = await plainContext.newPage();
+  const booking = async (link, note, label) => {
+    const href = await link.getAttribute('href');
+    require_(href === CAL && await link.getAttribute('target') === '_blank' && (await link.getAttribute('rel') || '').split(/\s+/).includes('noopener'), `${label}: exact Cal destination and safe new context`);
+    const notes = link.locator('.booking-note');
+    require_(await notes.count() === 1 && await notes.isVisible() && (await notes.textContent()).trim() === `(${note})`, `${label}: visible localized note once`);
+    require_(await link.and(page.getByRole('link', { name: new RegExp(note) })).count() === 1, `${label}: localized note included in accessible link name`);
+    await link.scrollIntoViewIfNeeded();
+    require_(await link.evaluate(bookingTextFits), `${label}: booking text fits link, viewport and clipping ancestors`);
+    if (href !== CAL || await link.getAttribute('target') !== '_blank') return; // failure above; don't navigate a wrong URL
+    await link.focus();
+    require_(await link.evaluate(a => document.activeElement === a), `${label}: receives keyboard focus`);
+    const before = calRequests;
+    const popupPromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null);
+    await page.keyboard.press('Enter');
+    const popup = await popupPromise;
+    require_(!!popup, `${label}: Enter opens a new browsing context`);
+    if (popup) {
+      try {
+        await popup.waitForURL(CAL, { timeout: 5000 });
+        require_(popup.url() === CAL && calRequests === before + 1 && await popup.evaluate(() => window.opener === null), `${label}: keyboard popup reaches exact offline-stubbed Cal URL with noopener`);
+      } catch (error) { require_(false, `${label}: popup destination not reached: ${error.message}`); }
+      finally { await popup.close(); }
+    }
+  };
+  try {
+    for (const [url, note, subject] of [['/', 'Opens in a new tab', 'Introductory%20call'], ['/sv/', 'Öppnas i ny flik', 'Inledande%20samtal']]) {
+      await page.goto(base + url);
+      const label = `${url} ${width}px`;
+      require_(await page.evaluate(() => {
+        const h = document.querySelector('.sk-founder h2'), name = document.querySelector('.sk-founder .founder-line');
+        return h.nextElementSibling === name && h.getBoundingClientRect().bottom <= name.getBoundingClientRect().top + 1;
+      }), `${label}: founder heading must precede name in DOM and viewport`);
+      require_(await page.locator('.sk-founder .founder-line a').getAttribute('href') === LINKEDIN, `${label}: exact founder LinkedIn destination`);
+      const links = page.locator('[data-booking]');
+      require_(await links.count() === 3, `${label}: exactly three home booking paths`);
+      require_(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no page horizontal overflow`);
+      for (let i = 0; i < await links.count(); i++) await booking(links.nth(i), note, `${label} path ${i + 1}`);
+      await plain.goto(base + url);
+      const fallback = plain.locator('[data-booking]');
+      require_(await fallback.count() === 3 && await fallback.evaluateAll((as, expected) => as.every(a => a.getAttribute('href') === expected && !a.target && !a.querySelector('.booking-note') && !a.textContent.includes('Opens in a new tab') && !a.textContent.includes('Öppnas i ny flik')), `${MAIL}?subject=${subject}`), `${label}: all three no-JS paths retain exact localized mailto and no misleading new-tab note`);
+      require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+    }
+    const routes = fs.readdirSync(path.join(root, 'beyond')).filter(name => name !== 'en' && fs.existsSync(path.join(root, 'beyond', name, 'index.html'))).sort();
+    require_(ARTICLE_ROUTES.length === 14 && ARTICLE_ROUTES.every(name => routes.includes(name)), `${width}px: 14 known article routes present; missing ${ARTICLE_ROUTES.filter(name => !routes.includes(name)).join(', ')}`);
+    for (const name of routes) {
+      await page.goto(`${base}/beyond/${name}/`);
+      const lang = await page.locator('html').getAttribute('lang'), en = lang === 'en';
+      const note = en ? 'Opens in a new tab' : 'Öppnas i ny flik', home = en ? '/#conny-wadbro' : '/sv/#conny-wadbro', label = `${name} ${width}px`;
+      require_(await page.locator('.meta a').getAttribute('href') === home && await page.locator('.sender-name strong a').getAttribute('href') === home && await page.locator('.sender-name a').last().getAttribute('href') === LINKEDIN && await page.locator('.letter-sender a[href^="mailto:"]').getAttribute('href') === MAIL, `${label}: exact byline, sender identity and mail destinations`);
+      require_(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no page horizontal overflow`);
+      const link = page.locator('.sender-booking');
+      require_(await link.count() === 1, `${label}: exactly one sender booking path`);
+      if (await link.count() === 1) await booking(link, note, label);
+      await plain.goto(`${base}/beyond/${name}/`);
+      const staticLink = plain.locator('.sender-booking');
+      require_(await staticLink.count() === 1 && await staticLink.getAttribute('href') === CAL && await staticLink.getAttribute('target') === '_blank' && (await staticLink.getAttribute('rel') || '').split(/\s+/).includes('noopener') && await staticLink.and(plain.getByRole('link', { name: new RegExp(note) })).count() === 1 && await plain.locator('.letter-sender a[href^="mailto:"]').getAttribute('href') === MAIL, `${label}: without JS static booking, accessible new-context note and email retain exact destinations`);
+      require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+    }
+  } finally { await context.close(); await plainContext.close(); }
 }
 
 /* Follow every topic link on every text page, and the link from the letter archive on to the articles page. */

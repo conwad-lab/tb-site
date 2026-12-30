@@ -29,3 +29,4 @@ Format: `YYYY-MM-DD | role | what failed | workaround | status`, where status is
 2026-12-23 | builder | pr-check failed on 3741a6d: setup-ruby installs the gems in the repo's vendor/, and the copied site made Jekyll read them as posts | the tests leave vendor/ out of the copy | open
 2026-12-29 | Coder | LinkedIn anonymous HTTP check blocked (previous 999); pinned team submodule absent in isolated checkout | fetched exact pinned submodule; exact LinkedIn profile URL verified by authenticated read-only Chrome; anonymous check remains blocked | open
 2026-12-29 | Coder | host Python lacked PyYAML for the import tests | installed cached PyYAML 6.0.3 in isolated temporary target; reran all tests | open
+2026-12-30 | Coder | local Python lacked PyYAML for the existing import tests | reused the already installed pinned PyYAML 6.0.3 in an isolated PYTHONPATH and reran all tests | open
