@@ -73,17 +73,17 @@ Private retrospective source review on `829fa49d2e850baa530d251d74b7d3b8bbc6dd7c
 - M3: changed in plan — recorded under Files and Tests; the fix itself is in the product draft's test; 1246/1246 senaste fullsuite och avgränsade negativa motprov enligt ovan.
 
 Second private attack (independent Sol Medel, one sampling, no tools), 2026-12-30, on the plan at board head `3058f6ece38b2bd104095096fdc1d778a068d479` and product head `af82f01c6d6e063df8e8f7418bfa308d6b67dfa4`. It is not the formal F5 attack and not a Judge verdict. M4, M5 and S2 are this plan's own numbers; the attacker's text is not attached. Coordinator dispositions:
-- S2, stale statement that no board PR exists: changed in plan — the plan correction is board PR [#159](https://github.com/conwad-lab/tb-site/pull/159), open draft; see § Risks.
+- S2, stale statement that no board PR exists: changed in plan — the plan correction went in board PR [#159](https://github.com/conwad-lab/tb-site/pull/159), since merged with the wrong roles; see § Process deviation.
 - M2, disposition hid open formal receipts: changed in plan — the disposition above covers plan text only; what is open is listed under **Open formal receipts**.
 - M4, three booking links counted only in total: changed in plan — Work order steps 2–3, test files only. Confirmed in source: `bin/test-browser.js` at `af82f01` requires `links.count() === 3`.
 - M5, founder anchor not required to be present and unique: changed in plan — Work order steps 2–3, test files only. Both home pages at `af82f01` do hold one such anchor; the gap is in the test.
 
 **Two separate tracks.** Neither replaces the other.
-- Board PR #159 (W2): only this plan file. Its gate is the path check, the required `pr-check` and a Judge under CLOUD § Judge 0. No `@codex review`, no review file. It stays draft until the human says otherwise.
-- Story 065 and product PR #157 (F5, B1): the plan attack is posted on the story issue `065: Tydlig avsändare och befintlig kontaktväg`, which does not exist yet. The Codex review and the Judge's review are on the product PR's exact head. A passed board PR proves nothing about the product.
+- Board PR (W2): only this plan file. Its gate is the path check, the required `pr-check` and a Judge under CLOUD § Judge 0, on the model `.team/team.md` names for the reviewer. No `@codex review`, no review file. #159 did not meet this gate (§ Process deviation). The correcting board PR, branch `board/2026-12-30-065-processrattning`, stays draft, with no merge line, until the human says otherwise.
+- Story 065 and product PR #157 (F5, B1): the plan attack is posted on the story issue [#160](https://github.com/conwad-lab/tb-site/issues/160) `065: Tydlig avsändare och befintlig kontaktväg`, opened 2026-12-30 15:00Z. The Codex review and the Judge's review are on the product PR's exact head. A passed board PR proves nothing about the product.
 
 **Open formal receipts**, none done:
-1. F5 plan attack on the story issue, on the corrected plan.
+1. F5 plan attack on the story issue, on the corrected plan. One attempt made, no attack received: the request [issuecomment-8224945121](https://github.com/conwad-lab/tb-site/issues/160#issuecomment-8224945121) (15:00:48Z, signed Builder) got Codex's reply [issuecomment-8224948400](https://github.com/conwad-lab/tb-site/issues/160#issuecomment-8224948400), "Starting coding tasks by mentioning `@codex` on GitHub issues is currently unavailable." That is B1's first error. The one retry B1 allows was not made: the human stopped the T&B track at 15:01Z. The request pointed at the plan on `bf9a37d`, the text #159 merged; a retry belongs on the plan this correction leaves on master. A second failure, or an hour without an answer, is noted here as it happened and is not a receipt.
 2. Codex review of the last commit on #157 outside `.team/reviews/**`.
 3. Screenshots at both widths attached to #157, and the five Operatör links checked or accepted as unresolved.
 4. Required checks on that head after ready.
@@ -91,11 +91,27 @@ Second private attack (independent Sol Medel, one sampling, no tools), 2026-12-3
 
 Every new head on #157, from the test fix or a later sync, needs fresh receipts bound to that head and its tree. Results for `af82f01` or earlier do not carry over.
 
-Coordinator owns this plan under W2. Builder does not edit the plan or self-approve. Conny asked for the test fix on 2026-12-30, through the real roles. B1 lets the Builder start when the formal F5 findings are answered here and the Coordinator says go; no go is given yet. The original implementation predates the plan. Never claim that the sequence happened ex ante.
+Coordinator owns this plan under W2. Builder does not edit the plan or self-approve. Conny asked for the test fix on 2026-12-30, through the real roles. B1 lets the Builder start when the formal F5 findings are answered here and the Coordinator says go; no go is given. By the human's order of 2026-12-30 18:31Z, #157 is neither synced nor built until the board gate for this correction is decided. The original implementation predates the plan. Never claim that the sequence happened ex ante.
+
+## Process deviation (board PR #159)
+Facts read from GitHub on 2026-12-30 18:40Z by the author of this correction. The times are UTC.
+- `.team/team.md`, at #159's base `65fd75c3adab0073942e1793f4f14dbb2fc305c1` and on master now, names `claude-fable-5-2` for product-owner, architect and reviewer.
+- #159 (`board: korrigera plan 065`, branch `board/2026-12-30-065-plan-delta`) had two commits, `3058f6ece38b2bd104095096fdc1d778a068d479` and `2d701a1d28a929445beee4499177ed3250187dc4`. Both carry the trailer `Co-Authored-By: Claude Opus 5.6`. The plan text was not written on the architect's model.
+- The human's instruction of 14:44Z said both board PRs stay draft. #159 was marked ready at 14:58:07Z. Ready started Codex's automatic review of `2d701a1` (summary [issuecomment-8224873838](https://github.com/conwad-lab/tb-site/pull/159#issuecomment-8224873838), completed, no findings). Nobody posted `@codex review`; W2 asks for no Codex review on a board PR, and that review is no receipt for the plan or the product.
+- `pr-check` [52773330074](https://github.com/conwad-lab/tb-site/actions/runs/52773330074), attempt 2, passed on `2d701a1`.
+- The Judge 0 comment with the merge line, [issuecomment-8224908133](https://github.com/conwad-lab/tb-site/pull/159#issuecomment-8224908133) (14:59:30Z), is signed `Judge (Claude Sonnet 5.6)`. It was not written on the reviewer's model.
+- The merge workflow squash-merged at 14:59:59Z as `bf9a37d2332bad85aacfd9fda8a03e5ad14a3359`. `pages build and deployment` [52775696711](https://github.com/conwad-lab/tb-site/actions/runs/52775696711) then ran green and a `github-pages` deployment on `bf9a37d` is recorded at 15:00:40Z. The diff was this one file under `.team/`, which `_config.yml` excludes. The published pages were not compared before and after.
+- After the merge and before the human's stop at 15:01Z: story issue #160 and the one plan-attack request (§ Open formal receipts 1). #157 got no push, comment or event.
+
+Disposition in this plan. #159 is formally deviating: wrong model for the plan's author and for the Judge, and ready against a standing draft instruction. Its Judge comment is not a valid Judge 0 pass for this repo, and nothing in this plan treats the merge as one. No validity is granted after the fact. No revert: the human ruled that out. The text #159 put on master stays as history and is superseded by this correction. Disposing of the deviation itself is the human's.
+
+The human reports (18:31Z) a retrospective Fable review of #159: scope and facts GO, formally NO-GO, and no owner decision in the packet although the human had approved the correct board process. That review is in neither the repo nor the PR; it is recorded here as the human's account and was not read by the author.
+
+This correction is written by the Coordinator as PO/Architect on `claude-fable-5-2`, effort medium, read from the session's own record before any write. It changes this file only: status, history and the findings above. Product scope, copy, design, ORDER and rules are unchanged. It needs its own Judge 0 on `claude-fable-5-2`, in a separate thread started by the Coordinator after this push.
 
 ## Risks / watch out for
-- Board-only master merge may trigger Pages build despite excluded .team paths. No board merge authorized. Board PR #159 (`board/2026-12-30-065-plan-delta`) carries this correction and stays draft. `pr-check` [52771897087](https://github.com/conwad-lab/tb-site/actions/runs/52771897087) passed on its head `3058f6ece38b2bd104095096fdc1d778a068d479`; later heads need their own run, and none of them is a product receipt.
-- Product head `af82f01c6d6e063df8e8f7418bfa308d6b67dfa4` and base `65fd75c3adab0073942e1793f4f14dbb2fc305c1` are the locked refs of this plan; the test fix makes a new head. A later board merge/sync also requires refreshed evidence on the resulting last non-review commit. Private screenshot bundle does not replace formal attachment or Judge.
+- A board-only merge to master does trigger a Pages build and deployment even though `.team` is excluded: #159's merge did (§ Process deviation). No merge of the correcting board PR is authorized; it stays draft. `pr-check` on its head is a board check and never a product receipt.
+- Product head `af82f01c6d6e063df8e8f7418bfa308d6b67dfa4` and base `65fd75c3adab0073942e1793f4f14dbb2fc305c1` are the locked refs of this plan. Master is now `bf9a37d2332bad85aacfd9fda8a03e5ad14a3359` and #157 does not hold it; the strict ruleset asks for an up-to-date branch before merge, so a sync is ahead and makes a new head. The test fix makes a new head too. A later board merge/sync also requires refreshed evidence on the resulting last non-review commit. Private screenshot bundle does not replace formal attachment or Judge.
 - `pull_request_target` startup_failure plus ready-state workflow uncertainty: required `pr-check` succeeded, not proof of merge workflow. Do not change Actions rules or assume auto-merge disabled.
 - Ready and Judge approval are potentially production-affecting actions under agreed workflow; keep #157 draft until exact-head explicit approval. M2 formal gate remains open.
 
