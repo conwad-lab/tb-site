@@ -43,11 +43,12 @@ permalink: /sv/
       <p>Affären sätter riktningen. Tekniken gör nya arbetssätt möjliga. Juridiken klargör på vilka villkor vi kan agera. Man måste hålla alla tre i huvudet samtidigt, innan pris och löften låses.</p>
     </div>
   </div>
-  <a class="band w" href="#kontakt"><span>Boka ett inledande samtal</span><span class="arr" aria-hidden="true">→</span></a>
+  <a class="band w" data-booking href="mailto:contact@transformationbeyond.se?subject=Inledande%20samtal"><span>Boka ett inledande samtal</span><span class="arr" aria-hidden="true">→</span></a>
 
   <section class="w" id="praktiken">
-    <div class="sk">
+    <div class="sk sk-founder">
       <h2>Affären först, AI som stöd</h2>
+      <p class="founder-line" id="conny-wadbro">Conny Wadbro, grundare · <a href="https://www.linkedin.com/in/connywadbro/">LinkedIn</a></p>
       <div>
         <p>I över 20 år har jag arbetat med kommersiellt ledarskap och teknik, med juridiken som en del av affärs- och avtalsförhandlingarna. AI har gett den kombinationen en ny relevans. Det är inte tekniken i sig som skapar affärsvärdet, utan vad den gör möjligt att förändra.</p>
         <p>Vi använder AI för att söka efter mönster och avsteg i underlaget. Besluten fattar ni.</p>
@@ -90,13 +91,14 @@ permalink: /sv/
         <p>Vi jämför en affär ni har levererat med ett anbud ni står inför. Vad lovade ni? Vad tog ni betalt för? Vad krävdes för att hålla löftet?</p>
         <p>Sälj, leverans och juridik prövar tillsammans de avsteg som kan förändra affären. Ni får en rekommendation: lämna anbudet, ändra det eller avstå. Ni får också kriterier att använda i nästa affär.</p>
         <p id="efter">Det är ett exempel på ett första uppdrag. Omfattning, tid och pris bestämmer vi när vi har förstått vad ni behöver. Vi ersätter inte er jurist.</p>
+        <p class="offer-contact"><a data-booking href="mailto:contact@transformationbeyond.se?subject=Inledande%20samtal">Boka ett inledande samtal →</a> eller <a href="mailto:contact@transformationbeyond.se">contact@transformationbeyond.se</a>.</p>
       </div>
     </div>
   </section>
 
   {% include latest-letter-cover.html %}
   <section class="end" id="kontakt">
-    <h2><a class="band w" id="book-cta" href="mailto:contact@transformationbeyond.se?subject=Inledande%20samtal"><span>Boka ett inledande samtal</span><span class="arr" aria-hidden="true">→</span></a></h2>
+    <h2><a class="band w" id="book-cta" data-booking href="mailto:contact@transformationbeyond.se?subject=Inledande%20samtal"><span>Boka ett inledande samtal</span><span class="arr" aria-hidden="true">→</span></a></h2>
     <p class="end-say w">Berätta vad ni vill förändra i hur ni säljer och levererar. Boka en tid eller skriv till <a href="mailto:contact@transformationbeyond.se">contact@transformationbeyond.se</a>.</p>
   </section>
 </main>
@@ -106,7 +108,14 @@ permalink: /sv/
 // G2 CLOSED 2026-07-19: booking goes to the Cal.com event (verified 200).
 // The mailto in the markup stays as the no-JS fallback.
 var CALCOM_URL = 'https://cal.com/conny-wadbro-impk9g/architecture-review';
-if (CALCOM_URL) { var b = document.getElementById('book-cta'); if (b) { b.href = CALCOM_URL; b.target = '_blank'; b.rel = 'noopener'; } }
+if (CALCOM_URL) {
+  document.querySelectorAll('[data-booking]').forEach(function (b) {
+    b.href = CALCOM_URL; b.target = '_blank'; b.rel = 'noopener';
+    var note = document.createElement('span');
+    note.className = 'booking-note'; note.textContent = ' (Öppnas i ny flik)';
+    (b.querySelector('span:not(.arr)') || b).appendChild(note);
+  });
+}
 </script>
 <script>
 // Story 029: the film loads only without reduced motion; one button pauses all hero motion (WCAG 2.2.2).
@@ -136,7 +145,7 @@ if (CALCOM_URL) { var b = document.getElementById('book-cta'); if (b) { b.href =
   "address": {"@type": "PostalAddress", "addressLocality": "Lomma", "addressCountry": "SE"},
   "areaServed": ["Skåne", "Sverige", "Norden"],
   "parentOrganization": {"@type": "Organization", "name": "Speed & Scale Ventures"},
-  "founder": {"@type": "Person", "name": "Conny Wadbro"},
+  "founder": {"@type": "Person", "@id": "https://transformationbeyond.se/#conny-wadbro", "name": "Conny Wadbro", "url": "https://transformationbeyond.se/#conny-wadbro", "sameAs": ["https://www.linkedin.com/in/connywadbro/"]},
   "description": "Transformation & Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar, från att sätta riktningen till att genomföra förändringen."
 }
 </script>

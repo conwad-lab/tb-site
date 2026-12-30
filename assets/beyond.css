@@ -36,6 +36,13 @@ main{font-size:17px;line-height:1.6;text-rendering:optimizeLegibility}
 .prose li{margin:0 0 .5em}
 .prose blockquote{margin:0 0 1.2em;padding-left:18px;border-left:2px solid var(--red);color:var(--blue)}
 .prose hr{border:0;border-top:1px solid var(--fog);margin:2em 0}
+/* The sender follows the article body; the published text itself is untouched. */
+.letter-sender{max-width:720px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--blue);font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+.letter-sender p{margin:0 0 .65em}
+.letter-sender p:last-child{margin-bottom:0}
+.letter-sender a,.meta a{text-decoration-color:var(--red);text-underline-offset:3px}
+.letter-sender .sender-name{color:var(--blue)}
+.letter-sender .sender-booking{font-weight:700}
 .letter-topics{max-width:720px;margin:48px 0 0;font-size:14px;font-weight:500}
 .letter-topics a{color:var(--red);text-underline-offset:3px}
 .letter-topics + .back{margin-top:20px}

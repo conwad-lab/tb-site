@@ -21,6 +21,7 @@ COPY = {
 Transformation & Beyond helps leadership teams change how their business sells and delivers, from setting direction to putting change into practice. That includes which deals you choose, how you price them and what you promise.
 The business sets the direction. Technology makes new ways of working possible. Law makes clear the terms on which we can act. You have to keep all three in mind at once, before prices and promises are locked in.
 Book an introductory call""", """Business first, with AI as support
+Conny Wadbro, founder · LinkedIn
 For more than 20 years, I have worked in commercial leadership and technology, with law as part of the commercial and contract negotiations. AI has made that combination relevant in a new way. The technology does not create the business value by itself. The value comes from what it lets you change.
 We use AI to look for patterns and exceptions in the material. You make the decisions.
 Experience in practice
@@ -44,6 +45,7 @@ Tell us what you want to change in how you sell and deliver. Book a time or writ
 Transformation & Beyond hjälper ledningar att förändra hur verksamheten säljer och levererar, från att sätta riktningen till att genomföra förändringen. Det gäller vilka affärer ni väljer, hur ni prissätter dem och vad ni lovar.
 Affären sätter riktningen. Tekniken gör nya arbetssätt möjliga. Juridiken klargör på vilka villkor vi kan agera. Man måste hålla alla tre i huvudet samtidigt, innan pris och löften låses.
 Boka ett inledande samtal""", """Affären först, AI som stöd
+Conny Wadbro, grundare · LinkedIn
 I över 20 år har jag arbetat med kommersiellt ledarskap och teknik, med juridiken som en del av affärs- och avtalsförhandlingarna. AI har gett den kombinationen en ny relevans. Det är inte tekniken i sig som skapar affärsvärdet, utan vad den gör möjligt att förändra.
 Vi använder AI för att söka efter mönster och avsteg i underlaget. Besluten fattar ni.
 Erfarenhet i praktiken

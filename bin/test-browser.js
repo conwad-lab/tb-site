@@ -56,6 +56,182 @@ const settle = page => page.evaluate(() => new Promise(done => {
   requestAnimationFrame(step);
 }));
 
+/* PR #157: exact contact destinations, accessible labels, actual keyboard popup
+   and unclipped text. Pin the 14 baseline routes; future articles are also tested. */
+const CAL = 'https://cal.com/conny-wadbro-impk9g/architecture-review';
+const MAIL = 'mailto:contact@transformationbeyond.se';
+const LINKEDIN = 'https://www.linkedin.com/in/connywadbro/';
+const ARTICLE_ROUTES = [
+  '2026-48-anthropic-interviewed-58-companies', '2026-48-anthropic-intervjuade-58-bolag',
+  '2026-50-vad-ska-nasta-kollega-fa-veta', '2026-50-vad-tillfor-mitt-ja',
+  '2026-50-what-should-the-next-colleague-know', '2026-51-a-quote-is-a-promise',
+  '2026-51-riksbanken-om-instegsjobben', '2026-51-the-riksbank-on-entry-level-jobs',
+  '2026-51-vi-kunde-vinna-affaren', '2026-52-vem-hinner-ingripa',
+  '2026-52-who-gets-to-change-the-decision', '2026-53-vad-har-ni-redan-beslutat-i-vantan-pa-ai',
+  '2026-53-what-have-you-already-decided-while-waiting-for-ai', 'when-does-my-second-brain-become-ours',
+];
+
+/* A rectangle existing is not enough: each rendered text range must fit the
+   anchor, the horizontal viewport, and its clipping ancestors. */
+const bookingTextFits = a => {
+  const bounds = a.getBoundingClientRect(), within = (r, b, x, y) =>
+    (!x || (r.left >= b.left - 1 && r.right <= b.right + 1)) &&
+    (!y || (r.top >= b.top - 1 && r.bottom <= b.bottom + 1));
+  const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+  let node, count = 0;
+  while ((node = walker.nextNode())) {
+    if (!node.textContent.trim() || node.parentElement.closest('[aria-hidden="true"]')) continue;
+    const range = document.createRange(); range.selectNodeContents(node);
+    const rects = [...range.getClientRects()];
+    if (!rects.length) return false;
+    for (const rect of rects) {
+      if (!rect.width || !rect.height) continue;
+      count++;
+      if (!within(rect, bounds, true, true) || rect.left < -1 || rect.right > innerWidth + 1) return false;
+      // Range geometry and CSS visibility alone miss clip-path (and overlays).
+      // Hit-test inside the actual text parent, not an ancestor that might cover it.
+      const y = rect.top + rect.height / 2;
+      for (const fraction of [0.1, 0.5, 0.9]) {
+        const x = rect.left + rect.width * fraction, hit = document.elementFromPoint(x, y);
+        if (!hit || !node.parentElement.contains(hit)) return false;
+      }
+      for (let e = node.parentElement; e && e !== document.documentElement; e = e.parentElement) {
+        const style = getComputedStyle(e);
+        if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+        // Any CSS clip-path, legacy clip, or mask on booking text/ancestors
+        // needs a separate visual review; midpoint probes cannot establish
+        // readability through an arbitrarily thin or shaped clipping region.
+        if ((style.clipPath && style.clipPath !== 'none') || (style.clip && style.clip !== 'auto') || (style.maskImage && style.maskImage !== 'none')) return false;
+        if (!within(rect, e.getBoundingClientRect(), /^(hidden|clip|auto|scroll)$/.test(style.overflowX), /^(hidden|clip|auto|scroll)$/.test(style.overflowY))) return false;
+      }
+    }
+  }
+  return count > 0 && document.documentElement.scrollWidth <= innerWidth;
+};
+
+/* Plan 065, M4: a total of three is not enough. Each home booking surface (the
+   first red band, the offer's link, the closing band) has exactly one link of its own. */
+const surfaceFaults = () => {
+  const end = document.getElementById('kontakt'), practice = document.getElementById('praktiken');
+  const links = [...document.querySelectorAll('[data-booking]')], closing = links.filter(a => end && end.contains(a));
+  const surfaces = {
+    'first band': links.filter(a => !closing.includes(a) && a.matches('a.band')),
+    'offer': links.filter(a => !closing.includes(a) && a.matches('.offer-contact a')),
+    'closing band': closing,
+  };
+  const faults = Object.entries(surfaces).filter(([, found]) => found.length !== 1).map(([name, found]) => `${name}: ${found.length} booking links`);
+  const [band] = surfaces['first band'], [last] = closing;
+  if (band && !(practice && band.compareDocumentPosition(practice) & Node.DOCUMENT_POSITION_FOLLOWING)) faults.push('first band: not before #praktiken');
+  if (last && !(last.id === 'book-cta' && last.matches('a.band'))) faults.push('closing band: its booking link is not the #book-cta band');
+  const placed = new Set(Object.values(surfaces).flat());
+  if (links.length !== 3 || placed.size !== 3) faults.push(`${links.length} booking links, ${placed.size} on a surface`);
+  return faults;
+};
+
+/* Plan 065, M5: the articles' sender links end in #conny-wadbro. The home page
+   holds that id once, on the founder line. */
+const anchorFaults = () => {
+  const marked = [...document.querySelectorAll('[id="conny-wadbro"]')], lines = [...document.querySelectorAll('.sk-founder .founder-line')];
+  if (marked.length !== 1) return [`${marked.length} elements with id conny-wadbro`];
+  return lines.length === 1 && lines[0] === marked[0] ? [] : [`id conny-wadbro is on <${marked[0].localName}>, with ${lines.length} founder lines`];
+};
+
+async function commercialPaths(browser, base, root, width) {
+  const viewport = { width, height: width === 1440 ? 900 : 844 };
+  const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+  let calRequests = 0;
+  // Popup's initial navigation needs a context route (page routes do not see it).
+  // Stub the exact known destination locally: no actual booking or external call.
+  await context.route('**/*', route => {
+    const url = route.request().url();
+    if (url === CAL) { calRequests++; return route.fulfill({ status: 200, contentType: 'text/plain', body: 'Offline booking-link test only' }); }
+    return url.startsWith(base + '/') ? route.continue() : route.abort();
+  });
+  const plainContext = await browser.newContext({ viewport, javaScriptEnabled: false, reducedMotion: 'reduce' });
+  await plainContext.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+  const page = await context.newPage(), plain = await plainContext.newPage();
+  const booking = async (link, note, label) => {
+    const href = await link.getAttribute('href');
+    require_(href === CAL && await link.getAttribute('target') === '_blank' && (await link.getAttribute('rel') || '').split(/\s+/).includes('noopener'), `${label}: exact Cal destination and safe new context`);
+    const notes = link.locator('.booking-note');
+    require_(await notes.count() === 1 && await notes.isVisible() && (await notes.textContent()).trim() === `(${note})`, `${label}: visible localized note once`);
+    require_(await link.and(page.getByRole('link', { name: new RegExp(note) })).count() === 1, `${label}: localized note included in accessible link name`);
+    await link.scrollIntoViewIfNeeded();
+    require_(await link.evaluate(bookingTextFits), `${label}: booking text fits link, viewport and clipping ancestors`);
+    if (href !== CAL || await link.getAttribute('target') !== '_blank') return; // failure above; don't navigate a wrong URL
+    await link.focus();
+    // focus() alone also reaches tabindex=-1. Verify the actual sequential
+    // order from the preceding Tab stop, then activate with the keyboard.
+    await page.keyboard.press('Shift+Tab');
+    const left = await link.evaluate(a => document.activeElement !== a);
+    await page.keyboard.press('Tab');
+    const reached = await link.evaluate(a => document.activeElement === a);
+    require_(left && reached, `${label}: reachable through sequential Tab focus`);
+    if (!left || !reached) return;
+    const before = calRequests;
+    const popupPromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null);
+    await page.keyboard.press('Enter');
+    const popup = await popupPromise;
+    require_(!!popup, `${label}: Enter opens a new browsing context`);
+    if (popup) {
+      try {
+        await popup.waitForURL(CAL, { timeout: 5000 });
+        require_(popup.url() === CAL && calRequests === before + 1 && await popup.evaluate(() => window.opener === null), `${label}: keyboard popup reaches exact offline-stubbed Cal URL with noopener`);
+      } catch (error) { require_(false, `${label}: popup destination not reached: ${error.message}`); }
+      finally { await popup.close(); }
+    }
+  };
+  try {
+    for (const [url, note, subject] of [['/', 'Opens in a new tab', 'Introductory%20call'], ['/sv/', 'Öppnas i ny flik', 'Inledande%20samtal']]) {
+      await page.goto(base + url);
+      const label = `${url} ${width}px`;
+      require_(await page.evaluate(() => {
+        const h = document.querySelector('.sk-founder h2'), name = document.querySelector('.sk-founder .founder-line');
+        return h.nextElementSibling === name && h.getBoundingClientRect().bottom <= name.getBoundingClientRect().top + 1;
+      }), `${label}: founder heading must precede name in DOM and viewport`);
+      require_(await page.locator('.sk-founder .founder-line a').getAttribute('href') === LINKEDIN, `${label}: exact founder LinkedIn destination`);
+      const links = page.locator('[data-booking]');
+      require_(await links.count() === 3, `${label}: exactly three home booking paths`);
+      for (const [doc, mode] of [[page, ''], [plain, ' without JS']]) {
+        if (doc === plain) await plain.goto(base + url);
+        const surfaces = await doc.evaluate(surfaceFaults), anchors = await doc.evaluate(anchorFaults);
+        require_(!surfaces.length, `${label}${mode}: one booking link on each of the three surfaces; ${surfaces.join('; ')}`);
+        require_(!anchors.length, `${label}${mode}: one #conny-wadbro anchor, on the founder line; ${anchors.join('; ')}`);
+      }
+      require_(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no page horizontal overflow`);
+      for (let i = 0; i < await links.count(); i++) await booking(links.nth(i), note, `${label} path ${i + 1}`);
+      await plain.goto(base + url);
+      const fallback = plain.locator('[data-booking]');
+      require_(await fallback.count() === 3 && await fallback.evaluateAll((as, expected) => as.every(a => a.getAttribute('href') === expected && !a.target && !a.querySelector('.booking-note') && !a.textContent.includes('Opens in a new tab') && !a.textContent.includes('Öppnas i ny flik')), `${MAIL}?subject=${subject}`), `${label}: all three no-JS paths retain exact localized mailto and no misleading new-tab note`);
+      require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+      for (const item of await fallback.all()) {
+        await item.scrollIntoViewIfNeeded();
+        require_(await item.evaluate(bookingTextFits), `${label}: no-JS home mailto text fits and remains visible`);
+      }
+    }
+    const routes = fs.readdirSync(path.join(root, 'beyond')).filter(name => name !== 'en' && fs.existsSync(path.join(root, 'beyond', name, 'index.html'))).sort();
+    require_(ARTICLE_ROUTES.length === 14 && ARTICLE_ROUTES.every(name => routes.includes(name)), `${width}px: 14 known article routes present; missing ${ARTICLE_ROUTES.filter(name => !routes.includes(name)).join(', ')}`);
+    for (const name of routes) {
+      await page.goto(`${base}/beyond/${name}/`);
+      const lang = await page.locator('html').getAttribute('lang'), en = lang === 'en';
+      const note = en ? 'Opens in a new tab' : 'Öppnas i ny flik', home = en ? '/#conny-wadbro' : '/sv/#conny-wadbro', label = `${name} ${width}px`;
+      require_(await page.locator('.meta a').getAttribute('href') === home && await page.locator('.sender-name strong a').getAttribute('href') === home && await page.locator('.sender-name a').last().getAttribute('href') === LINKEDIN && await page.locator('.letter-sender a[href^="mailto:"]').getAttribute('href') === MAIL, `${label}: exact byline, sender identity and mail destinations`);
+      require_(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no page horizontal overflow`);
+      const link = page.locator('.sender-booking');
+      require_(await link.count() === 1, `${label}: exactly one sender booking path`);
+      if (await link.count() === 1) await booking(link, note, label);
+      await plain.goto(`${base}/beyond/${name}/`);
+      const staticLink = plain.locator('.sender-booking');
+      require_(await staticLink.count() === 1 && await staticLink.getAttribute('href') === CAL && await staticLink.getAttribute('target') === '_blank' && (await staticLink.getAttribute('rel') || '').split(/\s+/).includes('noopener') && await staticLink.and(plain.getByRole('link', { name: new RegExp(note) })).count() === 1 && await plain.locator('.letter-sender a[href^="mailto:"]').getAttribute('href') === MAIL, `${label}: without JS static booking, accessible new-context note and email retain exact destinations`);
+      require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+      if (await staticLink.count() === 1) {
+        await staticLink.scrollIntoViewIfNeeded();
+        require_(await staticLink.evaluate(bookingTextFits), `${label}: no-JS sender booking text fits and remains visible`);
+      }
+    }
+  } finally { await context.close(); await plainContext.close(); }
+}
+
 /* Follow every topic link on every text page, and the link from the letter archive on to the articles page. */
 async function topics(browser, base, root, label, width) {
   const page = await open(browser, { viewport: { width, height: 844 } });
@@ -193,7 +369,7 @@ async function menu(browser, base, url) {
     const run = async (root, label, urls) => {
       const [server, base] = await serve(root);
       servers.push(server);
-      await Promise.all([...[1280, 390].map(width => topics(browser, base, root, label, width)), ...urls.map(url => menu(browser, base, url))]);
+      await Promise.all([...[1280, 390].map(width => topics(browser, base, root, label, width)), ...urls.map(url => menu(browser, base, url)), ...(label === 'as published' ? [1440,390,320].map(width => commercialPaths(browser, base, root, width)) : [])]);
     };
     await Promise.all([run(made, 'made-up columns', []), run(real, 'as published', ['/404.html', '/beyond/2026-51-vi-kunde-vinna-affaren/', '/beyond/2026-52-who-gets-to-change-the-decision/'])]);
   } finally {
