@@ -98,6 +98,10 @@ const bookingTextFits = a => {
       for (let e = node.parentElement; e && e !== document.documentElement; e = e.parentElement) {
         const style = getComputedStyle(e);
         if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+        // Any CSS clip-path, legacy clip, or mask on booking text/ancestors
+        // needs a separate visual review; midpoint probes cannot establish
+        // readability through an arbitrarily thin or shaped clipping region.
+        if ((style.clipPath && style.clipPath !== 'none') || (style.clip && style.clip !== 'auto') || (style.maskImage && style.maskImage !== 'none')) return false;
         if (!within(rect, e.getBoundingClientRect(), /^(hidden|clip|auto|scroll)$/.test(style.overflowX), /^(hidden|clip|auto|scroll)$/.test(style.overflowY))) return false;
       }
     }
