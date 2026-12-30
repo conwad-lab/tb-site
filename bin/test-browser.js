@@ -88,6 +88,13 @@ const bookingTextFits = a => {
       if (!rect.width || !rect.height) continue;
       count++;
       if (!within(rect, bounds, true, true) || rect.left < -1 || rect.right > innerWidth + 1) return false;
+      // Range geometry and CSS visibility alone miss clip-path (and overlays).
+      // Hit-test inside the actual text parent, not an ancestor that might cover it.
+      const y = rect.top + rect.height / 2;
+      for (const fraction of [0.1, 0.5, 0.9]) {
+        const x = rect.left + rect.width * fraction, hit = document.elementFromPoint(x, y);
+        if (!hit || !node.parentElement.contains(hit)) return false;
+      }
       for (let e = node.parentElement; e && e !== document.documentElement; e = e.parentElement) {
         const style = getComputedStyle(e);
         if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
@@ -122,7 +129,14 @@ async function commercialPaths(browser, base, root, width) {
     require_(await link.evaluate(bookingTextFits), `${label}: booking text fits link, viewport and clipping ancestors`);
     if (href !== CAL || await link.getAttribute('target') !== '_blank') return; // failure above; don't navigate a wrong URL
     await link.focus();
-    require_(await link.evaluate(a => document.activeElement === a), `${label}: receives keyboard focus`);
+    // focus() alone also reaches tabindex=-1. Verify the actual sequential
+    // order from the preceding Tab stop, then activate with the keyboard.
+    await page.keyboard.press('Shift+Tab');
+    const left = await link.evaluate(a => document.activeElement !== a);
+    await page.keyboard.press('Tab');
+    const reached = await link.evaluate(a => document.activeElement === a);
+    require_(left && reached, `${label}: reachable through sequential Tab focus`);
+    if (!left || !reached) return;
     const before = calRequests;
     const popupPromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null);
     await page.keyboard.press('Enter');
@@ -153,6 +167,10 @@ async function commercialPaths(browser, base, root, width) {
       const fallback = plain.locator('[data-booking]');
       require_(await fallback.count() === 3 && await fallback.evaluateAll((as, expected) => as.every(a => a.getAttribute('href') === expected && !a.target && !a.querySelector('.booking-note') && !a.textContent.includes('Opens in a new tab') && !a.textContent.includes('Öppnas i ny flik')), `${MAIL}?subject=${subject}`), `${label}: all three no-JS paths retain exact localized mailto and no misleading new-tab note`);
       require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+      for (const item of await fallback.all()) {
+        await item.scrollIntoViewIfNeeded();
+        require_(await item.evaluate(bookingTextFits), `${label}: no-JS home mailto text fits and remains visible`);
+      }
     }
     const routes = fs.readdirSync(path.join(root, 'beyond')).filter(name => name !== 'en' && fs.existsSync(path.join(root, 'beyond', name, 'index.html'))).sort();
     require_(ARTICLE_ROUTES.length === 14 && ARTICLE_ROUTES.every(name => routes.includes(name)), `${width}px: 14 known article routes present; missing ${ARTICLE_ROUTES.filter(name => !routes.includes(name)).join(', ')}`);
@@ -169,6 +187,10 @@ async function commercialPaths(browser, base, root, width) {
       const staticLink = plain.locator('.sender-booking');
       require_(await staticLink.count() === 1 && await staticLink.getAttribute('href') === CAL && await staticLink.getAttribute('target') === '_blank' && (await staticLink.getAttribute('rel') || '').split(/\s+/).includes('noopener') && await staticLink.and(plain.getByRole('link', { name: new RegExp(note) })).count() === 1 && await plain.locator('.letter-sender a[href^="mailto:"]').getAttribute('href') === MAIL, `${label}: without JS static booking, accessible new-context note and email retain exact destinations`);
       require_(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: no no-JS horizontal overflow`);
+      if (await staticLink.count() === 1) {
+        await staticLink.scrollIntoViewIfNeeded();
+        require_(await staticLink.evaluate(bookingTextFits), `${label}: no-JS sender booking text fits and remains visible`);
+      }
     }
   } finally { await context.close(); await plainContext.close(); }
 }
