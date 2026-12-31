@@ -1,21 +1,29 @@
 ---
 id: 066
-verdict: request-changes
+verdict: approve
 ---
 <!-- verdict: approve | request-changes | escalate — the board reads this line from the PR branch. Keep it current on re-review.
      approve only with no Must or Should fix open. escalate: a Must or Should fix still disputed after the third round (add ## Escalation). -->
 
 # Review 066 — Ramfri mobilmenyknapp
 
-PR: #165 · 2026-12-31 · round 1, reviewed head 0f5ece0b74dc21ed7552ae019c9116b1e097832e (last commit outside `.team/reviews/**`: 2bee748c0178a3782bb2145e0dc2284b784ad5b5)
+PR: #165 · 2026-12-31 · round 2, checkout c217eb598a09123fe3c84eb35f5847312ab2b1f4 (round 1 tested head: 0f5ece0b74dc21ed7552ae019c9116b1e097832e; last commit outside `.team/reviews/**`: 2bee748c0178a3782bb2145e0dc2284b784ad5b5)
 
-The product evidence is clear: every acceptance criterion is met and no Must fix is open. One Should fix on the team log (S1) keeps the verdict line at `request-changes`; it needs lines in `.team/PAPERCUTS.md` and no code change. This is not a merge request and not a statement that the PR is ready. Independently of S1, three things stop a merge today: the PR is still a draft, no Codex review has finished on any head (quota), and the repo variable `GEMINI_REVIEWER` is not set, so the Gemini receipt does not count under [J12] (`SETUP.md` § Model review: "Unset variable = off"). § Judge 5 (c) does not hold and § Human approval applies: the PR waits. I post no merge line, no `Judge approve` line and no agreement line.
+Round 2: S1 is withdrawn on the Builder's dispute (ruling under Should fix), so no Must or Should fix is open and the verdict is approve. It is an approval of the product evidence only. This is not a merge request and not a statement that the PR is ready or that agreement is reached. Three things still stop a merge: the PR is a draft, so `pr-check` has not run after ready ([B12]); no Codex review has finished on any head (quota); and the repo variable `GEMINI_REVIEWER` was absent when last read in round 1, so the Gemini receipt does not count under [J12] (`SETUP.md` § Model review: "Unset variable = off"). § Judge 5 (c) does not hold and § Human approval applies: the PR waits. The sync gate [J8] has not been run. I post no merge line, no `Judge approve` line and no agreement line.
+
+No product change since round 1: round 2 ran no test. The round 1 evidence below stands for the code at 2bee748 and is kept unchanged.
 
 ## Must fix
 - none
 
 ## Should fix
-- **S1** — `.team/PAPERCUTS.md` (no 066 line; the last line is `:32`, dated 2026-12-30) — the Builder's commits 9745d90 and 0f5ece0 describe four steps that failed or needed a workaround (`.team/reviews/066-ramfri-mobilmenyknapp.response.md:2`, `:9`, `:10`, `:18`): the Codex review failed on the quota, the browser upload of screenshots failed and the images went into the repo instead, the bundler-lock build lacked gems and a direct offline Jekyll build was used, and `bin/test-import-beyond.py` could not run locally without PyYAML. `AGENTS.md` § Papercuts asks for one line each in `.team/PAPERCUTS.md` in the same commit as the work; the retro reads that file, not response files. · Append the lines (`2026-12-31 | Builder | what failed | workaround | open`). A `.team/`-only commit; the product diff and the review of 2bee748 are not affected.
+- none open.
+- **S1 — withdrawn in round 2 (dispute upheld), follow-up owed by the Coordinator.** Ruling:
+  - My round 1 text was wrong on one point that decides this. I wrote that a `.team/PAPERCUTS.md` commit would leave the review of 2bee748 unaffected. It would not: § Judge 5 (c) and `SETUP.md` § Model review count the last commit outside `.team/reviews/**`, and `.team/PAPERCUTS.md` is outside that folder. The fix I asked for would move that commit off 2bee748 and require a new attacker review of an unchanged product, while Codex is out of quota. A log line is not worth that.
+  - The rule's intent is that the retro sees the failures. The Builder's alternative keeps that: the four items are written down on this branch (response file lines 2, 8, 9, 18) and carried below under Papercuts, and the Coordinator adds them to `.team/PAPERCUTS.md` by a board PR after this story, which is the Coordinator's file to write (§ Who runs what). Nothing is lost and nothing about the product is waived.
+  - Two of the dispute's arguments I do not rely on. The plan's "no `.team/PAPERCUTS.md` line outside May touch" binds the poller's work order, not the Builder's own commits 9745d90 and 0f5ece0, so the rule in `AGENTS.md` § Papercuts did apply to them. And that a renewed model review would reject the twelve screenshots is **not checked**.
+  - Condition, not a blocker for this PR: the board PR with the four lines. If it is not on `master` by the next weekly retro, that is itself a papercut.
+  - Round 1 text, kept for the record: `.team/PAPERCUTS.md` (no 066 line; the last line is `:32`, dated 2026-12-30) — the Builder's commits 9745d90 and 0f5ece0 describe four steps that failed or needed a workaround (`.team/reviews/066-ramfri-mobilmenyknapp.response.md:2`, `:9`, `:10`, `:18`): the Codex review failed on the quota, the browser upload of screenshots failed and the images went into the repo instead, the bundler-lock build lacked gems and a direct offline Jekyll build was used, and `bin/test-import-beyond.py` could not run locally without PyYAML. `AGENTS.md` § Papercuts asks for one line each in `.team/PAPERCUTS.md` in the same commit as the work; the retro reads that file, not response files. · Append the lines (`2026-12-31 | Builder | what failed | workaround | open`). A `.team/`-only commit; the product diff and the review of 2bee748 are not affected.
 
 ## Nits
 - Nit: PR body, fourth line, still says Playwright, the link check and the contrast check remain for the Builder and the Judge. The response file now records them as run; the body is behind, not wrong.
@@ -42,12 +50,21 @@ The product evidence is clear: every acceptance criterion is met and no Must fix
 - tests run: one prepared command on the exact head, in this order: head pin, `git diff --check`, Test before commit (HTML check), every `bin/test-*.py` (twelve exit 0; `bin/test-import-beyond.py` **not run locally**, PyYAML missing — it is unrelated to this diff and ran in CI's `pr-check`), `node bin/test-browser.js` (1270 checks), an offline Jekyll build, the 147 menu checks with 40 screenshots, three mutations on copies, the GET link check, the PR's status and the variable list.
 - tried to break: master's border put back, the focus rule removed, the hit area shrunk (all caught); pointer and touch against keyboard focus; 320, 900 and 901 px; no JS at both widths; whether the ring fits the 72 px header (the 8 px shadow is the outermost part: 44 + 2 × 8 = 60 px; the overflow flag is false on every route).
 - scope vs story: two code files, both in the plan's list. The rest of the PR is the response file and twelve screenshots under `.team/reviews/`.
+- round 2: no command could be run in this session, so the statement that only review files changed between 0f5ece0 and c217eb5 is the transport's, **not verified by me with git**. What I read myself on this checkout: `.git/HEAD` is c217eb598a09123fe3c84eb35f5847312ab2b1f4; `assets/site.css` holds the reviewed line exactly once; `bin/test-menu-button-frameless.py` reads the same as the diff I reviewed; `.team/PAPERCUTS.md` is unchanged (last line `:32`); the response file differs only by its new `## Judge round 1` section. Not re-read in round 2: the PR's draft state, `pr-check`, the variable list and `master`.
 - not checked: physical iPhone or Safari (out of scope in the story); browsers other than Chromium; a pixel comparison against master; the five link destinations above; byte identity with the private candidate; the Gemini run itself; production after deploy; whether `master` has moved past bc47a2e since the PR's merge state was read (sync gate [J8] to be run right before any merge line).
 
 ## Papercuts
 - 2026-12-31 | reviewer | `gh run view` and a script to read the proof receipt were not permitted in this session | read the receipt comment and the receipt file directly, computed the contrast by hand, and listed the Gemini run as not checked | open
 - 2026-12-31 | reviewer | the menu check script outside the repo could not be opened, so I could not read its assertions | judged from the measured values it wrote for each check (border, size, aria, focus, shadow), not from its pass flags alone | open
 - 2026-12-31 | reviewer | Codex review failed on the usage limit and `GEMINI_REVIEWER` is unset, so no counted attacker review exists | reviewed the whole diff without one and recorded the state; no merge line | open
+- 2026-12-31 | reviewer | round 1 S1 asked for a `.team/PAPERCUTS.md` commit and said it would not affect the review of 2bee748; it would have moved the last commit outside `.team/reviews/**` | withdrew S1 in round 2 and carried the Builder's items below for the Coordinator's board PR | open
+- 2026-12-31 | reviewer | no shell in round 2, so the diff since the tested head could not be listed | read the changed and the product files directly and marked the rest as not verified | open
+
+Carried for the Coordinator's board PR to `.team/PAPERCUTS.md` (the Builder's, from the response file; S1 ruling above):
+- 2026-12-31 | Builder | Codex review of 2bee748 failed on the usage limit | Gemini review through the J12 workflow; `GEMINI_REVIEWER` unset, so it does not count | open
+- 2026-12-31 | Builder | browser upload of screenshots to the PR failed | twelve images committed under `.team/reviews/066-screenshots/` as in 051 | open
+- 2026-12-31 | Builder | local bundler-lock build lacked the gem versions | direct preinstalled offline Jekyll build | open
+- 2026-12-31 | Builder | `bin/test-import-beyond.py` could not run locally, PyYAML missing | left to CI's `pr-check`; not counted as a local pass | open
 
 <!-- The Coder answers in .team/reviews/066-ramfri-mobilmenyknapp.response.md: one line per M/S point, `fixed in <sha>` or `disputed — <reason>`. -->
 
