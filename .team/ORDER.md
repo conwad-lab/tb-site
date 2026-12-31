@@ -93,6 +93,8 @@ Underlag för alla rader: `.team/briefs/2026-10-site-refresh.md` (beslutat — l
 
 - [x] Tydlig avsändare och befintlig kontaktväg enligt Connys val av B och riktade rättningar S1/N1 (2026-12-29). Formaliserar redan befintlig draft #157; starta ingen ny Builder eller duplicerad branch. Endast story/plan registreras här. Draft tills separat publiceringsbeslut på aktuell head. 065
 
+- [x] Ramfri mobilmenyknapp (Conny 2026-12-31: den redan provade ramfria mobilmenyn, publicerad via ordinarie teamflöde före lunch): den vita 1 px-ramen på hamburgerknappen tas bort, 44 × 44 px träffyta och allt beteende kvar, fokusring bara vid tangentbord. Exakt en rad i `assets/site.css` enligt den privata kandidaten, plus en riktad testfil under `bin/` som inte publiceras. Ingen ny design, ingen copy, ingen krönika eller guide; pris, boknings-CTA, Cal.com-URL, kontaktadress och sidfot orörda. `model: light`, builder codex-cli. Vad blir publikt: menyikonen på mobilen utan ram. 066
+
 ## Förslag
 
 Rutinen och PO skriver förslag hit, en rad var med underlaget. PO tar inte en rad härifrån förrän Conny flyttat den till **Kö** eller sagt ja.
