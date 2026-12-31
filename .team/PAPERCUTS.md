@@ -30,3 +30,7 @@ Format: `YYYY-MM-DD | role | what failed | workaround | status`, where status is
 2026-12-29 | Coder | LinkedIn anonymous HTTP check blocked (previous 999); pinned team submodule absent in isolated checkout | fetched exact pinned submodule; exact LinkedIn profile URL verified by authenticated read-only Chrome; anonymous check remains blocked | open
 2026-12-29 | Coder | host Python lacked PyYAML for the import tests | installed cached PyYAML 6.0.3 in isolated temporary target; reran all tests | open
 2026-12-30 | Coder | local Python lacked PyYAML for the existing import tests | reused the already installed pinned PyYAML 6.0.3 in an isolated PYTHONPATH and reran all tests | open
+2026-12-31 | Builder | Codex review of 2bee748 failed on the usage limit | Gemini review through J12 workflow; GEMINI_REVIEWER unset, so the receipt did not count | open
+2026-12-31 | Builder | browser upload of screenshots to the PR failed | twelve images committed under .team/reviews/066-screenshots/ as in 051 | open
+2026-12-31 | Builder | local bundler-lock build lacked the gem versions | direct preinstalled offline Jekyll build | open
+2026-12-31 | Builder | bin/test-import-beyond.py could not run locally, PyYAML missing | left to successful CI pr-check; not counted as a local pass | open
