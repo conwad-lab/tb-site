@@ -13,3 +13,6 @@ built-by: codex-cli
 model: gpt-6.3-astra Medium, actual host alias `sol` mapped under the established 6.3-only configuration; CLI run 20261231T100250Z-71160
 parts: none
 missed: Codex GitHub review quota, J12 repo variable, local Browser screenshot attachment; see evidence above. No ready, Judge approval or merge yet.
+
+## Screenshot attachment — 2026-12-31
+The browser file picker could not upload; existing repo-native evidence precedent `.team/reviews/051-screenshots/` (merged #150, cited in Judge review 051) avoids needing a new browser permission. The actual twelve 1440/390 full-page images of all six entry routes are now attached to this PR in `.team/reviews/066-screenshots/`. Only existing public route content; no browser chrome, personal data or image metadata. The other 28 full-page captures remain in the private test receipt. All evidence files are under the excluded `.team/` directory, not published.
