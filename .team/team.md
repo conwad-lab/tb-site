@@ -19,7 +19,7 @@ merge: auto
 mode: cloud — see .claude/skills/agent-team/team/READING.md (your list; CLOUD.md § Flow holds the flow); the Judge merges on approve, and on Human-merge paths and rulebook stories only on agreement with Codex (CLOUD.md § Judge 5, AGENTS.md)
 builder: codex-cli  # fallback when a plan's ## Estimate names no builder (team/CLOUD.md [T2], v0.8.14); the host poller lists tb-site. codex (environment since 2026-11-02, issue #23) when the poller does not pick up the order. Codex fails twice → the Builder thread builds
 
-# cloud only: where CI runs. tb-site is public, so never mini (team/RUNNER.md); it has no CI workflows today.
+# cloud only: CI runs on GitHub (team/RUNNER.md); tb-site is public, so never mini.
 runner: github
 # cloud only: the GitHub login the agents act as (CLOUD.md § Walls); none = the human's login, signed "on behalf of".
 agent-account: none
