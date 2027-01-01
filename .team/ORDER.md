@@ -12,6 +12,8 @@ Regler:
 
 ## Kö
 
+- [x] 067 — **Rulebook story.** Rensa inaktuell CI-kommentar. Connys ja 2027-01-01 02:52:58, fortsätt 03:28:55. Bara verifierad privat textkorrigering; inga ändrade pins, settings, workflows, produkt- eller kontrollregler. Story 067, plan 067.
+
 - [x] 053 — **Rulebook story.** Ompinning till agent-team v0.8.37 (715ae95, agent-team #90: en Gemini Neon-granskning räknas som Codex granskning vid enighet) och de två workflows som behövs. `GEMINI_REVIEWER` sätts av en människa efter en testkörning på minin. Skriven som story 053, plan 053.
 - [ ] 054 — **Rulebook story.** Ompinning till agent-team ca031ab (agent-team #95: en push per runda, modell-id Opus 5.6/Sonnet 5.6/Fable 5.2 som standard, och #94:s has()-rättning i merge-workflowen). Ingen ny Team settings-nyckel. Skriven som story 054, plan 054.
 
