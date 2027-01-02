@@ -13,6 +13,7 @@ import datetime as dt
 import importlib.util
 import io
 import json
+import re
 import sys
 import tempfile
 
@@ -29,7 +30,7 @@ GOLDEN = """# A comment that must survive.
   date: '2027-01-01'
   lang: sv
 """.encode("utf-8")
-SECTIONS = [{"id": 77, "name": "Utanför veckan"}, {"id": 78, "name": "Annat"}]
+SECTIONS = [{"id": 77, "name": "Utanför veckan", "is_private": False}, {"id": 78, "name": "Annat", "is_private": False}]
 BODY = "HEMLIG BRÖDTEXT"
 OMIT = object()  # as a post field: leave the field out of the page
 failures = []
@@ -179,14 +180,15 @@ added("approved and in the section", run([classified(), golden()], "--write", *A
 # no positive classification: never guessed from a missing number
 unchanged("no sections", run([second(), golden(), OLD], "--write"), 0, "not in the section")
 unchanged("section exists, text outside it", run([second(pub={"sections": SECTIONS}), golden(), OLD], "--write"), 0, "not in the section")
-unchanged("private section", run([classified(pub={"sections": [{**SECTIONS[0], "is_private": True}]}), golden()], "--write"), 0, "not in the section")
+skipped("section without is_private", classified(pub={"sections": [{"id": 77, "name": "Utanför veckan"}]}), "not in the section")
+for value in (True, None, 0, "", "false"):
+    skipped(f"section with is_private {value!r}", classified(pub={"sections": [{**SECTIONS[0], "is_private": value}]}), "not in the section")
 skipped("another section", classified(post={"section_id": 78}), "not in the section")
 
 # what never belongs on the list, in the right section or not
 skipped("weekly", Text("veckobrev", "Ett veckobrev #6", "2027-01-04T06:00:00", post={"section_id": 77}, pub={"sections": SECTIONS}), "numbered")
 for name, words, changes in (
         ("English", "Swedish", {"post": {"language": "en"}}),
-        ("no language", "Swedish", {"post": {"language": None}}),
         ("paid", "open to everyone", {"post": {"audience": "only_paid"}}),
         ("paywalled page", "open to everyone", {"ld": {"isAccessibleForFree": False}}),
         ("metered", "open to everyone", {"post": {"meter_type": "metered"}}),
@@ -194,9 +196,21 @@ for name, words, changes in (
         ("draft", "not published", {"post": {"is_published": False}}),
         ("hidden", "hidden", {"post": {"hide_from_feed": True}}),
         ("hidden is null", "hidden", {"post": {"hide_from_feed": None}}),
-        ("hidden is text", "hidden", {"post": {"hide_from_feed": "false"}}),
-        ("podcast", "text post", {"post": {"type": "podcast"}})):
+        ("hidden is text", "hidden", {"post": {"hide_from_feed": "false"}})):
     skipped(name, classified(**changes), words)
+
+
+def other(**post):
+    return Text("en-annan-text", "En annan text", "2027-01-08T06:00:00", post=post)
+
+
+# an unknown language or type stops the whole run, also when a good article is already planned; known English is only skipped
+for field, values in (("language", (OMIT, None, "", "de", ["sv"])), ("type", (OMIT, None, "", "podcast", ["newsletter"]))):
+    for value in values:
+        name = f"{field} {'missing' if value is OMIT else repr(value)}"
+        refused(name, [classified(), other(**{field: value}), golden()], f"unknown {field}")
+        refused(f"{name}, approved", [second(post={field: value}), golden()], f"unknown {field}", *APPROVED)
+added("next to an English text", run([classified(), other(language="en"), golden()], "--write"))
 
 # a page of our own, by address or by title, language and date
 TITLE = f"title: {json.dumps(NEW['title'])}"
@@ -259,6 +273,26 @@ for name, words, broken in (
         ("two canonical links", "canonical", html.replace("</head>", f'<link rel="canonical" href="{NEW["url"]}"></head>'))):
     require(broken != html, f"{name}: the fixture did not change")
     refused(name, [classified(html=broken), golden()], words)
+
+# metadata inside an inert element does not count, and does not disturb the active metadata next to it
+pieces = [re.search(pattern, html, re.S)[0] for pattern in (
+    r'<link rel="canonical"[^>]*>', r'<script type="application/ld\+json">.*?</script>', r'<script type="application/json".*?</script>')]
+for tag in sorted(sync.INERT | sync.FOREIGN):
+    refused(f"all metadata in {tag}", [classified(html=f"<html><{tag}>{''.join(pieces)}</{tag}></html>"), golden()], "canonical")
+    for piece, words in zip(pieces, ("canonical", "NewsArticle", "preloads-json")):
+        refused(f"{words} in {tag}", [classified(html=html.replace(piece, f"<{tag}>{piece}</{tag}>")), golden()], words)
+        added(f"{words} also in {tag}", run([classified(html=html.replace(piece, f"<{tag}>{piece}</{tag}>{piece}")), golden()], "--write"))
+for name, start in (("nested template", "<template><template></template>"), ("self-closed template", "<template/>"),
+                    ("end tag as text", "<template><textarea></template></textarea>")):
+    refused(name, [classified(html=f"<html>{start}{''.join(pieces)}</template></html>"), golden()], "canonical")
+
+for name, start in (("plaintext", "<plaintext>"), ("plaintext with an end tag", "<plaintext></plaintext>"),
+                    ("plaintext in a template", "<template><plaintext></plaintext></template>"),
+                    ("svg title left open", "<svg><title></svg>")):
+    refused(name, [classified(html=f"<html>{start}{''.join(pieces)}</html>"), golden()], "canonical")
+for name, harmless in (("plaintext as text", "<textarea><plaintext></textarea>"),
+                       ("icons", '<svg/><svg><title/><path d="M0 0"/></svg><svg><title>Ikon</title></svg><math><mi>x</mi></math>')):
+    added(f"{name} before the metadata", run([classified(html=html.replace("<head>", f"<head>{harmless}")), golden()], "--write"))
 
 # the feed itself
 good = feed([classified(), golden()])

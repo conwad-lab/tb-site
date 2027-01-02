@@ -197,17 +197,34 @@ def parse_json(text, where):
         raise SyncError(f"{where}: malformed JSON or a duplicate key") from None
 
 
+# Markup inside these is not the page's metadata. A template, svg or math can hold elements; the others hold text up to
+# their own end tag, and after <plaintext> the rest of the page is text, whatever it says.
+INERT = {"template", "noscript", "textarea", "title", "iframe", "noembed", "noframes", "xmp"}
+FOREIGN = {"svg", "math"}
+
+
 class PageParser(HTMLParser):
-    """Collects the canonical link and the two kinds of metadata script, and nothing else."""
+    """Collects the page's active canonical link and the two kinds of metadata script, and nothing else."""
 
     def __init__(self, text):
         super().__init__()
         self.canonical, self.preloads, self.json_ld = [], [], []
-        self.into = None
+        self.into, self.inert = None, []
         self.feed(text)
         self.close()
 
+    def handle_startendtag(self, tag, attrs):
+        foreign = bool(self.inert) and self.inert[-1] in FOREIGN
+        self.handle_starttag(tag, attrs)
+        if foreign or tag not in INERT:  # <template/> is an open tag in HTML, but <title/> is closed in svg
+            self.handle_endtag(tag)
+
     def handle_starttag(self, tag, attrs):
+        if (tag in INERT or tag in FOREIGN or tag == "plaintext") and (
+                not self.inert or self.inert[-1] == "template" or self.inert[-1] in FOREIGN):
+            self.inert.append(tag)
+        if self.inert:
+            return
         a = dict(reversed(attrs))  # the first of two equal attributes counts, as in a browser
         if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
             self.canonical.append(a.get("href"))
@@ -221,6 +238,8 @@ class PageParser(HTMLParser):
                 self.json_ld.append(self.into)
 
     def handle_endtag(self, tag):
+        if self.inert and tag == self.inert[-1] and tag != "plaintext":  # nothing ends plaintext
+            self.inert.pop()
         if tag == "script":
             self.into = None
 
@@ -261,7 +280,7 @@ def section_of(pub, post, where):
         name = unicodedata.normalize("NFC", need(section, "name", str, f"{where} section")).strip()
         if number in sections:
             raise SyncError(f"{where}: two sections have the same id")
-        sections[number] = name == SECTION and not section.get("is_private")
+        sections[number] = name == SECTION and section.get("is_private") is False
     if sum(sections.values()) > 1:
         raise SyncError(f"{where}: two sections are called {SECTION}")
     if "section_id" not in post:
@@ -299,14 +318,17 @@ def read_article(url, item, text):
     if not same_moment(moment, feed_moment) or not same_moment(moment, published):
         raise SyncError(f"{url}: the feed and the page have different dates")
     section = section_of(pub, post, url)
+    if post.get("language") not in ("sv", "en"):
+        raise SyncError(f"{url}: missing or unknown language")
+    if post.get("type") != "newsletter":
+        raise SyncError(f"{url}: missing or unknown type")
 
     for ok, reason in (
             (post.get("is_published") is True, "not published"),
             (post.get("audience") == "everyone" and post.get("audience_before_archived") in (None, "everyone")
              and post.get("meter_type") in (None, "none") and article.get("isAccessibleForFree") is True, "not open to everyone"),
             (post.get("hide_from_feed", False) is False, "hidden from the feed"),  # public pages leave it out; the text is in the feed
-            (post.get("type") == "newsletter", "not a text post"),
-            (post.get("language") == "sv", "not in Swedish"),
+            (post["language"] == "sv", "not in Swedish"),
             (not NUMBERED.search(title), "a numbered weekly letter")):
         if not ok:
             raise NotEligible(reason)
