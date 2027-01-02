@@ -8,9 +8,11 @@ Usage:
 
 The build adds, per language, a newer published column and letter and a still newer
 `published: false` column and letter, dated after the newest real text, then checks what each page and the feed show.
+It also checks the links to articles on Substack only (_data/external_articles.yml): with a newer column, with newer drafts, and as published.
 JEKYLL_DIR: the directory to run the JEKYLL command in (where the Gemfile is), never the repo root:
 Jekyll would take _layouts from there. Not needed when BUNDLE_GEMFILE is set.
 """
+from html import unescape
 from html.parser import HTMLParser
 from datetime import date, timedelta
 from pathlib import Path
@@ -74,6 +76,13 @@ for doc in sorted((ROOT / "_beyond").glob("*.md")):
         columns["en" if re.search(r"^lang: en$", front, re.M) else "sv"].append(
             (re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1], f"/beyond/{doc.stem}/", topics))
     newest = max(newest, date.fromisoformat(re.search(r"^date: '?(\d{4}-\d\d-\d\d)", front, re.M)[1]))
+# articles on Substack only: direct links, in Swedish, never pages of our own
+EXTERNAL = "_data/external_articles.yml"
+external = (ROOT / EXTERNAL).read_text(encoding="utf-8")
+LINKS = [(day, url, title) for title, url, day in
+         re.findall(r"^- title: \"(.*)\"\n  url: (https://\S+)\n  date: '(\d{4}-\d\d-\d\d)'\n  lang: sv$", external, re.M)]
+require(len(LINKS) == len(re.findall(r"^- ", external, re.M)), f"{EXTERNAL}: expected title, https url, date and lang: sv in every entry")
+newest = max([newest, *(date.fromisoformat(day) for day, _, _ in LINKS)])
 
 
 def build(jekyll, source, out):
@@ -105,6 +114,45 @@ def lead_of(html):
     """The lead article of an articles page or an archive, and the rows after it (the archive's first row repeats the lead)."""
     lead, _, rest = html[html.index('<article class="lead">'):].partition("</article>")
     return lead, re.sub(r'<li class="now.*?</li>', "", rest, flags=re.S)
+
+
+def by_date(columns, links):
+    """The URLs of the Swedish articles page, newest first. On the same day a column goes before a link."""
+    return [url for *_, url in sorted([*((day[:10], 1, day, url) for day, url in columns),
+                                       *((day, 0, day, url) for day, url, _ in links)], reverse=True)]
+
+
+def external_links(src, out, links):
+    """The links to Substack: their place by date on the two Swedish pages, clearly marked, and no trace anywhere else."""
+    texts = {doc.stem: doc.read_text(encoding="utf-8") for doc in (src / "_beyond").glob("*.md")}
+    fronts = {stem: text.split("---\n", 2)[1] for stem, text in texts.items()}
+    swedish = sorted((re.search(r"^date: '?([\d-]{10}[ \d:]*)", f, re.M)[1], f"/beyond/{stem}/") for stem, f in fronts.items()
+                     if "kind: sunday-column" in f and not re.search(r"^(lang: en|published: false)", f, re.M))
+    order, column = by_date(swedish, links), swedish[-1][1]
+    built = {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8") for p in out.rglob("*") if p.suffix in (".html", ".xml")}
+    home, articles = HOME["sv"], ARTICLES["sv"]
+    lead = editorial(built[home], "sv")[0]
+    linked = order[0] != column
+    got = re.findall(r'<h3><a href="([^"]+)"', lead)
+    require(got == ([order[0], column] if linked else [column]), f"built {home}: the articles are {got}")
+    require(("Senaste krönikan" in lead, "Tidigare krönika" in lead, "Senaste artikeln" in lead) == (not linked, linked, linked),
+            f"built {home}: the newest article or the column has the wrong label")
+    first, rest = lead_of(built[articles])
+    got = [re.search(r'<h2><a href="([^"]+)"', first)[1], *re.findall(r'<h3>(?:<span class="ta"[^>]*></span>)*<a href="([^"]+)"', rest)]
+    require(got == order, f"built {articles}: expected {order}, got {got}")
+    for _, url, title in links:
+        rows = [row for row in re.findall(r"<li>.*?</li>", rest, re.S) if f'href="{url}"' in row]
+        surfaces = [lead, first] if url == order[0] else rows
+        require(surfaces and all(title in unescape(s) for s in surfaces), f"built {articles}: {url} lacks its title")
+        if url == order[0]:
+            require(not rows and all(f'<a href="{url}">Läs artikeln på Substack →</a>' in s for s in surfaces), f"built {url}: the link does not say Substack, or is listed again")
+        else:
+            require(len(rows) == 1 and "Substack · " in rows[0], f"built {articles}: {url} is not listed once as a Substack article")
+        cited = any(url in text for text in texts.values())  # a letter may link to the article in its own text
+        for name, text in built.items():
+            allowed = name == articles or (name == home and url == order[0]) or (cited and name.startswith("beyond/"))
+            require(allowed or url not in text, f"built {name}: shows the external article {url}")
+            require(url.rsplit("/", 1)[1] not in name, f"built {name}: a page of our own for {url}")
 
 
 def frame_of(html):
@@ -161,11 +209,29 @@ if jekyll:
         require("fixture-new-column-sv" in built["beyond/feed.xml"], "built feed: the new Swedish column is missing")
         require("fixture-new-column-en" in built["sitemap.xml"], "built sitemap: the new column is missing")
 
+        external_links(src, out, LINKS)  # a newer column leads, the links stay on the articles page
+
+        # only drafts are newer, and there are links from the day of the latest Swedish column and the day before
+        shutil.rmtree(out)
+        for doc in (src / "_beyond").glob("fixture-new-*"):
+            doc.unlink()
+        latest = date.fromisoformat(max(columns["sv"])[0])
+        older = [(str(latest - timedelta(days=n)), f"https://example.com/p/fixture-link-{n}", f"Fixture & link {n}") for n in (0, 1)]
+        (src / EXTERNAL).write_text(external + "".join(
+            f"- title: \"{title}\"\n  url: {url}\n  date: '{day}'\n  lang: sv\n" for day, url, title in older), encoding="utf-8")
+        build(jekyll, src, out)
+        external_links(src, out, LINKS + older)
+        for p in out.rglob("*"):
+            require(p.suffix not in (".html", ".xml") or "fixture-draft" not in p.read_text(encoding="utf-8"),
+                    f"built {p.relative_to(out)}: shows an unpublished text")
+        (src / EXTERNAL).write_text(external, encoding="utf-8")
+
         # the real site, without fixtures
         shutil.rmtree(out)
         for doc in (src / "_beyond").glob("fixture-*"):
             doc.unlink()
         build(jekyll, src, out)
+        external_links(src, out, LINKS)
         built = {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8") for p in out.rglob("*.html")}
         pages = {name: Page(text) for name, text in built.items()}
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -179,6 +245,8 @@ if jekyll:
         for lang in HOME:
             for name, kind in ((ARCHIVE[lang], "letter"), (ARTICLES[lang], "column")):
                 expected = [url for _, url in sorted(register[lang][kind], reverse=True)]
+                if name == ARTICLES["sv"]:
+                    expected = by_date(register[lang][kind], LINKS)
                 first, rest = lead_of(built[name])
                 got = [re.search(r'<h2><a href="([^"]+)"', first)[1], *re.findall(r'<h3>(?:<span class="ta"[^>]*></span>)*<a href="([^"]+)"', rest)]
                 require(got == expected, f"built {name}: expected {expected}, got {got}")

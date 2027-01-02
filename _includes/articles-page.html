@@ -1,13 +1,29 @@
-{%- comment -%}The articles page in one language (story 064): the newest published column leads, earlier ones follow. Built from _beyond/ only.{%- endcomment -%}
+{%- comment -%}The articles page in one language (story 064): the newest published column leads, earlier ones follow. Built from _beyond/; the Swedish page also lists the articles in _data/external_articles.yml by date, as direct links to Substack. On the same day a column goes first.{%- endcomment -%}
 {%- if include.lang == "en" -%}
   {%- assign columns = site.beyond | where: "kind", "sunday-column" | where: "lang", "en" | sort: "date" | reverse -%}
   {%- assign latesthead = "Latest column" -%}{%- assign cta = "Read the column" -%}{%- assign other = "Läs på svenska" -%}{%- assign otherlang = "sv" -%}{%- assign earlier = "Earlier insights" -%}{%- assign joinline = "The columns and the weekly letter share one subscription." -%}{%- assign subscribe = "Subscribe" -%}
 {%- else -%}
   {%- assign columns = site.beyond | where: "kind", "sunday-column" | where_exp: "l", "l.lang != 'en'" | sort: "date" | reverse -%}
   {%- assign latesthead = "Senaste krönikan" -%}{%- assign cta = "Läs krönikan" -%}{%- assign other = "Read in English" -%}{%- assign otherlang = "en" -%}{%- assign earlier = "Tidigare artiklar" -%}{%- assign joinline = "Krönikorna och veckobrevet har en gemensam prenumeration." -%}{%- assign subscribe = "Prenumerera" -%}
+  {%- assign links = site.data.external_articles | where: "lang", "sv" | sort: "date" | reverse -%}
 {%- endif -%}
 {%- assign column = columns | first -%}
-{%- if column %}
+{%- assign link = links | first -%}
+{%- assign linkday = link.date | date: "%Y%m%d" | plus: 0 -%}
+{%- assign columnday = column.date | date: "%Y%m%d" | plus: 0 -%}
+{%- assign skip = 1 -%}
+{%- if linkday > columnday -%}{%- assign leadlink = link -%}{%- assign skip = 0 -%}{%- endif -%}
+{%- assign total = columns.size | plus: links.size -%}
+{%- if leadlink %}
+<section class="duo no-art">
+  <article class="lead">
+    <p class="meta">Senaste artikeln · {% include beyond-date.html date=leadlink.date lang=include.lang %}</p>
+    <h2><a href="{{ leadlink.url | escape }}">{{ leadlink.title | escape }}</a></h2>
+    <p class="by">Conny Wadbro</p>
+    <p class="lk"><a href="{{ leadlink.url | escape }}">Läs artikeln på Substack →</a></p>
+  </article>
+</section>
+{%- elsif column %}
 {%- capture art %}{% include column-art.html column=column %}{% endcapture %}
 <section class="duo{% if art == '' %} no-art{% endif %}">
   <article class="lead">
@@ -25,12 +41,27 @@
   {%- endif %}
 </section>
 {%- endif %}
-{%- if columns.size > 1 %}
+{%- if total > 1 %}
 <section class="old">
   <h2>{{ earlier }}</h2>
   <ul>
-    {%- for l in columns offset: 1 %}
+    {%- assign before = 99999999 -%}
+    {%- for l in columns offset: skip -%}
+    {%- assign day = l.date | date: "%Y%m%d" | plus: 0 -%}
+    {%- for x in links -%}
+    {%- assign xday = x.date | date: "%Y%m%d" | plus: 0 -%}
+    {%- if x.url != leadlink.url and xday > day and xday <= before %}
+    <li><h3><a href="{{ x.url | escape }}">{{ x.title | escape }}</a></h3><p class="d">Substack · {% include beyond-date.html date=x.date lang=include.lang %}</p></li>
+    {%- endif -%}
+    {%- endfor -%}
+    {%- assign before = day %}
     <li><h3>{% include column-anchors.html column=l columns=columns lang=include.lang %}<a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a></h3><p class="d">{% include beyond-date.html date=l.date lang=include.lang %}</p></li>
+    {%- endfor -%}
+    {%- for x in links -%}
+    {%- assign xday = x.date | date: "%Y%m%d" | plus: 0 -%}
+    {%- if x.url != leadlink.url and xday <= before %}
+    <li><h3><a href="{{ x.url | escape }}">{{ x.title | escape }}</a></h3><p class="d">Substack · {% include beyond-date.html date=x.date lang=include.lang %}</p></li>
+    {%- endif -%}
     {%- endfor %}
   </ul>
 </section>
