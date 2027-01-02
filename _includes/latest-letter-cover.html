@@ -1,4 +1,4 @@
-{%- comment -%}The editorial part of both home pages (stories 025, 026, 052, 064): the latest column under Artiklar/Insights, then the latest numbered letter under & Beyond as a smaller surface. lang: "sv" (default) or "en". Built from _beyond/ only, so a document with `published: false` never shows. Each part renders nothing while it has no text in the page's language.{%- endcomment -%}
+{%- comment -%}The editorial part of both home pages (stories 025, 026, 052, 064): the latest column under Artiklar/Insights, then the latest numbered letter under & Beyond as a smaller surface. lang: "sv" (default) or "en". Built from _beyond/, plus Swedish links in _data/external_articles.yml, so a document with `published: false` never shows. Each part renders nothing while it has no text in the page's language.{%- endcomment -%}
 {%- if include.lang == "en" -%}{%- assign pool = site.beyond | where: "lang", "en" -%}{%- else -%}{%- assign pool = site.beyond | where_exp: "l", "l.lang != 'en'" -%}{%- endif -%}
 {%- assign column = pool | where: "kind", "sunday-column" | sort: "date" | last -%}
 {%- assign latest = pool | where_exp: "letter", "letter.kind != 'sunday-column'" | sort: "date" | last -%}
@@ -6,11 +6,31 @@
   {%- assign articles = "Insights" -%}{%- assign articlesid = "insights" -%}{%- assign articlesurl = "/insights/" -%}{%- assign allarticles = "All insights" -%}{%- assign columnhead = "Latest column" -%}{%- assign columncta = "Read the column" -%}{%- assign heading = "Latest weekly letter" -%}{%- assign cta = "Read the letter" -%}{%- assign all = "All letters" -%}{%- assign allurl = "/beyond/en/" -%}{%- assign subscribe = "Subscribe" -%}{%- assign other = "Läs på svenska" -%}{%- assign otherlang = "sv" -%}
 {%- else -%}
   {%- assign articles = "Artiklar" -%}{%- assign articlesid = "artiklar" -%}{%- assign articlesurl = "/sv/artiklar/" -%}{%- assign allarticles = "Alla artiklar" -%}{%- assign columnhead = "Senaste krönikan" -%}{%- assign columncta = "Läs krönikan" -%}{%- assign heading = "Senaste veckobrevet" -%}{%- assign cta = "Läs brevet" -%}{%- assign all = "Alla nummer" -%}{%- assign allurl = "/beyond/" -%}{%- assign subscribe = "Prenumerera" -%}{%- assign other = "Read in English" -%}{%- assign otherlang = "en" -%}
+  {%- comment -%}An article on Substack only (_data/external_articles.yml) leads while it is newer than the latest column, which then follows as an earlier one.{%- endcomment -%}
+  {%- assign link = site.data.external_articles | where: "lang", "sv" | sort: "date" | last -%}
+  {%- assign linkday = link.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- assign columnday = column.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- if linkday > columnday -%}{%- assign leadlink = link -%}{%- assign columnhead = "Tidigare krönika" -%}{%- endif -%}
 {%- endif -%}
-{%- if column -%}
-  {%- capture art %}{% include column-art.html column=column %}{% endcapture %}
+{%- if leadlink -%}
   <section class="articles w" id="{{ articlesid }}">
     <div class="hh"><h2>{{ articles }}</h2><a href="{{ articlesurl | relative_url }}">{{ allarticles }}</a></div>
+    <article class="lead-story no-art">
+      <div>
+        <p class="meta">Senaste artikeln · {% include beyond-date.html date=leadlink.date lang=include.lang %}</p>
+        <h3><a href="{{ leadlink.url | escape }}">{{ leadlink.title | escape }}</a></h3>
+        <p class="by">Conny Wadbro</p>
+        <p class="lk"><a href="{{ leadlink.url | escape }}">Läs artikeln på Substack →</a></p>
+      </div>
+    </article>
+  </section>
+{%- endif %}
+{%- if column -%}
+  {%- capture art %}{% include column-art.html column=column %}{% endcapture %}
+  <section class="articles w"{% unless leadlink %} id="{{ articlesid }}"{% endunless %}>
+    {%- unless leadlink %}
+    <div class="hh"><h2>{{ articles }}</h2><a href="{{ articlesurl | relative_url }}">{{ allarticles }}</a></div>
+    {%- endunless %}
     <article class="lead-story{% if art == '' %} no-art{% endif %}">
       <div>
         <p class="meta">{{ columnhead }} · {% include beyond-date.html date=column.date lang=include.lang %}</p>

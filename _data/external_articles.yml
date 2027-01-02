@@ -1,0 +1,6 @@
+# Articles published on Substack only: a direct link on the Swedish home page and articles page, ordered by date.
+# Never a page of our own, so not in the feed or the sitemap. Remove the entry if the text gets a page in _beyond/.
+- title: "2027: Vad kommer AI att förändra på riktigt?"
+  url: https://beyondbrev.substack.com/p/2027-vad-kommer-ai-att-forandra-pa
+  date: '2027-01-01'
+  lang: sv
