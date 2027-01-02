@@ -79,8 +79,8 @@ for doc in sorted((ROOT / "_beyond").glob("*.md")):
 # articles on Substack only: direct links, in Swedish, never pages of our own
 EXTERNAL = "_data/external_articles.yml"
 external = (ROOT / EXTERNAL).read_text(encoding="utf-8")
-LINKS = [(day, url, title) for title, url, day in
-         re.findall(r"^- title: \"(.*)\"\n  url: (https://\S+)\n  date: '(\d{4}-\d\d-\d\d)'\n  lang: sv$", external, re.M)]
+LINKS = [(day, url, json.loads(title)) for title, url, day in  # a quoted title is escaped as in JSON
+         re.findall(r"^- title: (\".*\")\n  url: (https://\S+)\n  date: '(\d{4}-\d\d-\d\d)'\n  lang: sv$", external, re.M)]
 require(len(LINKS) == len(re.findall(r"^- ", external, re.M)), f"{EXTERNAL}: expected title, https url, date and lang: sv in every entry")
 newest = max([newest, *(date.fromisoformat(day) for day, _, _ in LINKS)])
 
@@ -216,9 +216,9 @@ if jekyll:
         for doc in (src / "_beyond").glob("fixture-new-*"):
             doc.unlink()
         latest = date.fromisoformat(max(columns["sv"])[0])
-        older = [(str(latest - timedelta(days=n)), f"https://example.com/p/fixture-link-{n}", f"Fixture & link {n}") for n in (0, 1)]
+        older = [(str(latest - timedelta(days=n)), f"https://example.com/p/fixture-link-{n}", f'Fixture "quoted" \\ & link {n}') for n in (0, 1)]
         (src / EXTERNAL).write_text(external + "".join(
-            f"- title: \"{title}\"\n  url: {url}\n  date: '{day}'\n  lang: sv\n" for day, url, title in older), encoding="utf-8")
+            f"- title: {json.dumps(title, ensure_ascii=False)}\n  url: {url}\n  date: '{day}'\n  lang: sv\n" for day, url, title in older), encoding="utf-8")
         build(jekyll, src, out)
         external_links(src, out, LINKS + older)
         for p in out.rglob("*"):

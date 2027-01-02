@@ -47,6 +47,25 @@ and the same with `bin/test-import-beyond.py`.
 `node bin/test-browser.js` with the same variables follows every topic link and tries the mobile menu with a keyboard in
 Chromium. It needs Playwright and is not in `pr-check`: run it after a change to the menu, the topic links or the lists.
 
+### Articles on Substack only
+
+`_data/external_articles.yml` lists Swedish articles that have no page here. `bin/sync-substack-articles.py` (Python 3.9+
+with PyYAML) checks the listed links against the public feed and pages, and can add new ones. It is a dry run unless
+`--write` is given, and writes only that file:
+
+    python3 bin/sync-substack-articles.py
+    python3 bin/sync-substack-articles.py --published-article https://beyondbrev.substack.com/p/<slug> --write
+
+The first form adds only texts in the public Substack section `Utanför veckan` and skips every other new text. The second
+is for the existing editorial publishing step, when it has just published an approved Utanför veckan article; the address
+must come from that step, never from the feed. No extra step for the author. Any doubt about a source gives exit 1 and no change.
+
+Not automated: nothing runs or deploys this on its own. The publication has no such section yet, so the first form finds
+nothing new, and a changed file still goes through a PR and its checks. Test, without network and not in `pr-check`:
+`python3 bin/test-sync-substack-articles.py`.
+
+### The importer
+
 The importer reads `topics:` from the letter's front matter and stops if there is none, if a key is unknown, or if the
 site already has other topics for the same text. It never guesses. `lang: en`, `kind: sunday-column` and `alt_url:` are
 described at the top of the script.
